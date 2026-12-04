@@ -1,14 +1,11 @@
-.DS_Store
+# Local archive and generated data
+archive_*/
+nyc_taxi_data_v2/
+features_v2/
+
+# Notebook and OS temporary files
+.ipynb_checkpoints/
 __pycache__/
 *.py[cod]
-.ipynb_checkpoints/
+.DS_Store
 .venv/
-venv/
-/features/
-/features.parquet
-/feature_sets.json
-/feature_manifest.json
-/nyc_taxi_data/zone_hour_panel.parquet
-/backup_before_*/
-*.tmp.parquet
-*.tmp.json
