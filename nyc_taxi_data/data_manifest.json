@@ -1,0 +1,69 @@
+{
+  "description": "Prepared zone-hour panel split into ordinary Parquet files for GitHub. These are aggregates, not raw TLC trip files.",
+  "original_file": "zone_hour_panel.parquet",
+  "original_file_sha256": "a8fcf628d6aa7cfe08d3e81fbab6a20ef1676b45c74e898dae1d84c762df91e0",
+  "rows": 4614072,
+  "columns": [
+    "zone",
+    "borough",
+    "hour",
+    "yellow_pickups",
+    "yellow_dropoffs",
+    "yellow_avg_dur_min",
+    "yellow_avg_dist_mi",
+    "green_pickups",
+    "green_dropoffs",
+    "green_avg_dur_min",
+    "green_avg_dist_mi",
+    "fhvhv_pickups",
+    "fhvhv_dropoffs",
+    "fhvhv_avg_dur_min",
+    "fhvhv_avg_dist_mi"
+  ],
+  "parts": [
+    {
+      "file": "part-000.parquet",
+      "rows": 750000,
+      "bytes": 19039861,
+      "sha256": "94b67acb466f7f3493b3daed79d683168c809c512330d6cf5a76aa96583666de"
+    },
+    {
+      "file": "part-001.parquet",
+      "rows": 750000,
+      "bytes": 22104474,
+      "sha256": "8cf2855f8b9f7f599db2b757be56f0f35add287c9f800e37a4d385ed0e7531a6"
+    },
+    {
+      "file": "part-002.parquet",
+      "rows": 750000,
+      "bytes": 19289428,
+      "sha256": "b7d6c5c84d838c4bb39f84a5c2f0568d4211800847011506bdde6a98adb5121f"
+    },
+    {
+      "file": "part-003.parquet",
+      "rows": 750000,
+      "bytes": 25234473,
+      "sha256": "f1b78df7b353c8892de9a5411860fd8ac55c657920e524f2d7152fd5b71e445c"
+    },
+    {
+      "file": "part-004.parquet",
+      "rows": 750000,
+      "bytes": 18815110,
+      "sha256": "555c227843f1bae6b2654b4e6b6b2efb259566e56d562219ee995d13ae6af4f7"
+    },
+    {
+      "file": "part-005.parquet",
+      "rows": 750000,
+      "bytes": 23547755,
+      "sha256": "119e22e870d691f17659cfb02cb78d95c1e59bd9819a3cda3315d14585feceda"
+    },
+    {
+      "file": "part-006.parquet",
+      "rows": 114072,
+      "bytes": 3903743,
+      "sha256": "28b123b4f875c77142865d082d3ad28db5a348c710df1308c6c4fe5fd180bb38"
+    }
+  ],
+  "roundtrip_verification": "Combined parts equal original Arrow table including schema metadata.",
+  "upstream_provenance": "Raw trip download, filtering, weather acquisition, and neighbor-generation code were not supplied."
+}

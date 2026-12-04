@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+/features/
+/features.parquet
+/feature_sets.json
+/feature_manifest.json
+/nyc_taxi_data/zone_hour_panel.parquet
+/backup_before_*/
+*.tmp.parquet
+*.tmp.json
