@@ -9,3 +9,7 @@ __pycache__/
 *.py[cod]
 .DS_Store
 .venv/
+
+# Local model outputs and test caches
+results/
+.pytest_cache/
