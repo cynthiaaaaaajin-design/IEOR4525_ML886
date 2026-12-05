@@ -6,7 +6,66 @@ Project models: historical mean, linear regression, Lasso, random forest, and XG
 
 **Section 2 report:** open **05_section2_report.ipynb** for the consolidated, executed analysis of historical mean, OLS, and Lasso. It contains methods, quality/coverage disclosures, six figure panels, metric interpretation, high-volume errors, timing, and a group handoff checklist. All notebook text, runtime messages, report analysis and figures are in English. Set `RUN_TRAINING=True` to rebuild experiments from prepared features; the default reads the saved revised runs. Exported tables and PNG/SVG figures go to `results/section2_report/<run>/`. The notebook embeds its executed outputs, so it can be read without rerunning; rerunning still requires the repository helpers and saved runs or prepared features.
 
-## Usage
+## Minimal reproduction
+
+### A. Read the report without rerunning anything
+
+Open **05_section2_report.ipynb** on this branch. Its saved outputs include the analysis, tables, and six figures. No data download or local installation is needed to read it.
+
+### B. Reproduce Section 2 from the shared prepared features (recommended)
+
+1. Get this branch and install the modeling dependencies. Python 3.12 was used for the recorded experiments:
+
+   ```bash
+   git clone --branch cynthia/section2-models https://github.com/cynthiaaaaaajin-design/IEOR4525_ML886.git
+   cd IEOR4525_ML886
+   python3 -m venv .venv
+   source .venv/bin/activate
+   python -m pip install -r requirements-baselines.txt
+   ```
+
+   If the repository is already cloned, switch to `cynthia/section2-models` and pull its latest changes instead of cloning again.
+
+2. Obtain the following **three matching files from the updated notebook 02**, and place them here:
+
+   ```text
+   features_v2/
+     features.parquet
+     feature_sets.json
+     feature_manifest.json
+   ```
+
+   Use the current shared-policy export: the Parquet must contain the four validity flags, and the JSON predictor lists must omit month. Do not mix files from different exports. No raw trip files or saved model-result directories are needed for this route.
+
+3. Open **05_section2_report.ipynb** in VS Code or Jupyter, select the `.venv` Python kernel, set **`RUN_TRAINING = True`** in its configuration cell, and run all cells from top to bottom. This runs Historical Mean, OLS, seasonal naive, and Lasso for both services on all five 2023 validation folds, then creates the report tables and figures. **Do not run notebooks 03 and 04 first; notebook 05 already calls both training pipelines.**
+
+A fresh clone does not include generated `results/`. Keeping `RUN_TRAINING=False` only works if the saved run directories named in the notebook are already present. The executed notebook can always be read without rerunning.
+
+New outputs are written to:
+
+```text
+results/baselines/report_<timestamp>/       # predictions, metrics, and provenance
+results/lasso/report_<timestamp>/           # alpha selection and Lasso outputs
+results/section2_report/report_<timestamp>/ # tables and six PNG/SVG figures
+```
+
+Expected equal-fold validation MAE, approximately:
+
+| Service | Historical mean | OLS | Lasso |
+|---|---:|---:|---:|
+| Yellow | 3.47 | 2.89 | 2.89 |
+| FHVHV | 14.95 | 12.47 | 12.47 |
+
+The 2024 model test remains disabled throughout this route. Package versions and source manifests are recorded in each generated run configuration.
+
+### C. Rebuild the prepared features when they are not shared
+
+- If `nyc_taxi_data_v2/` is already available from notebook 01, install the preparation dependencies listed below, run **02_feature_engineering.ipynb**, then follow route B from step 3.
+- Otherwise, install both the preparation and modeling dependencies, run **01_data_preparation.ipynb**, then **02_feature_engineering.ipynb**, then follow route B from step 3. This downloads about 13 GB of trip data; it is unnecessary when the three prepared feature files are available.
+
+For a quick code check without downloading any trip data, run `python -m unittest discover -s tests -v` after installing the modeling dependencies.
+
+## Detailed usage
 
 Clone the repository and work from its folder. Install the dependencies once:
 
