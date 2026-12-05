@@ -4,7 +4,7 @@ Predict next-hour pickups by NYC taxi zone using historical demand, calendar, ne
 
 Project models: historical mean, linear regression, Lasso, random forest, and XGBoost. Use expanding time validation in 2023 and a separate 2024 test. Report MAE, RMSE, seasonal MASE, and errors by borough, hour, and demand level. Vehicle repositioning is optional.
 
-**Section 2 report:** open **05_section2_report.ipynb** for the consolidated, executed analysis of historical mean, OLS, and Lasso. It contains methods, quality/coverage disclosures, six figure panels, metric interpretation, high-volume errors, timing, and a group handoff checklist. The English report has a Chinese quick-start note. Set `RUN_TRAINING=True` to rebuild experiments from prepared features; the default reads the saved revised runs. Exported tables and PNG/SVG figures go to `results/section2_report/<run>/`. The notebook embeds its executed outputs, so it can be read without rerunning; rerunning still requires the repository helpers and saved runs or prepared features.
+**Section 2 report:** open **05_section2_report.ipynb** for the consolidated, executed analysis of historical mean, OLS, and Lasso. It contains methods, quality/coverage disclosures, six figure panels, metric interpretation, high-volume errors, timing, and a group handoff checklist. All notebook text, runtime messages, report analysis and figures are in English. Set `RUN_TRAINING=True` to rebuild experiments from prepared features; the default reads the saved revised runs. Exported tables and PNG/SVG figures go to `results/section2_report/<run>/`. The notebook embeds its executed outputs, so it can be read without rerunning; rerunning still requires the repository helpers and saved runs or prepared features.
 
 ## Usage
 
