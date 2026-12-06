@@ -21,7 +21,7 @@ import sklearn
 from sklearn.linear_model import lasso_path
 from sklearn.preprocessing import StandardScaler
 
-from baseline_models import (VALIDATION_SPLITS, linear_model, load_inputs, score,
+from baseline_models import (FINAL_SPLIT, VALIDATION_SPLITS, linear_model, load_inputs, score,
                              split_frames, training_statistics)
 from model_input_policy import input_policy_metadata
 
@@ -271,3 +271,110 @@ def run_lasso(feature_dir="features_v2", output_dir="results/lasso",
     }
     (out / "run_config.json").write_text(json.dumps(config, indent=2))
     return candidate_table, selected_table, summary
+
+
+def evaluate_lasso_2024(selection_dir, feature_dir="features_v2",
+                        output_dir="results/lasso_final_2024", services=("yellow", "fhvhv"),
+                        *, evaluate_2024=False):
+    """Freeze validation-selected alpha, refit on eligible 2023 rows, test 2024.
+
+    Explicit opt-in prevents ordinary notebook execution from reading held-out
+    outcomes. This function never searches alpha or uses test outcomes to fit
+    preprocessing, coefficients, MASE scales, or group thresholds. Earlier
+    observed test-period history is allowed for rolling one-hour-ahead inputs.
+    """
+    if not evaluate_2024:
+        raise ValueError("Set evaluate_2024=True only for the frozen final-test protocol.")
+    selection_dir, feature_dir, out = Path(selection_dir), Path(feature_dir), Path(output_dir)
+    services = tuple(services)
+    if not services or len(services) != len(set(services)):
+        raise ValueError("Supply unique, nonempty service names.")
+    selection_config = json.loads((selection_dir / "run_config.json").read_text())
+    selected_path = selection_dir / "selected_alphas.csv"
+    choices = pd.read_csv(selected_path)
+    if selection_config.get("test_2024_evaluated") is not False:
+        raise ValueError("Alpha selection must come from a validation-only run.")
+    if any(pd.Timestamp(s["train_end"]) > pd.Timestamp("2024-01-01")
+           or pd.Timestamp(s["eval_end"]) > pd.Timestamp("2024-01-01")
+           for s in selection_config["splits"]):
+        raise ValueError("Selection windows must precede the 2024 final test.")
+    if selection_config.get("model_input_policy") != input_policy_metadata():
+        raise ValueError("Selection input policy is stale; rerun 2023 validation first.")
+    feature_hash = hashlib.sha256((feature_dir / "feature_sets.json").read_bytes()).hexdigest()
+    if feature_hash != selection_config["source_feature_sets_sha256"]:
+        raise ValueError("Feature lists changed after alpha selection.")
+    fixed_alphas = {}
+    for service in services:
+        rows = choices.loc[choices.service == service]
+        if service not in selection_config["services"] or len(rows) != 1:
+            raise ValueError(f"Expected one validation-selected alpha for {service}.")
+        alpha = float(rows.selected_alpha.iloc[0])
+        if (not np.isfinite(alpha) or alpha <= 0 or not np.isclose(
+                selection_config["alphas"], alpha, rtol=1e-12, atol=0).any()):
+            raise ValueError(f"Invalid frozen alpha for {service}: {alpha}")
+        fixed_alphas[service] = alpha
+    if out.exists() and any(out.iterdir()):
+        raise FileExistsError(f"Choose a new final-test output directory: {out}")
+    out.mkdir(parents=True, exist_ok=True)
+    metrics, breakdowns, sources, policies = [], [], {}, {}
+    for service in services:
+        frame, columns, target, key, manifest = load_inputs(
+            feature_dir, service, end_exclusive=FINAL_SPLIT.eval_end)
+        if manifest != selection_config["source_manifests"][service]:
+            raise ValueError("Source manifest changed after alpha selection.")
+        train, test = split_frames(frame, FINAL_SPLIT)
+        required = set(pd.period_range("2023-01", "2023-12", freq="M"))
+        if not required.issubset(set(train.hour.dt.to_period("M"))):
+            raise ValueError("Final refit requires eligible data from all twelve 2023 months.")
+        alpha = fixed_alphas[service]
+        # Exactly ONE stored alpha: no grid search, even if test scores are poor.
+        model = fit_lasso_path(train, columns, target, [alpha])
+        statistics = training_statistics(train, service)
+        start = time.perf_counter()
+        design = transformed(model, test, columns)
+        logs, counts = predict_at(model, design, 0)
+        predict_seconds = time.perf_counter() - start
+        pred = prediction_frame(test, service, target, logs, counts, statistics)
+        meta = {"service": service, "feature_set": key, "split": FINAL_SPLIT.name,
+                "model": "lasso", "alpha": alpha, "train_rows": len(train),
+                "train_first_hour": str(train.hour.min()), "train_last_hour": str(train.hour.max()),
+                "eval_first_hour": str(test.hour.min()), "eval_last_hour": str(test.hour.max()),
+                "fit_seconds": model["fit_seconds"], "predict_seconds": predict_seconds,
+                "kkt_residual": model["kkt_residuals"][0],
+                "nonzero_coefficients": int((np.abs(model["coefficients"][0]) > 1e-9).sum())}
+        metrics.append({**meta, **score(pred)})
+        folder = out / service / FINAL_SPLIT.name
+        folder.mkdir(parents=True, exist_ok=True)
+        pred.to_parquet(folder / "lasso_predictions.parquet", index=False)
+        pd.DataFrame({"feature": model["feature_names"], "coefficient": model["coefficients"][0]}).to_csv(
+            folder / "selected_coefficients.csv", index=False)
+        joblib.dump({"encoder": model["encoder"], "scaler": model["scaler"], "columns": columns,
+                     "alpha": alpha, "coefficient": model["coefficients"][0],
+                     "intercept": float(model["intercepts"][0]), "target": target,
+                     "training_period": ["2023-01-01", "2024-01-01"]}, folder / "lasso_model.joblib")
+        pred["month"] = pred.hour.dt.month
+        for dimension in ("borough", "hour_of_day", "demand_level", "busy", "month"):
+            for group, part in pred.groupby(dimension, observed=True, sort=False):
+                breakdowns.append({"service": service, "split": FINAL_SPLIT.name, "model": "lasso",
+                                   "dimension": dimension, "group": str(group), **score(part)})
+        sources[service], policies[service] = manifest, frame.attrs["input_policy"]
+        del model, design, frame, train, test, pred
+    metrics, breakdowns = pd.DataFrame(metrics), pd.DataFrame(breakdowns)
+    metrics.to_csv(out / "metrics.csv", index=False)
+    breakdowns.to_csv(out / "error_breakdowns.csv", index=False)
+    config = {
+        "run_type": "fixed_alpha_final_test", "services": list(services),
+        "split": asdict(FINAL_SPLIT), "fixed_alphas": fixed_alphas,
+        "selection_dir": str(selection_dir),
+        "selection_file_sha256": hashlib.sha256(selected_path.read_bytes()).hexdigest(),
+        "source_feature_sets_sha256": feature_hash, "source_manifests": sources,
+        "model_input_policy": input_policy_metadata(), "service_input_policies": policies,
+        "alpha_search_performed": False, "test_2024_evaluated": True,
+        "python": platform.python_version(), "numpy": np.__version__,
+        "pandas": pd.__version__, "sklearn": sklearn.__version__,
+        "model_code_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "forecast_protocol": "Rolling one-hour-ahead; earlier observed test history is available.",
+        "metrics": "Pooled retained 2024 rows, not an average of validation/monthly metrics; training-only MASE scales and group thresholds.",
+    }
+    (out / "run_config.json").write_text(json.dumps(config, indent=2))
+    return metrics, breakdowns

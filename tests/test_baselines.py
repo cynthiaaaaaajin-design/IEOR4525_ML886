@@ -12,9 +12,9 @@ from baseline_models import (HistoricalMean, TimeSplit, VALIDATION_SPLITS,
                              score, split_frames, training_statistics)
 
 
-def synthetic_features():
+def synthetic_features(end="2023-08-01"):
     # Calendar-complete toy panel spanning a warmup, training and validation.
-    hours = pd.date_range("2022-12-01", "2023-08-01", freq="h", inclusive="left")
+    hours = pd.date_range("2022-12-01", end, freq="h", inclusive="left")
     rows = []
     for zone in (1, 2, 3):
         t = np.arange(len(hours))

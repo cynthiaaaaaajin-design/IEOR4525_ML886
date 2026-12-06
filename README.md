@@ -63,7 +63,35 @@ The 2024 model test remains disabled throughout this route. Package versions and
 - If `nyc_taxi_data_v2/` is already available from notebook 01, install the preparation dependencies listed below, run **02_feature_engineering.ipynb**, then follow route B from step 3.
 - Otherwise, install both the preparation and modeling dependencies, run **01_data_preparation.ipynb**, then **02_feature_engineering.ipynb**, then follow route B from step 3. This downloads about 13 GB of trip data; it is unnecessary when the three prepared feature files are available.
 
-For a quick code check without downloading any trip data, run `python -m unittest discover -s tests -v` after installing the modeling dependencies.
+For a quick code check without downloading any trip data, run `python -m unittest discover -s tests -v` after installing the modeling dependencies. Final-test API checks use synthetic data only and do not evaluate real 2024 outcomes.
+
+### Final 2024 evaluation: implemented, disabled by default
+
+`run_lasso(...)` remains the **2023 validation/alpha-selection** function. The separate `evaluate_lasso_2024(...)` function now supports the later final evaluation:
+
+1. Read exactly one frozen alpha per service from the validation run's `selected_alphas.csv`.
+2. Check that selection used pre-2024 windows and the same input policy, feature lists, and source manifests.
+3. Refit all encoders, scales, coefficients, MASE scales, and grouping thresholds on **all eligible January–December 2023 rows**. Fit only that single stored alpha; no new alpha search is performed.
+4. Evaluate on the eligible rows throughout 2024 and export pooled annual metrics, monthly/group breakdowns, predictions, coefficients, fitted models, and provenance to a new directory. Earlier observed 2024 demand may be used as history for subsequent one-hour-ahead forecasts; this is not a year-ahead forecast made in December 2023.
+
+Notebook 05 includes an optional `RUN_FINAL_TEST=False` cell that calls this function and evaluates the other Section 2 models on the same final split. Leave it false during validation work. Once the group has frozen all specifications, set it true for the final evaluation; do not revise alpha or the feature specification based on the resulting test scores.
+
+The standalone Lasso call is:
+
+```python
+from lasso_models import evaluate_lasso_2024
+
+final_metrics, final_breakdowns = evaluate_lasso_2024(
+    selection_dir="results/lasso/<your_frozen_2023_validation_run>",
+    feature_dir="features_v2",
+    output_dir="results/lasso_final_2024/<a_new_run_name>",
+    evaluate_2024=True,  # explicit opt-in; the default rejects final evaluation
+)
+```
+
+The final evaluator verifies that all twelve training and testing months are represented, subject to the documented hourly quality exclusions. Reusing a nonempty output directory is rejected. The API has been tested with synthetic full-year inputs; **no real 2024 model evaluation has been run in the saved project report**.
+
+**Reporting Lasso correctly:** both services currently select alpha `1e-6`, the lower boundary of the searched grid. Lasso is practically OLS-like at these weak penalties, rather than mathematically identical to unpenalized OLS. Report the coefficient-retention analysis as a regularization diagnostic, not successful feature selection. The name `selected_coefficients.csv` means coefficients at the selected alpha, not a small selected subset of predictors.
 
 ## Detailed usage
 
