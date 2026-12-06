@@ -7,13 +7,24 @@ Other model owners should reuse this filter to obtain comparable input rows.
 import numpy as np
 import pandas as pd
 
-POLICY_VERSION = "v3_shared_quality_flags_no_month"
+POLICY_VERSION = "v4_shared_quality_flags_cyclic_month"
 YELLOW_GAP_START = pd.Timestamp("2023-09-21 13:00")
 YELLOW_GAP_END = pd.Timestamp("2023-09-25 00:00")  # exclusive
 COUNT_SUFFIXES = {
     "lag1", "lag2", "lag3", "lag24", "lag168", "roll3", "roll24", "roll168",
     "samehour_4wk", "nbr_lag1", "nbr_roll3", "drop_lag1", "drop_sum3",
 }
+
+
+def cyclic_month_values(month):
+    """Return sine/cosine calendar features; no fitting or target data needed."""
+    values = np.asarray(month, dtype=np.float64)
+    if (values.ndim != 1 or not np.isfinite(values).all()
+            or (values < 1).any() or (values > 12).any()
+            or (values != np.floor(values)).any()):
+        raise ValueError("Month must be a one-dimensional array of integers from 1 to 12.")
+    angle = 2 * np.pi * (values - 1) / 12
+    return np.column_stack([np.sin(angle), np.cos(angle)])
 
 
 def transform_linear_numeric(frame):
@@ -88,7 +99,7 @@ def input_policy_metadata():
     return {
         "version": POLICY_VERSION,
         "linear_numeric": "log1p count history; trend = log1p(recent3mean)-log1p(previous3mean); weather/duration unchanged",
-        "month": "Excluded from shared default model feature lists for all model families; retained as a raw calendar column for analysis.",
+        "month": "Shared predictors month_sin=sin(2*pi*(month-1)/12), month_cos=cos(2*pi*(month-1)/12). Raw month retained for analysis, not one-hot encoded. Deterministic calendar values; scaling fits on training only.",
         "yellow_source_anomaly": {"start_inclusive": str(YELLOW_GAP_START),
                                   "end_exclusive": str(YELLOW_GAP_END),
                                   "handling": "Exclude target and all affected actual history dependencies; do not impute."},

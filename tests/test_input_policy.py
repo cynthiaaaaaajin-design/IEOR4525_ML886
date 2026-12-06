@@ -7,11 +7,34 @@ import pandas as pd
 
 from baseline_models import linear_model, load_inputs
 from model_input_policy import (YELLOW_GAP_START, YELLOW_GAP_END,
-                                transform_linear_numeric, valid_model_rows, input_policy_metadata)
+                                transform_linear_numeric, valid_model_rows, input_policy_metadata,
+                                cyclic_month_values)
 from test_baselines import synthetic_features, write_inputs
 
 
 class InputPolicyTests(unittest.TestCase):
+    def test_cyclic_month_geometry_and_validation(self):
+        values = cyclic_month_values([1, 4, 7, 10, 12])
+        np.testing.assert_allclose(values[:4], [[0, 1], [1, 0], [0, -1], [-1, 0]], atol=1e-14)
+        np.testing.assert_allclose(np.square(values).sum(axis=1), 1)
+        self.assertLess(np.linalg.norm(values[4]-values[0]), np.linalg.norm(values[2]-values[0]))
+        for invalid in [[0], [13], [1.5], [np.nan]]:
+            with self.assertRaises(ValueError):
+                cyclic_month_values(invalid)
+
+    def test_cyclic_month_enters_linear_model_without_log_or_one_hot(self):
+        frame = pd.DataFrame({"zone": [1]*12, "month": np.arange(1, 13)})
+        frame[["month_sin", "month_cos"]] = cyclic_month_values(frame.month)
+        target = 2+0.5*frame.month_sin-0.3*frame.month_cos
+        model = linear_model(list(frame)).fit(frame, target)
+        names = model.named_steps["preprocess"].get_feature_names_out()
+        self.assertIn("numeric__month_sin", names)
+        self.assertIn("numeric__month_cos", names)
+        self.assertFalse(any(name.startswith("categorical__month") for name in names))
+        np.testing.assert_allclose(model.predict(frame), target, atol=1e-8)
+        transformed = transform_linear_numeric(frame[["month_sin", "month_cos"]])
+        np.testing.assert_allclose(transformed, frame[["month_sin", "month_cos"]])
+
     def test_saved_quality_flag_is_used_and_stale_flags_rejected(self):
         with tempfile.TemporaryDirectory() as root:
             folder = Path(root)
@@ -27,6 +50,10 @@ class InputPolicyTests(unittest.TestCase):
             frame.loc[0, "valid_yellow_base"] = False
             frame.to_parquet(folder / "features.parquet", index=False)
             with self.assertRaisesRegex(ValueError, "quality flag disagrees"):
+                load_inputs(folder, "yellow")
+            meta["model_input_policy"]["version"] = "v3_shared_quality_flags_no_month"
+            (folder / "feature_manifest.json").write_text(json.dumps(meta))
+            with self.assertRaisesRegex(ValueError, "policy is stale"):
                 load_inputs(folder, "yellow")
 
     def test_log_counts_signed_trend_and_unchanged_weather_duration(self):
@@ -54,7 +81,7 @@ class InputPolicyTests(unittest.TestCase):
         self.assertTrue(cross[hours.get_loc(YELLOW_GAP_START)])
         self.assertFalse(cross[hours.get_loc(YELLOW_GAP_START+pd.Timedelta(hours=1))])
 
-    def test_month_is_not_encoded_or_passed_as_numeric(self):
+    def test_raw_month_is_not_encoded_or_passed_as_numeric(self):
         raw = pd.DataFrame({'zone':[1,2,1,2], 'month':[1,1,2,2],
                             'yellow_lag1':[1.,2.,3.,4.]})
         model = linear_model(list(raw)).fit(raw,[1.,2.,3.,4.])

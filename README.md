@@ -4,7 +4,7 @@ Predict next-hour pickups by NYC taxi zone using historical demand, calendar, ne
 
 Project models: historical mean, linear regression, Lasso, random forest, and XGBoost. Use expanding time validation in 2023 and a separate 2024 test. Report MAE, RMSE, seasonal MASE, and errors by borough, hour, and demand level. Vehicle repositioning is optional.
 
-**Section 2 report:** open **05_section2_report.ipynb** for the consolidated, executed analysis of historical mean, OLS, and Lasso. It contains methods, quality/coverage disclosures, six figure panels, metric interpretation, high-volume errors, timing, and a group handoff checklist. All notebook text, runtime messages, report analysis and figures are in English. The report also explains feature/window choices and one-hot encoding, audits Lasso retention across folds, and includes an assignment-alignment checklist and a short English presentation script. Month is a disclosed feature-specification deviation; later-period testing and the remaining group experiments are marked pending. Set `RUN_TRAINING=True` to rebuild experiments from prepared features; the default reads the saved revised runs. Exported tables and PNG/SVG figures go to `results/section2_report/<run>/`. The notebook embeds its executed outputs, so it can be read without rerunning; rerunning still requires the repository helpers and saved runs or prepared features.
+**Section 2 report:** open **05_section2_report.ipynb** for the consolidated, executed analysis of historical mean, OLS, and Lasso. It contains methods, quality/coverage disclosures, six figure panels, metric interpretation, high-volume errors, timing, and a group handoff checklist. All notebook text, runtime messages, report analysis and figures are in English. The report also explains feature/window choices and one-hot encoding, audits Lasso retention across folds, and includes an assignment-alignment checklist and a short English presentation script. Month is represented by shared sine/cosine calendar predictors; later-period testing and the remaining group experiments are marked pending. Set `RUN_TRAINING=True` to rebuild experiments from prepared features; the default reads the saved revised runs. Exported tables and PNG/SVG figures go to `results/section2_report/<run>/`. The notebook embeds its executed outputs, so it can be read without rerunning; rerunning still requires the repository helpers and saved runs or prepared features.
 
 ## Minimal reproduction
 
@@ -35,7 +35,7 @@ Open **05_section2_report.ipynb** on this branch. Its saved outputs include the 
      feature_manifest.json
    ```
 
-   Use the current shared-policy export: the Parquet must contain the four validity flags, and the JSON predictor lists must omit month. Do not mix files from different exports. No raw trip files or saved model-result directories are needed for this route.
+   Use the current shared-policy export: the Parquet must contain the four validity flags, and the JSON predictor lists must include `month_sin` and `month_cos` instead of raw `month`. Do not mix files from different exports. No raw trip files or saved model-result directories are needed for this route.
 
 3. Open **05_section2_report.ipynb** in VS Code or Jupyter, select the `.venv` Python kernel, set **`RUN_TRAINING = True`** in its configuration cell, and run all cells from top to bottom. This runs Historical Mean, OLS, seasonal naive, and Lasso for both services on all five 2023 validation folds, then creates the report tables and figures. **Do not run notebooks 03 and 04 first; notebook 05 already calls both training pipelines.**
 
@@ -53,7 +53,7 @@ Expected equal-fold validation MAE, approximately:
 
 | Service | Historical mean | OLS | Lasso |
 |---|---:|---:|---:|
-| Yellow | 3.47 | 2.89 | 2.89 |
+| Yellow | 3.47 | 2.90 | 2.90 |
 | FHVHV | 14.95 | 12.47 | 12.47 |
 
 The 2024 model test remains disabled throughout this route. Package versions and source manifests are recorded in each generated run configuration.
@@ -74,7 +74,7 @@ python -m pip install "numpy<3" "pandas>=2.2,<3" pyarrow duckdb shapely pyproj p
 ```
 
 1. Run all cells in **01_data_preparation.ipynb**. It downloads TLC trips for 2023–2024 plus December 2022 warmup, prepares hourly zone aggregates, and obtains NOAA weather, holidays, and zone neighbors. Outputs go to `nyc_taxi_data_v2/`. The default includes yellow, green, and FHVHV trips; green is optional. Full trip downloads total about 13 GB, processed one month at a time. Raw trip files are deleted after successful aggregation unless `KEEP_RAW_FILES=True`.
-2. Run all cells in **02_feature_engineering.ipynb**. It builds lagged, rolling, neighbor, weather, drop-off, and completed-trip duration features. Outputs go to `features_v2/`: `features.parquet`, `feature_sets.json`, and `feature_manifest.json`. The shared feature lists omit month. The Parquet includes per-feature-set quality flags; all model owners must use the relevant flag before training/evaluation. See the contract below and the notebook's RF/XGBoost example.
+2. Run all cells in **02_feature_engineering.ipynb**. It builds lagged, rolling, neighbor, weather, drop-off, and completed-trip duration features. Outputs go to `features_v2/`: `features.parquet`, `feature_sets.json`, and `feature_manifest.json`. The shared feature lists include cyclic month predictors (`month_sin`, `month_cos`) rather than raw month indicators. The Parquet includes per-feature-set quality flags; all model owners must use the relevant flag before training/evaluation. See the contract below and the notebook's RF/XGBoost example.
 3. Install `python -m pip install -r requirements-baselines.txt`, then run **03_baselines.ipynb** for historical mean and ordinary linear regression. It displays the saved run for yellow and FHVHV by default; set `RUN_TRAINING=True` to create a new run. It uses five expanding 2023 validation folds and keeps the 2024 final test disabled until explicitly enabled. See the notebook for the target, baseline, and MASE definitions. The implementation is in `baseline_models.py`; no fitting or downloads happen on import.
 4. Run **04_lasso_and_section2.ipynb** for Lasso regularization analysis and the Section 2 comparison. Its default displays the saved real-data run; set `RUN_TRAINING=True` to create a new run. `lasso_models.py` evaluates thirteen alpha values on the same five 2023 folds, scales every encoded column within training, and selects one alpha per service by mean validation MAE. Selected-alpha validation metrics are tuning scores, not independent test results; 2024 remains untouched. The notebook exports regularization and coefficient-path figures plus a short report draft.
 
@@ -98,16 +98,56 @@ python -m unittest discover -s tests -v
 
 ### Revised Section 2 input policy
 
-`model_input_policy.py` defines the common input policy. Notebook 01 and the base feature calculations in 02 remain unchanged. Notebook 02's model-input export now adds four validity flags and removes month from the shared default predictor lists; existing numeric feature columns and rows are preserved:
+`model_input_policy.py` defines the common input policy. Notebook 01 and the base feature calculations in 02 remain unchanged. Notebook 02's model-input export adds four validity flags plus two cyclic month columns to the shared default predictor lists; all previously exported feature values and rows are preserved:
 
 - Linear regression and Lasso apply `log1p` to nonnegative demand-count predictors. Signed `trend3` becomes `log1p(recent three-hour mean) - log1p(previous three-hour mean)`. Weather and duration stay on their existing scales. Transformations are deterministic; scaling still fits within each training fold.
-- `month` is excluded from the shared default predictor lists for all model families. Its raw column is retained for analysis. This keeps the default inputs aligned and avoids unseen-month aliasing in the linear models.
+- All model families use `month_sin` and `month_cos` as ordinary numeric predictors. Raw `month` remains available for analysis but is not selected or one-hot encoded. This retains the requested month information without aliasing an unseen month to January. See the migration details below.
 - Yellow's documented source-coverage anomaly, **2023-09-21 13:00 through 2023-09-24 23:00**, is masked: exclude affected targets and every row whose selected Yellow history features depend on that interval. Seasonal MASE history is covered too. This is a data-quality exclusion, not zero filling or demand imputation. Independent FHVHV base rows are unchanged; cross-service models using Yellow history must apply the mask too.
 - For consistent comparisons, other model owners can reuse `baseline_models.load_inputs(...)`, which reads and verifies the saved quality flag and returns the original-scale predictors with the common quality mask. Alternatively, filter on the Boolean column named by `feature_manifest.json["quality_flags"][feature_key]` before selecting X from the explicit JSON feature list. Flags must never be predictors. The log transformation occurs only inside `linear_model()` and is not imposed on tree models. Policy version, exclusions, and preprocessing are saved in each run config. Compare model families on the same per-service rows; own-service vs combined-service comparisons must use the intersection of both validity flags.
 - Revised and shared-policy results are in new `revised_*` / `shared_*` run directories; the earlier runs and Claude diagnostics are preserved. Changes to feature form and data coverage mean old/new metrics are not a controlled single-change comparison. Claude's fixed-row diagnostic variants provide that comparison.
 - Lasso's KKT check now requires residual `<= 1e-3 * alpha + 1e-8`, rather than a fixed absolute tolerance. Selected-alpha validation scores remain tuning scores. The 2024 test remains unused.
 
 Both notebooks use relative paths. In Colab, clone the full repository and change into its folder before running. Generated data, features, and local archives are ignored by Git. Weather assumes prior-hour reports are accessible by the next hour; DST-ambiguous and nonexistent hours and affected histories are excluded.
+
+### Monthly seasonality: current encoding and migration (policy v4)
+
+The assignment requests month as a predictor. The shared export now represents it with:
+
+```python
+month_sin = np.sin(2 * np.pi * (month - 1) / 12)
+month_cos = np.cos(2 * np.pi * (month - 1) / 12)
+```
+
+`month` is the known calendar month, from 1 to 12. January maps to `(0, 1)`, April to `(1, 0)`, July to `(0, -1)`, and December is close to January on the annual circle. No target values or learned statistics are used to create these columns. They enter linear regression, Lasso, Random Forest, and XGBoost as numeric predictors; **do not one-hot encode or log-transform the two cyclic columns**. Any model scaling is fitted within each training fold.
+
+The change has three stages:
+
+1. The original linear model used month one-hot indicators. Each expanding fold validated on an unseen month, which encoded as all zero and aliased the dropped January reference.
+2. Policy v3 temporarily omitted month from the shared default feature lists. Those no-month experiments are retained as an archived comparison.
+3. **Current policy v4** uses `month_sin` and `month_cos` in every shared feature list, satisfying the month-feature requirement with a smooth annual seasonal representation. This assumes a sinusoidal seasonal component; it is not equivalent to unrestricted month-specific effects and does not guarantee better accuracy.
+
+Only notebook 02's model-input export and the shared policy helper need this change. Notebook 01 does not need to be rerun when `nyc_taxi_data_v2/` is already available. The two cyclic columns are added; the original `month`, historical features, targets, rows, four validity flags, and time windows are preserved. Default base lists have **29 predictors** and cross-service lists have **45 predictors**, before one-hot expansion. The full table has **55 columns**, including targets and quality flags; never use all columns as predictors.
+
+**What each teammate needs to do:**
+
+- Pull this branch and rerun notebook 02 with the existing prepared data, or obtain all three files from the same new `features_v2/` export.
+- Check that `feature_manifest.json["model_input_policy"]["version"]` is `v4_shared_quality_flags_cyclic_month` and `month_encoding.columns` contains both cyclic names. Policy checks reject stale flagged exports; do not mix old and new JSON/Parquet files.
+- Retrain models using the new JSON predictor list and the same quality flags, expanding folds, target, and metrics. For cross-service comparisons, continue to use the intersection of the two validity flags.
+- Reproduce Section 2 by setting `RUN_TRAINING=True` in notebook 05. Both OLS and the full Lasso alpha grid must be rerun; the earlier selected alpha is not automatically reused.
+- Keep 2024 unused for model selection. The current update uses 2023 validation only.
+
+#### Recorded effect of adding cyclic month
+
+The v4 run uses exactly the same training/evaluation rows and original feature values as the preceding v3 no-month run; only the two calendar predictors are added. Both models and the full Lasso alpha grid were rerun on 2023 validation. Equal-fold mean MAE:
+
+| Service | Model | No month (v3) | Cyclic month (v4) |
+|---|---|---:|---:|
+| Yellow | OLS | 2.89265 | 2.90036 |
+| Yellow | Lasso | 2.89262 | 2.90055 |
+| FHVHV | OLS | 12.47373 | 12.47249 |
+| FHVHV | Lasso | 12.47383 | 12.47314 |
+
+The changes are small: Yellow count MAE is slightly higher, while FHVHV is essentially unchanged. Historical Mean and seasonal-naive results are unchanged. Cyclic month is included to represent the requested calendar information explicitly, not to claim a universal accuracy gain. These are validation comparisons; 2024 remains unused for model evaluation. Notebook 05 includes the recorded comparison when the archived no-month run is available locally; that archive is not needed to reproduce the current v4 models.
 
 ### RF / XGBoost handoff
 
