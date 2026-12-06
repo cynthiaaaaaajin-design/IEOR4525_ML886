@@ -1,0 +1,445 @@
+{
+  "services": [
+    "yellow",
+    "fhvhv"
+  ],
+  "splits": [
+    {
+      "name": "val_2023_07",
+      "train_end": "2023-07-01",
+      "eval_start": "2023-07-01",
+      "eval_end": "2023-08-01 00:00:00"
+    },
+    {
+      "name": "val_2023_08",
+      "train_end": "2023-08-01",
+      "eval_start": "2023-08-01",
+      "eval_end": "2023-09-01 00:00:00"
+    },
+    {
+      "name": "val_2023_09",
+      "train_end": "2023-09-01",
+      "eval_start": "2023-09-01",
+      "eval_end": "2023-10-01 00:00:00"
+    },
+    {
+      "name": "val_2023_10",
+      "train_end": "2023-10-01",
+      "eval_start": "2023-10-01",
+      "eval_end": "2023-11-01 00:00:00"
+    },
+    {
+      "name": "val_2023_11",
+      "train_end": "2023-11-01",
+      "eval_start": "2023-11-01",
+      "eval_end": "2023-12-01 00:00:00"
+    }
+  ],
+  "include_final_test": false,
+  "python": "3.9.6",
+  "numpy": "1.26.4",
+  "pandas": "2.2.3",
+  "sklearn": "1.6.1",
+  "source_manifests": {
+    "yellow": {
+      "raw_rows": 2303880,
+      "zones": 263,
+      "raw_hours": 8760,
+      "start": "2022-12-01 00:00:00",
+      "end": "2023-11-30 23:00:00",
+      "warmup_hours": 672,
+      "rows_after_warmup_before_time_filter": 2127144,
+      "invalid_local_hours": [
+        "2023-03-12 02:00:00",
+        "2023-11-05 01:00:00"
+      ],
+      "rows_excluded_for_invalid_target_or_history": 134919,
+      "output_rows": 1978023,
+      "output_columns": 55,
+      "weather_lag_hours": 1,
+      "timezone": "America/New_York",
+      "timestamp_policy": "Naive local-clock grid; exclude DST-ambiguous/nonexistent hours and all required histories touching them.",
+      "duration_features": "Previous-hour completed-trip means by destination zone; city mean weighted by completed-trip count; forward fallback only.",
+      "weather_provenance": "NOAA Central Park observed weather; prior-hour reports assumed accessible by next hour; exact live latency unverified.",
+      "raw_trip_provenance": "01_data_preparation.ipynb and data_prep_manifest.json record source URLs, hashes, months, and filter rules.",
+      "holiday_policy": "Actual and observed US federal holiday dates; additional events not encoded.",
+      "neighbor_policy": "50-foot buffered adjacency plus 3-nearest-centroid fallback for isolated zones; equal weights.",
+      "rows_before_study_filter": 1992225,
+      "study_start": "2023-01-01 00:00:00",
+      "study_end_exclusive": "2023-12-01 00:00:00",
+      "preparation_manifest": "nyc_taxi_data_v2/data_prep_manifest.json",
+      "feature_counts": {
+        "fhvhv_base": 29,
+        "fhvhv_plus_yellow": 45,
+        "yellow_base": 29,
+        "yellow_plus_fhvhv": 45
+      },
+      "model_input_policy": {
+        "version": "v4_shared_quality_flags_cyclic_month",
+        "linear_numeric": "log1p count history; trend = log1p(recent3mean)-log1p(previous3mean); weather/duration unchanged",
+        "month": "Shared predictors month_sin=sin(2*pi*(month-1)/12), month_cos=cos(2*pi*(month-1)/12). Raw month retained for analysis, not one-hot encoded. Deterministic calendar values; scaling fits on training only.",
+        "yellow_source_anomaly": {
+          "start_inclusive": "2023-09-21 13:00:00",
+          "end_exclusive": "2023-09-25 00:00:00",
+          "handling": "Exclude target and all affected actual history dependencies; do not impute."
+        }
+      },
+      "quality_flags": {
+        "fhvhv_base": "valid_fhvhv_base",
+        "fhvhv_plus_yellow": "valid_fhvhv_plus_yellow",
+        "yellow_base": "valid_yellow_base",
+        "yellow_plus_fhvhv": "valid_yellow_plus_fhvhv"
+      },
+      "month_encoding": {
+        "columns": [
+          "month_sin",
+          "month_cos"
+        ],
+        "period": 12,
+        "offset": 1,
+        "uses_target": false
+      },
+      "valid_rows_by_feature_set": {
+        "fhvhv_base": 1978023,
+        "fhvhv_plus_yellow": 1849153,
+        "yellow_base": 1848890,
+        "yellow_plus_fhvhv": 1848890
+      },
+      "checks": {
+        "sampled_feature_recomputation": "passed",
+        "current_and_future_input_perturbation": "passed",
+        "output_missing_values": 0,
+        "output_duplicate_keys": 0,
+        "shared_quality_flags": "passed"
+      }
+    },
+    "fhvhv": {
+      "raw_rows": 2303880,
+      "zones": 263,
+      "raw_hours": 8760,
+      "start": "2022-12-01 00:00:00",
+      "end": "2023-11-30 23:00:00",
+      "warmup_hours": 672,
+      "rows_after_warmup_before_time_filter": 2127144,
+      "invalid_local_hours": [
+        "2023-03-12 02:00:00",
+        "2023-11-05 01:00:00"
+      ],
+      "rows_excluded_for_invalid_target_or_history": 134919,
+      "output_rows": 1978023,
+      "output_columns": 55,
+      "weather_lag_hours": 1,
+      "timezone": "America/New_York",
+      "timestamp_policy": "Naive local-clock grid; exclude DST-ambiguous/nonexistent hours and all required histories touching them.",
+      "duration_features": "Previous-hour completed-trip means by destination zone; city mean weighted by completed-trip count; forward fallback only.",
+      "weather_provenance": "NOAA Central Park observed weather; prior-hour reports assumed accessible by next hour; exact live latency unverified.",
+      "raw_trip_provenance": "01_data_preparation.ipynb and data_prep_manifest.json record source URLs, hashes, months, and filter rules.",
+      "holiday_policy": "Actual and observed US federal holiday dates; additional events not encoded.",
+      "neighbor_policy": "50-foot buffered adjacency plus 3-nearest-centroid fallback for isolated zones; equal weights.",
+      "rows_before_study_filter": 1992225,
+      "study_start": "2023-01-01 00:00:00",
+      "study_end_exclusive": "2023-12-01 00:00:00",
+      "preparation_manifest": "nyc_taxi_data_v2/data_prep_manifest.json",
+      "feature_counts": {
+        "fhvhv_base": 29,
+        "fhvhv_plus_yellow": 45,
+        "yellow_base": 29,
+        "yellow_plus_fhvhv": 45
+      },
+      "model_input_policy": {
+        "version": "v4_shared_quality_flags_cyclic_month",
+        "linear_numeric": "log1p count history; trend = log1p(recent3mean)-log1p(previous3mean); weather/duration unchanged",
+        "month": "Shared predictors month_sin=sin(2*pi*(month-1)/12), month_cos=cos(2*pi*(month-1)/12). Raw month retained for analysis, not one-hot encoded. Deterministic calendar values; scaling fits on training only.",
+        "yellow_source_anomaly": {
+          "start_inclusive": "2023-09-21 13:00:00",
+          "end_exclusive": "2023-09-25 00:00:00",
+          "handling": "Exclude target and all affected actual history dependencies; do not impute."
+        }
+      },
+      "quality_flags": {
+        "fhvhv_base": "valid_fhvhv_base",
+        "fhvhv_plus_yellow": "valid_fhvhv_plus_yellow",
+        "yellow_base": "valid_yellow_base",
+        "yellow_plus_fhvhv": "valid_yellow_plus_fhvhv"
+      },
+      "month_encoding": {
+        "columns": [
+          "month_sin",
+          "month_cos"
+        ],
+        "period": 12,
+        "offset": 1,
+        "uses_target": false
+      },
+      "valid_rows_by_feature_set": {
+        "fhvhv_base": 1978023,
+        "fhvhv_plus_yellow": 1849153,
+        "yellow_base": 1848890,
+        "yellow_plus_fhvhv": 1848890
+      },
+      "checks": {
+        "sampled_feature_recomputation": "passed",
+        "current_and_future_input_perturbation": "passed",
+        "output_missing_values": 0,
+        "output_duplicate_keys": 0,
+        "shared_quality_flags": "passed"
+      }
+    }
+  },
+  "model_input_policy": {
+    "version": "v4_shared_quality_flags_cyclic_month",
+    "linear_numeric": "log1p count history; trend = log1p(recent3mean)-log1p(previous3mean); weather/duration unchanged",
+    "month": "Shared predictors month_sin=sin(2*pi*(month-1)/12), month_cos=cos(2*pi*(month-1)/12). Raw month retained for analysis, not one-hot encoded. Deterministic calendar values; scaling fits on training only.",
+    "yellow_source_anomaly": {
+      "start_inclusive": "2023-09-21 13:00:00",
+      "end_exclusive": "2023-09-25 00:00:00",
+      "handling": "Exclude target and all affected actual history dependencies; do not impute."
+    }
+  },
+  "service_input_policies": {
+    "yellow": {
+      "version": "v4_shared_quality_flags_cyclic_month",
+      "quality_flag": "valid_yellow_base",
+      "source_files": {
+        "features.parquet": {
+          "path": "features_v2/features.parquet",
+          "sha256": "e78eb920ef78be5af709d9761a7f0b2694cb78d954cecbf43571dad9241097e9"
+        },
+        "feature_sets.json": {
+          "path": "features_v2/feature_sets.json",
+          "sha256": "7e0fa78be28edd2889ed72bab045bcd894d6b49a2cd40d889d8bbf14f02f2fa9"
+        },
+        "feature_manifest.json": {
+          "path": "features_v2/feature_manifest.json",
+          "sha256": "14d9a2d5e4c2cdfb68e51f3a199c00c3ffa6697817f0aac28b11e50c07f87e7e"
+        }
+      }
+    },
+    "fhvhv": {
+      "version": "v4_shared_quality_flags_cyclic_month",
+      "quality_flag": "valid_fhvhv_base",
+      "source_files": {
+        "features.parquet": {
+          "path": "features_v2/features.parquet",
+          "sha256": "e78eb920ef78be5af709d9761a7f0b2694cb78d954cecbf43571dad9241097e9"
+        },
+        "feature_sets.json": {
+          "path": "features_v2/feature_sets.json",
+          "sha256": "7e0fa78be28edd2889ed72bab045bcd894d6b49a2cd40d889d8bbf14f02f2fa9"
+        },
+        "feature_manifest.json": {
+          "path": "features_v2/feature_manifest.json",
+          "sha256": "14d9a2d5e4c2cdfb68e51f3a199c00c3ffa6697817f0aac28b11e50c07f87e7e"
+        }
+      }
+    }
+  },
+  "validation_only": true,
+  "feature_set_scope": "own-service base",
+  "primary_metrics": "Equal-weight averages across all five validation fold scores.",
+  "fit_seconds": "Total model fit time including the inner early-stopping fit when applicable.",
+  "forecast_protocol": "Rolling one-hour-ahead pickup counts with previously observed history.",
+  "clock": {
+    "started": {
+      "new_york": "2026-12-05T21:45:18-05:00",
+      "utc": "2026-12-06T02:45:18+00:00"
+    }
+  },
+  "baseline_only": true,
+  "baseline_folds_complete": 20,
+  "baseline_folds_expected": 20,
+  "tuning_folds_complete": 0,
+  "batch_state": "complete",
+  "completed_checkpoints": [
+    "fhvhv-rf-base-2023-07",
+    "fhvhv-xgb-base-2023-07",
+    "fhvhv-rf-base-2023-08",
+    "fhvhv-xgb-base-2023-08",
+    "fhvhv-rf-base-2023-09",
+    "fhvhv-xgb-base-2023-09",
+    "fhvhv-rf-base-2023-10",
+    "fhvhv-xgb-base-2023-10",
+    "fhvhv-rf-base-2023-11",
+    "fhvhv-xgb-base-2023-11",
+    "yellow-rf-base-2023-07",
+    "yellow-xgb-base-2023-07",
+    "yellow-rf-base-2023-08",
+    "yellow-xgb-base-2023-08",
+    "yellow-rf-base-2023-09",
+    "yellow-xgb-base-2023-09",
+    "yellow-rf-base-2023-10",
+    "yellow-xgb-base-2023-10",
+    "yellow-rf-base-2023-11",
+    "yellow-xgb-base-2023-11"
+  ],
+  "final_status": {
+    "completed_at": {
+      "new_york": "2026-12-06T10:53:01-05:00",
+      "utc": "2026-12-06T15:53:01+00:00"
+    },
+    "wall_seconds": 47263,
+    "stop_reason": "All 20 baseline folds completed. Tuning deferred pending team discussion."
+  },
+  "source_code": {
+    "data_preparation_commit": "1d4457e7bd7289a8e10216a0ddf2b2e05d530999",
+    "feature_engineering_commit": "8a39ec4f87aaefe67ffa58e1241c3ca86a68573d"
+  },
+  "runtime": {
+    "hardware": "Apple M3, 8 GiB unified memory",
+    "max_training_threads": 4,
+    "seed": 42
+  },
+  "verified_coverage": {
+    "yellow": {
+      "rows_before_flags": {
+        "2023-01": 188834,
+        "2023-02": 175421,
+        "2023-03": 150173,
+        "2023-04": 187519,
+        "2023-05": 194094,
+        "2023-06": 187256,
+        "2023-07": 194883,
+        "2023-08": 193305,
+        "2023-09": 188571,
+        "2023-10": 191464,
+        "2023-11": 126503
+      },
+      "rows_after_flags": {
+        "2023-01": 188834,
+        "2023-02": 175421,
+        "2023-03": 150173,
+        "2023-04": 187519,
+        "2023-05": 194094,
+        "2023-06": 187256,
+        "2023-07": 194883,
+        "2023-08": 193305,
+        "2023-09": 128870,
+        "2023-10": 122032,
+        "2023-11": 126503
+      },
+      "sampled_panel_keys": 256,
+      "raw_pickup_checks": {
+        "2023-07": 64,
+        "2023-09": 64
+      },
+      "predictors": [
+        "zone",
+        "borough",
+        "hour_of_day",
+        "day_of_week",
+        "month_sin",
+        "month_cos",
+        "is_weekend",
+        "is_holiday",
+        "temp_c",
+        "wind_kmh",
+        "precip_mm_prev_hour",
+        "is_raining",
+        "precip_3h",
+        "yellow_lag1",
+        "yellow_lag2",
+        "yellow_lag3",
+        "yellow_lag24",
+        "yellow_lag168",
+        "yellow_roll3",
+        "yellow_roll24",
+        "yellow_roll168",
+        "yellow_samehour_4wk",
+        "yellow_trend3",
+        "yellow_nbr_lag1",
+        "yellow_nbr_roll3",
+        "yellow_drop_lag1",
+        "yellow_drop_sum3",
+        "yellow_dur_lag1",
+        "yellow_city_dur_lag1"
+      ]
+    },
+    "fhvhv": {
+      "rows_before_flags": {
+        "2023-01": 188834,
+        "2023-02": 175421,
+        "2023-03": 150173,
+        "2023-04": 187519,
+        "2023-05": 194094,
+        "2023-06": 187256,
+        "2023-07": 194883,
+        "2023-08": 193305,
+        "2023-09": 188571,
+        "2023-10": 191464,
+        "2023-11": 126503
+      },
+      "rows_after_flags": {
+        "2023-01": 188834,
+        "2023-02": 175421,
+        "2023-03": 150173,
+        "2023-04": 187519,
+        "2023-05": 194094,
+        "2023-06": 187256,
+        "2023-07": 194883,
+        "2023-08": 193305,
+        "2023-09": 188571,
+        "2023-10": 191464,
+        "2023-11": 126503
+      },
+      "sampled_panel_keys": 256,
+      "raw_pickup_checks": {
+        "2023-07": 64,
+        "2023-09": 64
+      },
+      "predictors": [
+        "zone",
+        "borough",
+        "hour_of_day",
+        "day_of_week",
+        "month_sin",
+        "month_cos",
+        "is_weekend",
+        "is_holiday",
+        "temp_c",
+        "wind_kmh",
+        "precip_mm_prev_hour",
+        "is_raining",
+        "precip_3h",
+        "fhvhv_lag1",
+        "fhvhv_lag2",
+        "fhvhv_lag3",
+        "fhvhv_lag24",
+        "fhvhv_lag168",
+        "fhvhv_roll3",
+        "fhvhv_roll24",
+        "fhvhv_roll168",
+        "fhvhv_samehour_4wk",
+        "fhvhv_trend3",
+        "fhvhv_nbr_lag1",
+        "fhvhv_nbr_roll3",
+        "fhvhv_drop_lag1",
+        "fhvhv_drop_sum3",
+        "fhvhv_dur_lag1",
+        "fhvhv_city_dur_lag1"
+      ]
+    }
+  },
+  "baseline_parameters": {
+    "random_forest": {
+      "n_estimators": 100,
+      "max_depth": 16,
+      "n_jobs": 4,
+      "random_state": 42
+    },
+    "xgboost": {
+      "n_estimators": 100,
+      "tree_method": "hist",
+      "enable_categorical": true,
+      "objective": "reg:squarederror",
+      "n_jobs": 4,
+      "random_state": 42
+    }
+  },
+  "recorded_package_versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "pyarrow": "19.0.1",
+    "scikit-learn": "1.6.1",
+    "xgboost": "2.1.4"
+  }
+}

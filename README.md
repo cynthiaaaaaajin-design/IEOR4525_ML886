@@ -6,6 +6,20 @@ Project models: historical mean, linear regression, Lasso, random forest, and XG
 
 **Section 2 report:** open **05_section2_report.ipynb** for the consolidated, executed analysis of historical mean, OLS, and Lasso. It contains methods, quality/coverage disclosures, six figure panels, metric interpretation, high-volume errors, timing, and a group handoff checklist. All notebook text, runtime messages, report analysis and figures are in English. The report also explains feature/window choices and one-hot encoding, audits Lasso retention across folds, and includes an assignment-alignment checklist and a short English presentation script. Month is represented by shared sine/cosine calendar predictors; later-period testing and the remaining group experiments are marked pending. Set `RUN_TRAINING=True` to rebuild experiments from prepared features; the default reads the saved revised runs. Exported tables and PNG/SVG figures go to `results/section2_report/<run>/`. The notebook embeds its executed outputs, so it can be read without rerunning; rerunning still requires the repository helpers and saved runs or prepared features.
 
+## Sections 3–4: Random Forest and XGBoost baseline
+
+Open [the executed Sections 3–4 notebook](06_sections_3_4_report.ipynb) to view the 20 untuned runs on the shared July–November 2023 folds. The notebook reads the committed [fold metrics](reports/sections_3_4/metrics.csv), [compute costs](reports/sections_3_4/fold_costs.csv), and [run configuration](reports/sections_3_4/run_config.json). The run ended after the baseline evaluation. Hyperparameter tuning and the 2024 test are pending.
+
+To reproduce a fold, use the three matching notebook 02 exports in `features_v2/` and install the tree-model dependencies. On macOS, XGBoost also needs an OpenMP runtime such as Homebrew's `libomp`. The shared v4 feature lists and validity flags must be present. The run configuration records hashes for the specific 2023 export used for the saved results.
+
+```bash
+python -m pip install -r requirements-trees.txt
+python tree_models.py --service yellow --model xgboost --split val_2023_07 \
+  --output-dir results/trees/reproduction
+```
+
+Choose `yellow` or `fhvhv`, `random_forest` or `xgboost`, and one of the five documented split IDs. The command saves metrics and prediction Parquet files organized by service and fold. Per-row predictions for the original run are available separately for the evaluation team.
+
 ## Minimal reproduction
 
 ### A. Read the report without rerunning anything
