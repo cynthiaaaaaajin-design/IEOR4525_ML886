@@ -33,6 +33,12 @@ python replay_xgb_trial.py --service yellow --trial 20 --split val_2023_07 \
   --output-dir results/trees/yellow_trial_020_replay
 ```
 
+## Current Section 2 validation results
+
+The full five-fold run `validation_20261207_173957` regenerates both services with the current code. The [English analysis](section2_results/analysis.md), [fold metrics](section2_results/validation/lasso/section2_fold_metrics.csv), [summary](section2_results/validation/lasso/section2_summary.csv), figures, and compact baseline/Lasso configurations are committed under `section2_results/`. These are July–November 2023 validation metrics, not 2024 test scores. The new headline metrics exactly reproduce the previous saved results.
+
+Matching baseline/Lasso input fingerprints and the selected alpha mapping are now recorded. With unchanged matching prepared inputs and specification, `section2_results/validation/lasso` is ready to supply selection metadata for the later frozen-protocol final evaluation; another validation run is not required. Full per-row predictions and fitted fold models remain in the local `results/` directories. The notebook defaults point to this new run and keep training and final testing disabled when reading its saved outputs.
+
 ## Minimal reproduction
 
 ### A. Read the report without rerunning anything
@@ -44,14 +50,14 @@ Open **05_section2_report.ipynb** on this branch. Its saved outputs include the 
 1. Get this branch and install the modeling dependencies. Python 3.12 was used for the recorded experiments:
 
    ```bash
-   git clone --branch cynthia/section2-models https://github.com/cynthiaaaaaajin-design/IEOR4525_ML886.git
+   git clone --branch main https://github.com/cynthiaaaaaajin-design/IEOR4525_ML886.git
    cd IEOR4525_ML886
    python3 -m venv .venv
    source .venv/bin/activate
    python -m pip install -r requirements-baselines.txt
    ```
 
-   If the repository is already cloned, switch to `cynthia/section2-models` and pull its latest changes instead of cloning again.
+   If the repository is already cloned, switch to `main` and pull its latest changes instead of cloning again.
 
 2. Obtain the following **three matching files from the updated notebook 02**, and place them here:
 
@@ -109,7 +115,7 @@ The standalone Lasso call is:
 from lasso_models import evaluate_lasso_2024
 
 final_metrics, final_breakdowns = evaluate_lasso_2024(
-    selection_dir="results/lasso/<your_frozen_2023_validation_run>",
+    selection_dir="section2_results/validation/lasso",
     feature_dir="features_v2",
     output_dir="results/lasso_final_2024/<a_new_run_name>",
     evaluate_2024=True,  # explicit opt-in; the default rejects final evaluation
@@ -122,14 +128,14 @@ The final evaluator verifies that all twelve training and testing months are rep
 
 Baseline and Lasso validation runs use the same fingerprint function in `baseline_models.py`. Baselines save `input_fingerprints`; Lasso saves `selection_fingerprints`. When combining their scores, `run_lasso(..., baseline_dir=...)` requires matching per-service fingerprints, including time splits, predictor lists and policy. Descriptive manifest totals may differ after a later export extension.
 
-Older saved validation reports remain valid historical results, but their configs lack the new input fingerprints and/or recorded alpha mapping. **Rerun full five-fold 2023 selection with the current code before final testing**; do not manually add integrity fields to an old config. For a combined baseline/Lasso comparison, regenerate the baseline run too; notebook 05 with `RUN_TRAINING=True` runs both in the correct order. From prepared `features_v2/`, create a fresh selection run with:
+The current committed validation snapshot already contains these integrity fields and the recorded alpha mapping. Older saved validation reports remain valid historical results, but configs missing those fields cannot be used for final evaluation. Regenerate such runs rather than manually adding integrity fields. If the prepared inputs or specification change, rerun full five-fold 2023 selection; for a combined baseline/Lasso comparison, regenerate baselines too. Notebook 05 with `RUN_TRAINING=True` runs both in the correct order. To create a separate new selection run from prepared `features_v2/`:
 
 ```python
 from lasso_models import run_lasso
 run_lasso(feature_dir="features_v2", output_dir="results/lasso/<a_new_2023_run_name>")
 ```
 
-Use that new directory as `selection_dir` in the final call above. Alternatively, set `RUN_TRAINING=True` in notebook 05 to regenerate both baseline and Lasso validation runs; leave `RUN_FINAL_TEST=False` until the group freezes its protocol. `load_inputs` now strictly rejects exports without the current policy, per-feature-set quality flags, and cyclic month predictors; regenerate those exports with notebook 02.
+For a newly generated run, use its directory as `selection_dir` instead of the committed snapshot in the final call above. Alternatively, set `RUN_TRAINING=True` in notebook 05 to regenerate both baseline and Lasso validation runs; leave `RUN_FINAL_TEST=False` until the group freezes its protocol. `load_inputs` now strictly rejects exports without the current policy, per-feature-set quality flags, and cyclic month predictors; regenerate those exports with notebook 02.
 
 The API has been tested with synthetic full-year inputs; **no real 2024 model evaluation has been run in the saved project report**.
 

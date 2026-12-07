@@ -1,0 +1,11 @@
+service,split,encoded_predictors,nonzero_coefficients,numeric_predictors,numeric_retained
+yellow,val_2023_07,321,315,25,25
+yellow,val_2023_08,321,314,25,25
+yellow,val_2023_09,321,315,25,25
+yellow,val_2023_10,321,315,25,25
+yellow,val_2023_11,321,314,25,25
+fhvhv,val_2023_07,321,314,25,24
+fhvhv,val_2023_08,321,315,25,24
+fhvhv,val_2023_09,321,315,25,24
+fhvhv,val_2023_10,321,315,25,24
+fhvhv,val_2023_11,321,315,25,24

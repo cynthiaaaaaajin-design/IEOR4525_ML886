@@ -1,0 +1,7 @@
+service,model,mean_fit_seconds,fit_scope,mean_prediction_seconds_per_100k_rows
+yellow,historical_mean,0.096578133595176,one model,0.006818670269960905
+yellow,linear_regression,5.540315416804515,one model,0.08627135266967458
+yellow,lasso,8.000482091400773,all 13 alphas jointly,0.09470775556912678
+fhvhv,historical_mean,0.07945785818155851,one model,0.006351742630253211
+fhvhv,linear_regression,6.466693400032819,one model,0.09126252050328001
+fhvhv,lasso,5.148109608213417,all 13 alphas jointly,0.09819607421817562
