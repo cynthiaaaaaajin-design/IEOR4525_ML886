@@ -8,7 +8,7 @@ Project models: historical mean, linear regression, Lasso, random forest, and XG
 
 ## Sections 3–4: Random Forest and XGBoost baseline
 
-Open [the executed Sections 3–4 notebook](06_sections_3_4_report.ipynb) to view the 20 untuned runs on the shared July–November 2023 folds. The notebook reads the committed [fold metrics](reports/sections_3_4/metrics.csv), [compute costs](reports/sections_3_4/fold_costs.csv), and [run configuration](reports/sections_3_4/run_config.json). XGBoost tuning is documented in the next section. The 2024 test is pending.
+Open [the executed Sections 3–4 notebook](06_random_forest_and_xgboost_untuned.ipynb) to view the 20 untuned runs on the shared July–November 2023 folds. The notebook reads the committed [fold metrics](reports/sections_3_4/metrics.csv), [compute costs](reports/sections_3_4/fold_costs.csv), and [run configuration](reports/sections_3_4/run_config.json). XGBoost tuning is documented in the next section. The 2024 test is pending.
 
 To reproduce a fold, use the three matching notebook 02 exports in `features_v2/` and install the tree-model dependencies. On macOS, XGBoost also needs an OpenMP runtime such as Homebrew's `libomp`. The shared v4 feature lists and validity flags must be present. The run configuration records hashes for the specific 2023 export used for the saved results.
 
@@ -22,7 +22,7 @@ Choose `yellow` or `fhvhv`, `random_forest` or `xgboost`, and one of the five do
 
 ## Section 4: XGBoost tuning
 
-Open [the executed XGBoost tuning notebook](07_xgboost_tuning.ipynb) for the search strategy, parameter ranges, timing, and interpretation of 44 candidates and 220 evaluations across the five shared 2023 folds. The results folder contains [candidate summaries](reports/xgboost_tuning/trials.csv), [all candidate-fold scores](reports/xgboost_tuning/all_candidate_fold_metrics.csv), [shortlisted fold scores in the Section 2 schema](reports/xgboost_tuning/metrics.csv), and [run settings](reports/xgboost_tuning/run_config.json). The shortlisted model identifiers keep the two Yellow candidates distinct for comparison. Shortlisted fitted fold models, category encodings, and zone-hour predictions are available separately for the evaluation team.
+Open [the executed XGBoost tuning notebook](07_xgboost_tuned.ipynb) for the search strategy, parameter ranges, timing, and interpretation of 44 candidates and 220 evaluations across the five shared 2023 folds. The results folder contains [candidate summaries](reports/xgboost_tuning/trials.csv), [all candidate-fold scores](reports/xgboost_tuning/all_candidate_fold_metrics.csv), [shortlisted fold scores in the Section 2 schema](reports/xgboost_tuning/metrics.csv), and [run settings](reports/xgboost_tuning/run_config.json). The shortlisted model identifiers keep the two Yellow candidates distinct for comparison. Shortlisted fitted fold models, category encodings, and zone-hour predictions are available separately for the evaluation team.
 
 Use the dependencies and shared input files described above to replay any candidate. The replay checks the original input file hashes. The optional `--split` runs a single fold, while omitting it replays all five. The original search runner also uses Optuna 4.3.0 and records results in SQLite.
 
