@@ -1,0 +1,35 @@
+{
+  "model": "xgboost",
+  "parameters": {
+    "n_estimators": 100,
+    "n_jobs": 4,
+    "random_state": 42,
+    "tree_method": "hist",
+    "enable_categorical": true,
+    "objective": "reg:squarederror"
+  },
+  "services": [
+    "yellow",
+    "fhvhv"
+  ],
+  "validation_folds": [
+    "val_2023_07",
+    "val_2023_08",
+    "val_2023_09",
+    "val_2023_10",
+    "val_2023_11"
+  ],
+  "feature_dir": "features_v2",
+  "experiment": "matched_history",
+  "recent_training_months": 3,
+  "sample_seeds": [
+    42,
+    123,
+    2026
+  ],
+  "sampling_strata": [
+    "hour_of_day",
+    "month"
+  ],
+  "sampling_rule": "Match recent counts per hour of day; allocate proportionally to all eligible months."
+}

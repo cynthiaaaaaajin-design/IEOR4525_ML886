@@ -39,6 +39,12 @@ The full five-fold run `validation_20261207_173957` regenerates both services wi
 
 Matching baseline/Lasso input fingerprints and the selected alpha mapping are now recorded. With unchanged matching prepared inputs and specification, `section2_results/validation/lasso` is ready to supply selection metadata for the later frozen-protocol final evaluation; another validation run is not required. Full per-row predictions and fitted fold models remain in the local `results/` directories. The notebook defaults point to this new run and keep training and final testing disabled when reading its saved outputs.
 
+## Section 5 — Training-data experiments
+
+Open [the executed training-data notebook](08_section5_training_experiments.ipynb) for the experiment overview, tables, and figure gallery. The experiments compare cross-service inputs, historical window length, fitting-row count within the same window, historical coverage at a fixed row count, and the sensitivity of the Yellow Taxi dropoff finding to the team's tuned XGBoost. They use the five July–November 2023 validation folds.
+
+The [analysis and reproduction commands](section5_results/analysis.md) link to the saved metrics, run settings, and figures. Use the tree-model environment and matching notebook 02 exports to rerun `section5_training_experiments.py`. The notebook displays saved outputs without fitting models.
+
 ## Minimal reproduction
 
 ### A. Read the report without rerunning anything
