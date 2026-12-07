@@ -1,0 +1,590 @@
+{
+  "evaluation_period": "July\u2013November 2023 expanding-window validation",
+  "include_final_test": false,
+  "trial_results_are_validation_scores": true,
+  "services": [
+    "yellow",
+    "fhvhv"
+  ],
+  "feature_hashes": {
+    "features.parquet": "e78eb920ef78be5af709d9761a7f0b2694cb78d954cecbf43571dad9241097e9",
+    "feature_sets.json": "7e0fa78be28edd2889ed72bab045bcd894d6b49a2cd40d889d8bbf14f02f2fa9",
+    "feature_manifest.json": "14d9a2d5e4c2cdfb68e51f3a199c00c3ffa6697817f0aac28b11e50c07f87e7e"
+  },
+  "model_input_policy": {
+    "version": "v4_shared_quality_flags_cyclic_month",
+    "linear_numeric": "log1p count history; trend = log1p(recent3mean)-log1p(previous3mean); weather/duration unchanged",
+    "month": "Shared predictors month_sin=sin(2*pi*(month-1)/12), month_cos=cos(2*pi*(month-1)/12). Raw month retained for analysis, not one-hot encoded. Deterministic calendar values; scaling fits on training only.",
+    "yellow_source_anomaly": {
+      "start_inclusive": "2023-09-21 13:00:00",
+      "end_exclusive": "2023-09-25 00:00:00",
+      "handling": "Exclude target and all affected actual history dependencies; do not impute."
+    }
+  },
+  "splits": [
+    {
+      "name": "val_2023_07",
+      "train_end": "2023-07-01",
+      "eval_start": "2023-07-01",
+      "eval_end": "2023-08-01 00:00:00"
+    },
+    {
+      "name": "val_2023_08",
+      "train_end": "2023-08-01",
+      "eval_start": "2023-08-01",
+      "eval_end": "2023-09-01 00:00:00"
+    },
+    {
+      "name": "val_2023_09",
+      "train_end": "2023-09-01",
+      "eval_start": "2023-09-01",
+      "eval_end": "2023-10-01 00:00:00"
+    },
+    {
+      "name": "val_2023_10",
+      "train_end": "2023-10-01",
+      "eval_start": "2023-10-01",
+      "eval_end": "2023-11-01 00:00:00"
+    },
+    {
+      "name": "val_2023_11",
+      "train_end": "2023-11-01",
+      "eval_start": "2023-11-01",
+      "eval_end": "2023-12-01 00:00:00"
+    }
+  ],
+  "training_targets_start": "2023-01-01 00:00:00",
+  "baseline_commit": "79c8047",
+  "search_code_commit": "69fb17d",
+  "search_code_sha256": "11491f5c713083abd6be1bae285873ea57b36e1cd84a791e01be34bc6dce4511",
+  "versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "pyarrow": "19.0.1",
+    "scikit-learn": "1.6.1",
+    "xgboost": "2.1.4",
+    "optuna": "4.3.0"
+  },
+  "hardware": {
+    "apple_m3_cpu_cores": 8,
+    "memory_gib": 8,
+    "benchmark_threads": [
+      4,
+      6,
+      8
+    ],
+    "training_threads": 6
+  },
+  "seed": 42,
+  "objective": "reg:squarederror",
+  "early_stopping": {
+    "window": "Last 14 calendar days of each training fold, with shared validity flags applied.",
+    "metric": "log-scale RMSE",
+    "patience": 25,
+    "round_cap": 500,
+    "full_training_refit": true,
+    "refit_rounds": "best_iteration + 1"
+  },
+  "aggregation": "Equal-weight average of the five monthly scores for each candidate.",
+  "search_space": {
+    "max_depth": [
+      3,
+      10
+    ],
+    "learning_rate_log": [
+      0.025,
+      0.25
+    ],
+    "min_child_weight_log": [
+      1.0,
+      32.0
+    ],
+    "subsample": [
+      0.65,
+      1.0
+    ],
+    "colsample_bytree": [
+      0.6,
+      1.0
+    ],
+    "reg_alpha": [
+      0.0,
+      0.01,
+      0.1,
+      0.5,
+      2.0
+    ],
+    "reg_lambda_log": [
+      0.2,
+      15.0
+    ]
+  },
+  "phases": [
+    {
+      "phase": "broad_and_depth_probes",
+      "started_at": "2026-12-06T15:20:50-05:00",
+      "ended_at": "2026-12-06T16:47:36-05:00",
+      "completed_trials": 24,
+      "fold_evaluations": 120,
+      "wall_seconds": 5206
+    },
+    {
+      "phase": "focused_extension",
+      "started_at": "2026-12-06T16:52:12-05:00",
+      "ended_at": "2026-12-06T17:28:35-05:00",
+      "completed_trials": 12,
+      "fold_evaluations": 60,
+      "wall_seconds": 2183
+    },
+    {
+      "phase": "local_sensitivity",
+      "started_at": "2026-12-06T18:03:25-05:00",
+      "ended_at": "2026-12-06T18:34:48-05:00",
+      "completed_trials": 8,
+      "fold_evaluations": 40,
+      "wall_seconds": 1883
+    }
+  ],
+  "adjustments": {
+    "timestamp": "2026-12-06T15:27:01-05:00",
+    "reason": "The first Yellow candidate selected the 500-round cap in four folds; the FHVHV November benchmark also did.",
+    "added_candidates": [
+      {
+        "service": "yellow",
+        "trial": 6,
+        "max_depth": 6,
+        "learning_rate": 0.18,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0
+      },
+      {
+        "service": "fhvhv",
+        "trial": 6,
+        "max_depth": 6,
+        "learning_rate": 0.18,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0
+      }
+    ],
+    "followups": [
+      {
+        "timestamp": "2026-12-06T16:26:08-05:00",
+        "reason": "Both services favor depth 8 at learning rate 0.10. The depth 10 low-rate FHVHV candidate reached the round cap in all folds, took 485 seconds, and was worse on all three metrics. Test depths 7 and 9 with the winning depth-8 configuration held constant.",
+        "added_candidates": [
+          {
+            "service": "yellow",
+            "trial": 10,
+            "learning_rate": 0.1,
+            "min_child_weight": 1.0,
+            "subsample": 1.0,
+            "colsample_bytree": 1.0,
+            "reg_alpha": 0.0,
+            "reg_lambda": 1.0,
+            "max_depth": 7
+          },
+          {
+            "service": "yellow",
+            "trial": 11,
+            "learning_rate": 0.1,
+            "min_child_weight": 1.0,
+            "subsample": 1.0,
+            "colsample_bytree": 1.0,
+            "reg_alpha": 0.0,
+            "reg_lambda": 1.0,
+            "max_depth": 9
+          },
+          {
+            "service": "fhvhv",
+            "trial": 9,
+            "learning_rate": 0.1,
+            "min_child_weight": 1.0,
+            "subsample": 1.0,
+            "colsample_bytree": 1.0,
+            "reg_alpha": 0.0,
+            "reg_lambda": 1.0,
+            "max_depth": 7
+          },
+          {
+            "service": "fhvhv",
+            "trial": 10,
+            "learning_rate": 0.1,
+            "min_child_weight": 1.0,
+            "subsample": 1.0,
+            "colsample_bytree": 1.0,
+            "reg_alpha": 0.0,
+            "reg_lambda": 1.0,
+            "max_depth": 9
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-06T16:41:41-05:00",
+        "reason": "Use time left for a controlled depth-8 learning-rate comparison rather than starting an unrelated deep, slow candidate.",
+        "added_candidates": [
+          {
+            "service": "yellow",
+            "trial": 12,
+            "max_depth": 8,
+            "learning_rate": 0.15,
+            "min_child_weight": 1.0,
+            "subsample": 1.0,
+            "colsample_bytree": 1.0,
+            "reg_alpha": 0.0,
+            "reg_lambda": 1.0
+          },
+          {
+            "service": "fhvhv",
+            "trial": 11,
+            "max_depth": 8,
+            "learning_rate": 0.15,
+            "min_child_weight": 1.0,
+            "subsample": 1.0,
+            "colsample_bytree": 1.0,
+            "reg_alpha": 0.0,
+            "reg_lambda": 1.0
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-06T17:18:21-05:00",
+        "reason": "After broader Optuna proposals failed to improve the reference, reserve one remaining slot per service for changing minimum child weight from 1 to 4 alone.",
+        "added_candidates": [
+          {
+            "service": "yellow",
+            "trial": 17,
+            "max_depth": 8,
+            "learning_rate": 0.1,
+            "min_child_weight": 4.0,
+            "subsample": 1.0,
+            "colsample_bytree": 1.0,
+            "reg_alpha": 0.0,
+            "reg_lambda": 1.0
+          },
+          {
+            "service": "fhvhv",
+            "trial": 16,
+            "max_depth": 8,
+            "learning_rate": 0.1,
+            "min_child_weight": 4.0,
+            "subsample": 1.0,
+            "colsample_bytree": 1.0,
+            "reg_alpha": 0.0,
+            "reg_lambda": 1.0
+          }
+        ]
+      }
+    ]
+  },
+  "extensions": [
+    {
+      "started": "2026-12-06T16:52:12-05:00",
+      "prior_deadline": "2026-12-06T16:50:50-05:00",
+      "deadline": "2026-12-06T18:02:12-05:00",
+      "targets": {
+        "yellow": 18,
+        "fhvhv": 18
+      },
+      "reason": "User authorized more exploration around the first-round winners.",
+      "additional_queued_trials": [
+        {
+          "service": "yellow",
+          "trial": 13,
+          "contrast": "sample fractions",
+          "params": {
+            "max_depth": 8,
+            "learning_rate": 0.1,
+            "min_child_weight": 1.0,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_alpha": 0.0,
+            "reg_lambda": 1.0
+          }
+        },
+        {
+          "service": "yellow",
+          "trial": 14,
+          "contrast": "leaf regularization",
+          "params": {
+            "max_depth": 8,
+            "learning_rate": 0.1,
+            "min_child_weight": 1.0,
+            "subsample": 1.0,
+            "colsample_bytree": 1.0,
+            "reg_alpha": 0.0,
+            "reg_lambda": 2.5
+          }
+        },
+        {
+          "service": "fhvhv",
+          "trial": 12,
+          "contrast": "learning-rate interpolation",
+          "params": {
+            "max_depth": 8,
+            "learning_rate": 0.115,
+            "min_child_weight": 1.0,
+            "subsample": 1.0,
+            "colsample_bytree": 1.0,
+            "reg_alpha": 0.0,
+            "reg_lambda": 1.0
+          }
+        },
+        {
+          "service": "fhvhv",
+          "trial": 13,
+          "contrast": "sample fractions",
+          "params": {
+            "max_depth": 8,
+            "learning_rate": 0.1,
+            "min_child_weight": 1.0,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_alpha": 0.0,
+            "reg_lambda": 1.0
+          }
+        },
+        {
+          "service": "fhvhv",
+          "trial": 14,
+          "contrast": "leaf regularization",
+          "params": {
+            "max_depth": 8,
+            "learning_rate": 0.1,
+            "min_child_weight": 1.0,
+            "subsample": 1.0,
+            "colsample_bytree": 1.0,
+            "reg_alpha": 0.0,
+            "reg_lambda": 2.5
+          }
+        }
+      ]
+    },
+    {
+      "started": "2026-12-06T18:03:25-05:00",
+      "prior_deadline": "2026-12-06T18:02:12-05:00",
+      "deadline": "2026-12-06T18:58:25-05:00",
+      "targets": {
+        "yellow": 22,
+        "fhvhv": 22
+      },
+      "reason": "User requested additional search. Test one-at-a-time sensitivity around the leading configurations.",
+      "additional_queued_trials": [
+        {
+          "service": "yellow",
+          "trial": 18,
+          "contrast": "moderate child weight",
+          "params": {
+            "max_depth": 8,
+            "learning_rate": 0.1,
+            "min_child_weight": 2.5,
+            "subsample": 1.0,
+            "colsample_bytree": 1.0,
+            "reg_alpha": 0.0,
+            "reg_lambda": 1.0
+          }
+        },
+        {
+          "service": "yellow",
+          "trial": 19,
+          "contrast": "higher child weight",
+          "params": {
+            "max_depth": 8,
+            "learning_rate": 0.1,
+            "min_child_weight": 6.0,
+            "subsample": 1.0,
+            "colsample_bytree": 1.0,
+            "reg_alpha": 0.0,
+            "reg_lambda": 1.0
+          }
+        },
+        {
+          "service": "yellow",
+          "trial": 20,
+          "contrast": "lower learning rate",
+          "params": {
+            "max_depth": 8,
+            "learning_rate": 0.085,
+            "min_child_weight": 4.0,
+            "subsample": 1.0,
+            "colsample_bytree": 1.0,
+            "reg_alpha": 0.0,
+            "reg_lambda": 1.0
+          }
+        },
+        {
+          "service": "yellow",
+          "trial": 21,
+          "contrast": "higher learning rate",
+          "params": {
+            "max_depth": 8,
+            "learning_rate": 0.115,
+            "min_child_weight": 4.0,
+            "subsample": 1.0,
+            "colsample_bytree": 1.0,
+            "reg_alpha": 0.0,
+            "reg_lambda": 1.0
+          }
+        },
+        {
+          "service": "fhvhv",
+          "trial": 18,
+          "contrast": "moderate child weight",
+          "params": {
+            "max_depth": 8,
+            "learning_rate": 0.1,
+            "min_child_weight": 2.0,
+            "subsample": 1.0,
+            "colsample_bytree": 1.0,
+            "reg_alpha": 0.0,
+            "reg_lambda": 1.0
+          }
+        },
+        {
+          "service": "fhvhv",
+          "trial": 19,
+          "contrast": "lower learning rate",
+          "params": {
+            "max_depth": 8,
+            "learning_rate": 0.09,
+            "min_child_weight": 1.0,
+            "subsample": 1.0,
+            "colsample_bytree": 1.0,
+            "reg_alpha": 0.0,
+            "reg_lambda": 1.0
+          }
+        },
+        {
+          "service": "fhvhv",
+          "trial": 20,
+          "contrast": "lower leaf regularization",
+          "params": {
+            "max_depth": 8,
+            "learning_rate": 0.1,
+            "min_child_weight": 1.0,
+            "subsample": 1.0,
+            "colsample_bytree": 1.0,
+            "reg_alpha": 0.0,
+            "reg_lambda": 0.75
+          }
+        },
+        {
+          "service": "fhvhv",
+          "trial": 21,
+          "contrast": "mild feature sampling",
+          "params": {
+            "max_depth": 8,
+            "learning_rate": 0.1,
+            "min_child_weight": 1.0,
+            "subsample": 1.0,
+            "colsample_bytree": 0.95,
+            "reg_alpha": 0.0,
+            "reg_lambda": 1.0
+          }
+        }
+      ]
+    }
+  ],
+  "completed_trials": {
+    "yellow": 22,
+    "fhvhv": 22
+  },
+  "completed_folds": 220,
+  "failure_count": 0,
+  "shortlist": [
+    {
+      "service": "yellow",
+      "trial": 2,
+      "scores": {
+        "mae": 2.393118328390235,
+        "rmse": 8.002126641386468,
+        "mase": 0.8740287660173182
+      },
+      "baseline": {
+        "mae": 2.519381254645944,
+        "rmse": 8.479293526419506,
+        "mase": 0.9049102331436849
+      },
+      "best_for": [
+        "mase"
+      ],
+      "params": {
+        "max_depth": 8,
+        "learning_rate": 0.1,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0
+      },
+      "model": "xgboost_tuned_trial_002"
+    },
+    {
+      "service": "yellow",
+      "trial": 20,
+      "scores": {
+        "mae": 2.381907918110238,
+        "rmse": 7.95703759923631,
+        "mase": 0.8752469346604291
+      },
+      "baseline": {
+        "mae": 2.519381254645944,
+        "rmse": 8.479293526419506,
+        "mase": 0.9049102331436849
+      },
+      "best_for": [
+        "mae",
+        "rmse"
+      ],
+      "params": {
+        "max_depth": 8,
+        "learning_rate": 0.085,
+        "min_child_weight": 4.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0
+      },
+      "model": "xgboost_tuned_trial_020"
+    },
+    {
+      "service": "fhvhv",
+      "trial": 21,
+      "scores": {
+        "mae": 10.610048991050638,
+        "rmse": 20.44694731903739,
+        "mase": 0.6791638112892276
+      },
+      "baseline": {
+        "mae": 11.278854692165233,
+        "rmse": 21.916227523598348,
+        "mase": 0.712157117882402
+      },
+      "best_for": [
+        "mae",
+        "rmse",
+        "mase"
+      ],
+      "params": {
+        "max_depth": 8,
+        "learning_rate": 0.1,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 0.95,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0
+      },
+      "model": "xgboost_tuned_trial_021"
+    }
+  ],
+  "timing_definitions": {
+    "fit_seconds": "Full-fold refit only, matching the Section 2 convention.",
+    "early_stop_seconds": "Fit on the inner training window with chronological validation.",
+    "wall_seconds": "Fold wall time includes encoding, fitting, prediction, scoring, and export.",
+    "peak_worker_mib": "Process high-water RSS when the fold completed."
+  }
+}
