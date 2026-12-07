@@ -3,6 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
@@ -111,6 +112,29 @@ class BaselineTests(unittest.TestCase):
             self.assertEqual(len(pred), len(frame.loc[frame.hour.dt.month == 7]))
             with self.assertRaises(FileExistsError):
                 run_experiments(folder, output, services=["yellow"], splits=[VALIDATION_SPLITS[0]])
+
+    def test_final_failure_on_second_service_cleans_partial_outputs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder, output = root / "features", root / "final"
+            folder.mkdir()
+            write_inputs(folder, synthetic_features("2025-01-01"))
+
+            def load_service(feature_dir, service, *args):
+                if service == "fhvhv":
+                    self.assertTrue(list(root.glob(".final.*/yellow/test_2024/*_predictions.parquet")))
+                    raise RuntimeError("Second service failed")
+                return load_inputs(feature_dir, service, *args)
+
+            with patch("baseline_models.load_inputs", side_effect=load_service):
+                with self.assertRaisesRegex(RuntimeError, "Second service failed"):
+                    run_experiments(folder, output, splits=[], include_final_test=True)
+            self.assertFalse(output.exists())
+            self.assertFalse(list(root.glob(".final.*")))
+            # A failed run does not block a successful retry at the same path.
+            run_experiments(folder, output, services=["yellow"], splits=[], include_final_test=True)
+            self.assertTrue((output / "metrics.csv").is_file())
+            self.assertTrue((output / "run_config.json").is_file())
 
     def test_unsafe_feature_list_rejected(self):
         with tempfile.TemporaryDirectory() as root:

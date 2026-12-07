@@ -9,7 +9,11 @@ import argparse
 import hashlib
 import json
 import platform
+import os
+import shutil
+import tempfile
 import time
+from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -220,6 +224,22 @@ def score(predictions):
     }
 
 
+@contextmanager
+def atomic_output_directory(destination):
+    """Publish a complete run, removing staged artifacts if any step fails."""
+    destination = Path(destination)
+    if destination.exists() and any(destination.iterdir()):
+        raise FileExistsError(f"Choose a new output directory: {destination}")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    staging = Path(tempfile.mkdtemp(prefix=f".{destination.name}.", dir=destination.parent))
+    try:
+        yield staging
+        os.replace(staging, destination)
+    finally:
+        if staging.exists():
+            shutil.rmtree(staging)
+
+
 def run_experiments(feature_dir="features_v2", output_dir="results/baselines",
                     services=("yellow", "fhvhv"), include_final_test=False,
                     feature_keys=None, splits=None):
@@ -228,10 +248,6 @@ def run_experiments(feature_dir="features_v2", output_dir="results/baselines",
     Custom splits/output_dir support small integration tests; production defaults
     are the assignment's five validation folds. No validation model is reused.
     """
-    out = Path(output_dir)
-    if out.exists() and any(out.iterdir()):
-        raise FileExistsError(f"Choose a new output folder to preserve previous results: {out}")
-    out.mkdir(parents=True, exist_ok=True)
     chosen_splits = list(VALIDATION_SPLITS if splits is None else splits)
     if include_final_test:
         chosen_splits.append(FINAL_SPLIT)
@@ -242,96 +258,97 @@ def run_experiments(feature_dir="features_v2", output_dir="results/baselines",
                                       or pd.Timestamp(s.train_end) > pd.Timestamp("2024-01-01")
                                       for s in chosen_splits):
         raise ValueError("2024 evaluation requires include_final_test=True.")
-    summary, breakdowns, source_manifests, input_policies = [], [], {}, {}
-    fingerprints = {}
-    for service in services:
-        frame, columns, target, key, manifest = load_inputs(
-            feature_dir, service, (feature_keys or {}).get(service),
-            max(max(s.train_end, s.eval_end) for s in chosen_splits))
-        fingerprints[service] = selection_fingerprint(frame, columns, target, service, chosen_splits)
-        source_manifests[service] = manifest
-        input_policies[service] = frame.attrs["input_policy"]
-        # Default validation does not inspect 2024 target outcomes in summaries.
-        for split in chosen_splits:
-            train, evaluation = split_frames(frame, split)
-            scales, levels, busy_threshold = training_statistics(train, service)
-            run_meta = {"service": service, "feature_set": key, "split": split.name,
-                        "train_rows": len(train), "train_first_hour": str(train.hour.min()),
-                        "train_last_hour": str(train.hour.max()),
-                        "eval_first_hour": str(evaluation.hour.min()),
-                        "eval_last_hour": str(evaluation.hour.max()),
-                        "busy_threshold": busy_threshold,
-                        "input_frame_mb": float(train.memory_usage(deep=True).sum() / 1e6)}
-            # The weekly-naive comparator is not fitted; observed last-week
-            # demand is available in rolling one-hour-ahead evaluation.
-            models = {"historical_mean": HistoricalMean(),
-                      "linear_regression": linear_model(columns), "seasonal_naive": None}
-            for name, model in models.items():
-                start = time.perf_counter()
-                if model is not None:
-                    model.fit(train[columns], train[target])
-                fit_seconds = time.perf_counter() - start
-                start = time.perf_counter()
-                if model is None:
-                    counts = evaluation[f"{service}_lag168"].to_numpy(dtype=float)
-                    logs = np.log1p(counts)
-                else:
-                    logs = np.maximum(model.predict(evaluation[columns]), 0)
-                    with np.errstate(over="raise", invalid="raise"):
-                        counts = np.expm1(logs)
-                if not np.isfinite(counts).all():
-                    raise ValueError(f"Nonfinite predictions from {name} in {split.name}.")
-                predict_seconds = time.perf_counter() - start
-                pred = evaluation[["zone", "borough", "hour", "hour_of_day"]].copy()
-                pred["actual_count"] = evaluation[f"{service}_pickups"].to_numpy()
-                pred["actual_log"] = evaluation[target].to_numpy()
-                pred["pred_count"], pred["pred_log"] = counts, logs
-                pred["mase_scale"] = pred.zone.map(scales)
-                pred["demand_level"] = pred.zone.map(levels).fillna("unseen_zone")
-                pred["busy"] = pred.actual_count > busy_threshold
-                meta = {**run_meta, "model": name}
-                summary.append({**meta, **score(pred), "fit_seconds": fit_seconds,
-                                "predict_seconds": predict_seconds,
-                                "predict_us_per_row": 1e6 * predict_seconds / len(pred)})
-                for dimension in ("borough", "hour_of_day", "demand_level", "busy"):
-                    for group, part in pred.groupby(dimension, observed=True, sort=False):
-                        breakdowns.append({**meta, "dimension": dimension,
-                                           "group": str(group), **score(part)})
-                folder = out / service / split.name
-                folder.mkdir(parents=True, exist_ok=True)
-                pred.to_parquet(folder / f"{name}_predictions.parquet", index=False)
-                if name == "linear_regression":
-                    names = model.named_steps["preprocess"].get_feature_names_out()
-                    pd.DataFrame({"feature": names, "coefficient": model.named_steps["regression"].coef_}).to_csv(
-                        folder / "linear_coefficients.csv", index=False)
-                    (folder / "linear_intercept.json").write_text(json.dumps(
-                        {"intercept": float(model.named_steps["regression"].intercept_),
-                         "note": "Coefficients apply to encoded/scaled features and the log target."}, indent=2))
-                print(f"{service} | {split.name} | {name}: MAE={summary[-1]['mae']:.3f}", flush=True)
-                del pred
-        del frame
-    summary = pd.DataFrame(summary)
-    breakdowns = pd.DataFrame(breakdowns)
-    summary.to_csv(out / "metrics.csv", index=False)
-    breakdowns.to_csv(out / "error_breakdowns.csv", index=False)
-    config = {
-        "services": list(services), "splits": [asdict(s) for s in chosen_splits],
-        "include_final_test": include_final_test,
-        "python": platform.python_version(), "numpy": np.__version__,
-        "pandas": pd.__version__, "sklearn": sklearn.__version__,
-        "source_manifests": source_manifests, "input_fingerprints": fingerprints,
-        "model_input_policy": input_policy_metadata(), "service_input_policies": input_policies,
-        "source_feature_sets_sha256": hashlib.sha256((Path(feature_dir) / "feature_sets.json").read_bytes()).hexdigest(),
-        "model_code_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-        "target": "log1p pickups; historical mean averages this log target",
-        "prediction": "clip log predictions at zero, then expm1; no smearing correction",
-        "mase": "mean per-row absolute error / per-zone training mean abs(count-lag168); zero/missing scales excluded with coverage reported",
-        "busy": "actual demand > training global 95th percentile; descriptive evaluation slice only",
-        "demand_level": "zone training mean demand tertiles; ties may leave empty groups",
-        "memory": "input_frame_mb is deep training-frame memory, NOT peak process memory",
-        "forecast_protocol": "rolling one-hour-ahead with earlier observed demand, not a year-ahead forecast",
-    }
-    (out / "run_config.json").write_text(json.dumps(config, indent=2))
+    with atomic_output_directory(output_dir) as out:
+        summary, breakdowns, source_manifests, input_policies = [], [], {}, {}
+        fingerprints = {}
+        for service in services:
+            frame, columns, target, key, manifest = load_inputs(
+                feature_dir, service, (feature_keys or {}).get(service),
+                max(max(s.train_end, s.eval_end) for s in chosen_splits))
+            fingerprints[service] = selection_fingerprint(frame, columns, target, service, chosen_splits)
+            source_manifests[service] = manifest
+            input_policies[service] = frame.attrs["input_policy"]
+            # Default validation does not inspect 2024 target outcomes in summaries.
+            for split in chosen_splits:
+                train, evaluation = split_frames(frame, split)
+                scales, levels, busy_threshold = training_statistics(train, service)
+                run_meta = {"service": service, "feature_set": key, "split": split.name,
+                            "train_rows": len(train), "train_first_hour": str(train.hour.min()),
+                            "train_last_hour": str(train.hour.max()),
+                            "eval_first_hour": str(evaluation.hour.min()),
+                            "eval_last_hour": str(evaluation.hour.max()),
+                            "busy_threshold": busy_threshold,
+                            "input_frame_mb": float(train.memory_usage(deep=True).sum() / 1e6)}
+                # The weekly-naive comparator is not fitted; observed last-week
+                # demand is available in rolling one-hour-ahead evaluation.
+                models = {"historical_mean": HistoricalMean(),
+                          "linear_regression": linear_model(columns), "seasonal_naive": None}
+                for name, model in models.items():
+                    start = time.perf_counter()
+                    if model is not None:
+                        model.fit(train[columns], train[target])
+                    fit_seconds = time.perf_counter() - start
+                    start = time.perf_counter()
+                    if model is None:
+                        counts = evaluation[f"{service}_lag168"].to_numpy(dtype=float)
+                        logs = np.log1p(counts)
+                    else:
+                        logs = np.maximum(model.predict(evaluation[columns]), 0)
+                        with np.errstate(over="raise", invalid="raise"):
+                            counts = np.expm1(logs)
+                    if not np.isfinite(counts).all():
+                        raise ValueError(f"Nonfinite predictions from {name} in {split.name}.")
+                    predict_seconds = time.perf_counter() - start
+                    pred = evaluation[["zone", "borough", "hour", "hour_of_day"]].copy()
+                    pred["actual_count"] = evaluation[f"{service}_pickups"].to_numpy()
+                    pred["actual_log"] = evaluation[target].to_numpy()
+                    pred["pred_count"], pred["pred_log"] = counts, logs
+                    pred["mase_scale"] = pred.zone.map(scales)
+                    pred["demand_level"] = pred.zone.map(levels).fillna("unseen_zone")
+                    pred["busy"] = pred.actual_count > busy_threshold
+                    meta = {**run_meta, "model": name}
+                    summary.append({**meta, **score(pred), "fit_seconds": fit_seconds,
+                                    "predict_seconds": predict_seconds,
+                                    "predict_us_per_row": 1e6 * predict_seconds / len(pred)})
+                    for dimension in ("borough", "hour_of_day", "demand_level", "busy"):
+                        for group, part in pred.groupby(dimension, observed=True, sort=False):
+                            breakdowns.append({**meta, "dimension": dimension,
+                                               "group": str(group), **score(part)})
+                    folder = out / service / split.name
+                    folder.mkdir(parents=True, exist_ok=True)
+                    pred.to_parquet(folder / f"{name}_predictions.parquet", index=False)
+                    if name == "linear_regression":
+                        names = model.named_steps["preprocess"].get_feature_names_out()
+                        pd.DataFrame({"feature": names, "coefficient": model.named_steps["regression"].coef_}).to_csv(
+                            folder / "linear_coefficients.csv", index=False)
+                        (folder / "linear_intercept.json").write_text(json.dumps(
+                            {"intercept": float(model.named_steps["regression"].intercept_),
+                             "note": "Coefficients apply to encoded/scaled features and the log target."}, indent=2))
+                    print(f"{service} | {split.name} | {name}: MAE={summary[-1]['mae']:.3f}", flush=True)
+                    del pred
+            del frame
+        summary = pd.DataFrame(summary)
+        breakdowns = pd.DataFrame(breakdowns)
+        summary.to_csv(out / "metrics.csv", index=False)
+        breakdowns.to_csv(out / "error_breakdowns.csv", index=False)
+        config = {
+            "services": list(services), "splits": [asdict(s) for s in chosen_splits],
+            "include_final_test": include_final_test,
+            "python": platform.python_version(), "numpy": np.__version__,
+            "pandas": pd.__version__, "sklearn": sklearn.__version__,
+            "source_manifests": source_manifests, "input_fingerprints": fingerprints,
+            "model_input_policy": input_policy_metadata(), "service_input_policies": input_policies,
+            "source_feature_sets_sha256": hashlib.sha256((Path(feature_dir) / "feature_sets.json").read_bytes()).hexdigest(),
+            "model_code_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+            "target": "log1p pickups; historical mean averages this log target",
+            "prediction": "clip log predictions at zero, then expm1; no smearing correction",
+            "mase": "mean per-row absolute error / per-zone training mean abs(count-lag168); zero/missing scales excluded with coverage reported",
+            "busy": "actual demand > training global 95th percentile; descriptive evaluation slice only",
+            "demand_level": "zone training mean demand tertiles; ties may leave empty groups",
+            "memory": "input_frame_mb is deep training-frame memory, NOT peak process memory",
+            "forecast_protocol": "rolling one-hour-ahead with earlier observed demand, not a year-ahead forecast",
+        }
+        (out / "run_config.json").write_text(json.dumps(config, indent=2))
     return summary, breakdowns
 
 

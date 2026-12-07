@@ -8,6 +8,8 @@ Project models: historical mean, linear regression, Lasso, random forest, and XG
 
 ## Sections 3–4: Random Forest and XGBoost baseline
 
+Install `requirements-trees.txt` in a separate virtual environment. Its pinned NumPy, pandas, and scikit-learn versions are lower than those recorded in the saved Section 2 runs; installing them into the same environment changes that environment.
+
 Open [the executed Sections 3–4 notebook](06_random_forest_and_xgboost_untuned.ipynb) to view the 20 untuned runs on the shared July–November 2023 folds. The notebook reads the committed [fold metrics](sections_3_4_results/untuned/metrics.csv), [compute costs](sections_3_4_results/untuned/fold_costs.csv), and [run configuration](sections_3_4_results/untuned/run_config.json). XGBoost tuning is documented in the next section. The 2024 test is pending.
 
 To reproduce a fold, use the three matching notebook 02 exports in `features_v2/` and install the tree-model dependencies. On macOS, XGBoost also needs an OpenMP runtime such as Homebrew's `libomp`. The shared v4 feature lists and validity flags must be present. The run configuration records hashes for the specific 2023 export used for the saved results.
@@ -114,7 +116,7 @@ final_metrics, final_breakdowns = evaluate_lasso_2024(
 )
 ```
 
-The final evaluator verifies that all twelve training and testing months are represented, subject to the documented hourly quality exclusions. All services write to a temporary sibling directory; the final directory is published only after every service succeeds. Failure removes the staged artifacts, and reusing a nonempty output directory is rejected.
+The final evaluator verifies that all twelve training and testing months are represented, subject to the documented hourly quality exclusions. Both the baseline runner and the Lasso final evaluator write all services to a temporary sibling directory; each run directory is published only after every requested service succeeds. Failure removes the staged artifacts, and reusing a nonempty output directory is rejected.
 
 **Selection integrity and export extension.** `run_lasso` records a SHA-256 fingerprint per service over eligible, keyed rows in the union of selection training/evaluation windows (January–November 2023 for the canonical folds). It includes the ordered predictor specification, target, pickup counts, seasonal MASE history, grouping inputs, time splits, and shared policy. Sorting by hour/zone and canonical serialization make it independent of Parquet row order and ordinary numeric storage types. Appending December 2023 or 2024 can update coverage/manifest totals without invalidating selection. Changing a selection-era feature, target, key, or eligible row invalidates it. December 2023 is intentionally outside alpha selection and enters the later full-year refit.
 

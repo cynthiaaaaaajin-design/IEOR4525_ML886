@@ -9,9 +9,6 @@ from __future__ import annotations
 import hashlib
 import json
 import platform
-import os
-import shutil
-import tempfile
 import time
 import warnings
 from dataclasses import asdict
@@ -24,7 +21,8 @@ import sklearn
 from sklearn.linear_model import lasso_path
 from sklearn.preprocessing import StandardScaler
 
-from baseline_models import (FINAL_SPLIT, VALIDATION_SPLITS, linear_model, load_inputs, score,
+from baseline_models import (FINAL_SPLIT, VALIDATION_SPLITS, atomic_output_directory,
+                             linear_model, load_inputs, score,
                              selection_fingerprint, split_frames, training_statistics)
 from model_input_policy import input_policy_metadata
 
@@ -313,11 +311,7 @@ def evaluate_lasso_2024(selection_dir, feature_dir="features_v2",
         if not np.isclose(alpha, recorded_alpha, rtol=1e-12, atol=0):
             raise ValueError(f"Frozen alpha differs from the selection config for {service}; rerun 2023 selection if missing.")
         fixed_alphas[service] = alpha
-    if out.exists() and any(out.iterdir()):
-        raise FileExistsError(f"Choose a new final-test output directory: {out}")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    staging = Path(tempfile.mkdtemp(prefix=f".{out.name}.", dir=out.parent))
-    try:
+    with atomic_output_directory(out) as staging:
         metrics, breakdowns, sources, policies = [], [], {}, {}
         for service in services:
             frame, columns, target, key, manifest = load_inputs(
@@ -378,8 +372,4 @@ def evaluate_lasso_2024(selection_dir, feature_dir="features_v2",
             "metrics": "Pooled retained 2024 rows, not an average of validation/monthly metrics; training-only MASE scales and group thresholds.",
         }
         (staging / "run_config.json").write_text(json.dumps(config, indent=2))
-        os.replace(staging, out)
-    finally:
-        if staging.exists():
-            shutil.rmtree(staging)
     return metrics, breakdowns
