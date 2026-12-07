@@ -1,7 +1,7 @@
 """Model-layer policies; preserve the shared preparation and feature artifacts.
 
-The fixed Yellow interval is a documented source-coverage anomaly, supported by
-the independent raw-file audit. It is not detected/tuned using test outcomes.
+The fixed Yellow interval is a documented low-coverage interval in the
+official source data. It is not detected/tuned using test outcomes.
 Other model owners should reuse this filter to obtain comparable input rows.
 """
 import numpy as np

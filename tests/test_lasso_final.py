@@ -29,7 +29,7 @@ class FinalLassoTests(unittest.TestCase):
             frame = synthetic_features(end="2025-01-01")
             write_inputs(inputs, frame)
             run_lasso(inputs, selection, services=["yellow"], alphas=[.001, .01],
-                      splits=[VALIDATION_SPLITS[0]])
+                      splits=VALIDATION_SPLITS)
             alpha = float(pd.read_csv(selection / "selected_alphas.csv").selected_alpha.iloc[0])
             first_out = root / "first_final"
             with patch("lasso_models.fit_lasso_path", wraps=fit_lasso_path) as fit:

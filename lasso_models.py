@@ -9,6 +9,9 @@ from __future__ import annotations
 import hashlib
 import json
 import platform
+import os
+import shutil
+import tempfile
 import time
 import warnings
 from dataclasses import asdict
@@ -26,6 +29,42 @@ from baseline_models import (FINAL_SPLIT, VALIDATION_SPLITS, linear_model, load_
 from model_input_policy import input_policy_metadata
 
 DEFAULT_ALPHAS = np.logspace(-6, 0, 13)
+
+
+def selection_fingerprint(frame, columns, target, service, splits):
+    """Hash keyed selection inputs, independent of export length and row order.
+
+    Include exactly the union of training/evaluation windows and metric inputs.
+    Numeric fields use float64, timestamps nanoseconds, and text UTF-8 strings.
+    Later appended observations cannot change this selection-era identity.
+    """
+    mask = np.zeros(len(frame), dtype=bool)
+    for split in splits:
+        mask |= ((frame.hour >= "2023-01-01") & (frame.hour < split.train_end)).to_numpy()
+        mask |= ((frame.hour >= split.eval_start) & (frame.hour < split.eval_end)).to_numpy()
+    fields = list(dict.fromkeys(["hour", "zone", "borough", "hour_of_day", "day_of_week",
+                                *columns, target, f"{service}_pickups", f"{service}_lag168"]))
+    part = frame.loc[mask, fields].sort_values(["hour", "zone"])
+    metadata = {"version": "selection_xy_v1", "service": service, "predictors": list(columns),
+                "target": target, "fields": fields, "rows": len(part),
+                "splits": [asdict(split) for split in splits],
+                "policy": input_policy_metadata()}
+    digest = hashlib.sha256(json.dumps(metadata, sort_keys=True).encode())
+    # Hash one column at a time to limit memory on full zone-hour panels.
+    for field in fields:
+        values = part[field]
+        if field == "hour":
+            payload = values.to_numpy(dtype="datetime64[ns]").astype("<i8").tobytes()
+        elif pd.api.types.is_numeric_dtype(values.dtype):
+            numeric = values.to_numpy(dtype="<f8", copy=True)
+            numeric[numeric == 0] = 0  # canonicalize signed zero
+            payload = numeric.tobytes()
+        else:
+            payload = json.dumps(values.astype(str).tolist(), ensure_ascii=False,
+                                 separators=(",", ":")).encode("utf-8")
+        digest.update(len(payload).to_bytes(8, "little"))
+        digest.update(payload)
+    return {**metadata, "sha256": digest.hexdigest()}
 
 
 def fit_lasso_path(train, columns, target, alphas):
@@ -146,7 +185,7 @@ def run_lasso(feature_dir="features_v2", output_dir="results/lasso",
         raise FileExistsError(f"Choose a new output directory: {out}")
     out.mkdir(parents=True, exist_ok=True)
     candidates, selected_metrics, breakdowns, selections, sources, diagnostics = [], [], [], [], {}, []
-    input_policies = {}
+    input_policies, fingerprints = {}, {}
     baseline_config = None
     if baseline_dir is not None:
         baseline_dir = Path(baseline_dir)
@@ -161,6 +200,7 @@ def run_lasso(feature_dir="features_v2", output_dir="results/lasso",
     for service in services:
         frame, columns, target, key, manifest = load_inputs(
             feature_dir, service, end_exclusive=max(s.eval_end for s in splits))
+        fingerprints[service] = selection_fingerprint(frame, columns, target, service, splits)
         sources[service] = manifest
         input_policies[service] = frame.attrs["input_policy"]
         if baseline_config is not None and baseline_config["source_manifests"][service] != manifest:
@@ -257,6 +297,7 @@ def run_lasso(feature_dir="features_v2", output_dir="results/lasso",
     summary.to_csv(out / "section2_summary.csv", index=False)
     config = {
         "services": list(services), "splits": [asdict(s) for s in splits], "alphas": alphas.tolist(),
+        "selection_fingerprints": fingerprints,
         "source_manifests": sources, "baseline_dir": str(baseline_dir) if baseline_dir else None,
         "model_input_policy": input_policy_metadata(), "service_input_policies": input_policies,
         "source_feature_sets_sha256": hashlib.sha256((Path(feature_dir) / "feature_sets.json").read_bytes()).hexdigest(),
@@ -294,10 +335,10 @@ def evaluate_lasso_2024(selection_dir, feature_dir="features_v2",
     choices = pd.read_csv(selected_path)
     if selection_config.get("test_2024_evaluated") is not False:
         raise ValueError("Alpha selection must come from a validation-only run.")
-    if any(pd.Timestamp(s["train_end"]) > pd.Timestamp("2024-01-01")
-           or pd.Timestamp(s["eval_end"]) > pd.Timestamp("2024-01-01")
-           for s in selection_config["splits"]):
-        raise ValueError("Selection windows must precede the 2024 final test.")
+    if selection_config.get("splits") != [asdict(split) for split in VALIDATION_SPLITS]:
+        raise ValueError("Final evaluation requires the complete five canonical validation folds.")
+    if not all(service in selection_config.get("selection_fingerprints", {}) for service in services):
+        raise ValueError("Missing selection fingerprints; rerun 2023 validation first.")
     if selection_config.get("model_input_policy") != input_policy_metadata():
         raise ValueError("Selection input policy is stale; rerun 2023 validation first.")
     feature_hash = hashlib.sha256((feature_dir / "feature_sets.json").read_bytes()).hexdigest()
@@ -315,66 +356,74 @@ def evaluate_lasso_2024(selection_dir, feature_dir="features_v2",
         fixed_alphas[service] = alpha
     if out.exists() and any(out.iterdir()):
         raise FileExistsError(f"Choose a new final-test output directory: {out}")
-    out.mkdir(parents=True, exist_ok=True)
-    metrics, breakdowns, sources, policies = [], [], {}, {}
-    for service in services:
-        frame, columns, target, key, manifest = load_inputs(
-            feature_dir, service, end_exclusive=FINAL_SPLIT.eval_end)
-        if manifest != selection_config["source_manifests"][service]:
-            raise ValueError("Source manifest changed after alpha selection.")
-        train, test = split_frames(frame, FINAL_SPLIT)
-        required = set(pd.period_range("2023-01", "2023-12", freq="M"))
-        if not required.issubset(set(train.hour.dt.to_period("M"))):
-            raise ValueError("Final refit requires eligible data from all twelve 2023 months.")
-        alpha = fixed_alphas[service]
-        # Exactly ONE stored alpha: no grid search, even if test scores are poor.
-        model = fit_lasso_path(train, columns, target, [alpha])
-        statistics = training_statistics(train, service)
-        start = time.perf_counter()
-        design = transformed(model, test, columns)
-        logs, counts = predict_at(model, design, 0)
-        predict_seconds = time.perf_counter() - start
-        pred = prediction_frame(test, service, target, logs, counts, statistics)
-        meta = {"service": service, "feature_set": key, "split": FINAL_SPLIT.name,
-                "model": "lasso", "alpha": alpha, "train_rows": len(train),
-                "train_first_hour": str(train.hour.min()), "train_last_hour": str(train.hour.max()),
-                "eval_first_hour": str(test.hour.min()), "eval_last_hour": str(test.hour.max()),
-                "fit_seconds": model["fit_seconds"], "predict_seconds": predict_seconds,
-                "kkt_residual": model["kkt_residuals"][0],
-                "nonzero_coefficients": int((np.abs(model["coefficients"][0]) > 1e-9).sum())}
-        metrics.append({**meta, **score(pred)})
-        folder = out / service / FINAL_SPLIT.name
-        folder.mkdir(parents=True, exist_ok=True)
-        pred.to_parquet(folder / "lasso_predictions.parquet", index=False)
-        pd.DataFrame({"feature": model["feature_names"], "coefficient": model["coefficients"][0]}).to_csv(
-            folder / "selected_coefficients.csv", index=False)
-        joblib.dump({"encoder": model["encoder"], "scaler": model["scaler"], "columns": columns,
-                     "alpha": alpha, "coefficient": model["coefficients"][0],
-                     "intercept": float(model["intercepts"][0]), "target": target,
-                     "training_period": ["2023-01-01", "2024-01-01"]}, folder / "lasso_model.joblib")
-        pred["month"] = pred.hour.dt.month
-        for dimension in ("borough", "hour_of_day", "demand_level", "busy", "month"):
-            for group, part in pred.groupby(dimension, observed=True, sort=False):
-                breakdowns.append({"service": service, "split": FINAL_SPLIT.name, "model": "lasso",
-                                   "dimension": dimension, "group": str(group), **score(part)})
-        sources[service], policies[service] = manifest, frame.attrs["input_policy"]
-        del model, design, frame, train, test, pred
-    metrics, breakdowns = pd.DataFrame(metrics), pd.DataFrame(breakdowns)
-    metrics.to_csv(out / "metrics.csv", index=False)
-    breakdowns.to_csv(out / "error_breakdowns.csv", index=False)
-    config = {
-        "run_type": "fixed_alpha_final_test", "services": list(services),
-        "split": asdict(FINAL_SPLIT), "fixed_alphas": fixed_alphas,
-        "selection_dir": str(selection_dir),
-        "selection_file_sha256": hashlib.sha256(selected_path.read_bytes()).hexdigest(),
-        "source_feature_sets_sha256": feature_hash, "source_manifests": sources,
-        "model_input_policy": input_policy_metadata(), "service_input_policies": policies,
-        "alpha_search_performed": False, "test_2024_evaluated": True,
-        "python": platform.python_version(), "numpy": np.__version__,
-        "pandas": pd.__version__, "sklearn": sklearn.__version__,
-        "model_code_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-        "forecast_protocol": "Rolling one-hour-ahead; earlier observed test history is available.",
-        "metrics": "Pooled retained 2024 rows, not an average of validation/monthly metrics; training-only MASE scales and group thresholds.",
-    }
-    (out / "run_config.json").write_text(json.dumps(config, indent=2))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    staging = Path(tempfile.mkdtemp(prefix=f".{out.name}.", dir=out.parent))
+    try:
+        metrics, breakdowns, sources, policies = [], [], {}, {}
+        for service in services:
+            frame, columns, target, key, manifest = load_inputs(
+                feature_dir, service, end_exclusive=FINAL_SPLIT.eval_end)
+            fingerprint = selection_fingerprint(frame, columns, target, service, VALIDATION_SPLITS)
+            if fingerprint != selection_config["selection_fingerprints"][service]:
+                raise ValueError("Selection-era inputs changed after alpha selection; rerun 2023 validation.")
+            train, test = split_frames(frame, FINAL_SPLIT)
+            required = set(pd.period_range("2023-01", "2023-12", freq="M"))
+            if not required.issubset(set(train.hour.dt.to_period("M"))):
+                raise ValueError("Final refit requires eligible data from all twelve 2023 months.")
+            alpha = fixed_alphas[service]
+            # Exactly ONE stored alpha: no grid search, even if test scores are poor.
+            model = fit_lasso_path(train, columns, target, [alpha])
+            statistics = training_statistics(train, service)
+            start = time.perf_counter()
+            design = transformed(model, test, columns)
+            logs, counts = predict_at(model, design, 0)
+            predict_seconds = time.perf_counter() - start
+            pred = prediction_frame(test, service, target, logs, counts, statistics)
+            meta = {"service": service, "feature_set": key, "split": FINAL_SPLIT.name,
+                    "model": "lasso", "alpha": alpha, "train_rows": len(train),
+                    "train_first_hour": str(train.hour.min()), "train_last_hour": str(train.hour.max()),
+                    "eval_first_hour": str(test.hour.min()), "eval_last_hour": str(test.hour.max()),
+                    "fit_seconds": model["fit_seconds"], "predict_seconds": predict_seconds,
+                    "kkt_residual": model["kkt_residuals"][0],
+                    "nonzero_coefficients": int((np.abs(model["coefficients"][0]) > 1e-9).sum())}
+            metrics.append({**meta, **score(pred)})
+            folder = staging / service / FINAL_SPLIT.name
+            folder.mkdir(parents=True, exist_ok=True)
+            pred.to_parquet(folder / "lasso_predictions.parquet", index=False)
+            pd.DataFrame({"feature": model["feature_names"], "coefficient": model["coefficients"][0]}).to_csv(
+                folder / "selected_coefficients.csv", index=False)
+            joblib.dump({"encoder": model["encoder"], "scaler": model["scaler"], "columns": columns,
+                         "alpha": alpha, "coefficient": model["coefficients"][0],
+                         "intercept": float(model["intercepts"][0]), "target": target,
+                         "training_period": ["2023-01-01", "2024-01-01"]}, folder / "lasso_model.joblib")
+            pred["month"] = pred.hour.dt.month
+            for dimension in ("borough", "hour_of_day", "demand_level", "busy", "month"):
+                for group, part in pred.groupby(dimension, observed=True, sort=False):
+                    breakdowns.append({"service": service, "split": FINAL_SPLIT.name, "model": "lasso",
+                                       "dimension": dimension, "group": str(group), **score(part)})
+            sources[service], policies[service] = manifest, frame.attrs["input_policy"]
+            del model, design, frame, train, test, pred
+        metrics, breakdowns = pd.DataFrame(metrics), pd.DataFrame(breakdowns)
+        metrics.to_csv(staging / "metrics.csv", index=False)
+        breakdowns.to_csv(staging / "error_breakdowns.csv", index=False)
+        config = {
+            "run_type": "fixed_alpha_final_test", "services": list(services),
+            "split": asdict(FINAL_SPLIT), "fixed_alphas": fixed_alphas,
+            "selection_dir": str(selection_dir),
+            "selection_fingerprints": selection_config["selection_fingerprints"],
+            "selection_file_sha256": hashlib.sha256(selected_path.read_bytes()).hexdigest(),
+            "source_feature_sets_sha256": feature_hash, "source_manifests": sources,
+            "model_input_policy": input_policy_metadata(), "service_input_policies": policies,
+            "alpha_search_performed": False, "test_2024_evaluated": True,
+            "python": platform.python_version(), "numpy": np.__version__,
+            "pandas": pd.__version__, "sklearn": sklearn.__version__,
+            "model_code_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+            "forecast_protocol": "Rolling one-hour-ahead; earlier observed test history is available.",
+            "metrics": "Pooled retained 2024 rows, not an average of validation/monthly metrics; training-only MASE scales and group thresholds.",
+        }
+        (staging / "run_config.json").write_text(json.dumps(config, indent=2))
+        os.replace(staging, out)
+    finally:
+        if staging.exists():
+            shutil.rmtree(staging)
     return metrics, breakdowns

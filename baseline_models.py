@@ -103,10 +103,11 @@ def load_inputs(feature_dir, service, feature_key=None, end_exclusive=None):
     needed = list(dict.fromkeys(["zone", "borough", "hour", "hour_of_day", "day_of_week",
                                 f"{service}_pickups", f"{service}_lag168", target, *columns]))
     quality_flag = manifest.get("quality_flags", {}).get(key)
-    if quality_flag:
-        if manifest.get("model_input_policy") != input_policy_metadata():
-            raise ValueError("Shared feature policy is stale; rerun notebook 02.")
-        needed.append(quality_flag)
+    if manifest.get("model_input_policy") != input_policy_metadata():
+        raise ValueError("Shared feature policy is stale; rerun notebook 02.")
+    if not quality_flag or not {"month_sin", "month_cos"}.issubset(columns) or "month" in columns:
+        raise ValueError("Current shared policy requires a quality flag and cyclic month predictors; rerun notebook 02.")
+    needed.append(quality_flag)
     filters = [("hour", "<", pd.Timestamp(end_exclusive))] if end_exclusive else None
     frame = pd.read_parquet(feature_dir / names[0], columns=needed, filters=filters)
     frame["hour"] = pd.to_datetime(frame.hour)

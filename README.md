@@ -4,7 +4,7 @@ Predict next-hour pickups by NYC taxi zone using historical demand, calendar, ne
 
 Project models: historical mean, linear regression, Lasso, random forest, and XGBoost. Use expanding time validation in 2023 and a separate 2024 test. Report MAE, RMSE, seasonal MASE, and errors by borough, hour, and demand level. Vehicle repositioning is optional.
 
-**Section 2 report:** open **05_section2_report.ipynb** for the consolidated, executed analysis of historical mean, OLS, and Lasso. It contains methods, quality/coverage disclosures, six figure panels, metric interpretation, high-volume errors, timing, and a group handoff checklist. All notebook text, runtime messages, report analysis and figures are in English. The report also explains feature/window choices and one-hot encoding, audits Lasso retention across folds, and includes an assignment-alignment checklist and a short English presentation script. Month is represented by shared sine/cosine calendar predictors; later-period testing and the remaining group experiments are marked pending. Set `RUN_TRAINING=True` to rebuild experiments from prepared features; the default reads the saved revised runs. Exported tables and PNG/SVG figures go to `results/section2_report/<run>/`. The notebook embeds its executed outputs, so it can be read without rerunning; rerunning still requires the repository helpers and saved runs or prepared features.
+**Section 2 report:** open **05_section2_report.ipynb** for the consolidated, executed analysis of historical mean, OLS, and Lasso. It contains methods, quality/coverage disclosures, six figure panels, metric interpretation, high-volume errors, timing, and a group handoff checklist. All notebook text, runtime messages, report analysis and figures are in English. The report also explains feature/window choices and one-hot encoding, summarizes Lasso coefficient retention across folds and includes an assignment-alignment checklist. Month is represented by shared sine/cosine calendar predictors; later-period testing and the remaining group experiments are marked pending. Set `RUN_TRAINING=True` to rebuild experiments from prepared features; the default reads the saved revised runs. Exported tables and PNG/SVG figures go to `results/section2_report/<run>/`. The notebook embeds its executed outputs, so it can be read without rerunning; rerunning still requires the repository helpers and saved runs or prepared features.
 
 ## Sections 3–4: Random Forest and XGBoost baseline
 
@@ -95,7 +95,7 @@ For a quick code check without downloading any trip data, run `python -m unittes
 `run_lasso(...)` remains the **2023 validation/alpha-selection** function. The separate `evaluate_lasso_2024(...)` function now supports the later final evaluation:
 
 1. Read exactly one frozen alpha per service from the validation run's `selected_alphas.csv`.
-2. Check that selection used pre-2024 windows and the same input policy, feature lists, and source manifests.
+2. Require all five canonical July–November 2023 validation folds, the current shared input policy, identical feature lists, and matching keyed selection-era input fingerprints. A single-fold smoke run is not eligible.
 3. Refit all encoders, scales, coefficients, MASE scales, and grouping thresholds on **all eligible January–December 2023 rows**. Fit only that single stored alpha; no new alpha search is performed.
 4. Evaluate on the eligible rows throughout 2024 and export pooled annual metrics, monthly/group breakdowns, predictions, coefficients, fitted models, and provenance to a new directory. Earlier observed 2024 demand may be used as history for subsequent one-hour-ahead forecasts; this is not a year-ahead forecast made in December 2023.
 
@@ -114,7 +114,20 @@ final_metrics, final_breakdowns = evaluate_lasso_2024(
 )
 ```
 
-The final evaluator verifies that all twelve training and testing months are represented, subject to the documented hourly quality exclusions. Reusing a nonempty output directory is rejected. The API has been tested with synthetic full-year inputs; **no real 2024 model evaluation has been run in the saved project report**.
+The final evaluator verifies that all twelve training and testing months are represented, subject to the documented hourly quality exclusions. All services write to a temporary sibling directory; the final directory is published only after every service succeeds. Failure removes the staged artifacts, and reusing a nonempty output directory is rejected.
+
+**Selection integrity and export extension.** `run_lasso` records a SHA-256 fingerprint per service over eligible, keyed rows in the union of selection training/evaluation windows (January–November 2023 for the canonical folds). It includes the ordered predictor specification, target, pickup counts, seasonal MASE history, grouping inputs, time splits, and shared policy. Sorting by hour/zone and canonical serialization make it independent of Parquet row order and ordinary numeric storage types. Appending December 2023 or 2024 can update coverage/manifest totals without invalidating selection. Changing a selection-era feature, target, key, or eligible row invalidates it. December 2023 is intentionally outside alpha selection and enters the later full-year refit.
+
+Older saved validation reports remain valid historical results, but their configs lack this fingerprint. **Rerun full five-fold 2023 selection with the current code before final testing**; do not manually add a fingerprint to an old config. From prepared `features_v2/`, create a fresh selection run with:
+
+```python
+from lasso_models import run_lasso
+run_lasso(feature_dir="features_v2", output_dir="results/lasso/<a_new_2023_run_name>")
+```
+
+Use that new directory as `selection_dir` in the final call above. Alternatively, set `RUN_TRAINING=True` in notebook 05 to regenerate both baseline and Lasso validation runs; leave `RUN_FINAL_TEST=False` until the group freezes its protocol. `load_inputs` now strictly rejects exports without the current policy, per-feature-set quality flags, and cyclic month predictors; regenerate those exports with notebook 02.
+
+The API has been tested with synthetic full-year inputs; **no real 2024 model evaluation has been run in the saved project report**.
 
 **Reporting Lasso correctly:** both services currently select alpha `1e-6`, the lower boundary of the searched grid. Lasso is practically OLS-like at these weak penalties, rather than mathematically identical to unpenalized OLS. Report the coefficient-retention analysis as a regularization diagnostic, not successful feature selection. The name `selected_coefficients.csv` means coefficients at the selected alpha, not a small selected subset of predictors.
 
@@ -157,7 +170,7 @@ python -m unittest discover -s tests -v
 - All model families use `month_sin` and `month_cos` as ordinary numeric predictors. Raw `month` remains available for analysis but is not selected or one-hot encoded. This retains the requested month information without aliasing an unseen month to January. See the migration details below.
 - Yellow's documented source-coverage anomaly, **2023-09-21 13:00 through 2023-09-24 23:00**, is masked: exclude affected targets and every row whose selected Yellow history features depend on that interval. Seasonal MASE history is covered too. This is a data-quality exclusion, not zero filling or demand imputation. Independent FHVHV base rows are unchanged; cross-service models using Yellow history must apply the mask too.
 - For consistent comparisons, other model owners can reuse `baseline_models.load_inputs(...)`, which reads and verifies the saved quality flag and returns the original-scale predictors with the common quality mask. Alternatively, filter on the Boolean column named by `feature_manifest.json["quality_flags"][feature_key]` before selecting X from the explicit JSON feature list. Flags must never be predictors. The log transformation occurs only inside `linear_model()` and is not imposed on tree models. Policy version, exclusions, and preprocessing are saved in each run config. Compare model families on the same per-service rows; own-service vs combined-service comparisons must use the intersection of both validity flags.
-- Revised and shared-policy results are in new `revised_*` / `shared_*` run directories; the earlier runs and Claude diagnostics are preserved. Changes to feature form and data coverage mean old/new metrics are not a controlled single-change comparison. Claude's fixed-row diagnostic variants provide that comparison.
+- Experiment outputs are stored in separate run directories. Changes to both feature form and sample coverage are not controlled single-change comparisons. The cyclic-month comparison in notebook 05 holds training/evaluation rows fixed; earlier experiments are retained separately for reproducibility.
 - Lasso's KKT check now requires residual `<= 1e-3 * alpha + 1e-8`, rather than a fixed absolute tolerance. Selected-alpha validation scores remain tuning scores. The 2024 test remains unused.
 
 Both notebooks use relative paths. In Colab, clone the full repository and change into its folder before running. Generated data, features, and local archives are ignored by Git. Weather assumes prior-hour reports are accessible by the next hour; DST-ambiguous and nonexistent hours and affected histories are excluded.

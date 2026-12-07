@@ -7,6 +7,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from model_input_policy import cyclic_month_values, input_policy_metadata, valid_model_rows
+
 from baseline_models import (HistoricalMean, TimeSplit, VALIDATION_SPLITS,
                              linear_model, load_inputs, run_experiments,
                              score, split_frames, training_statistics)
@@ -27,15 +29,19 @@ def synthetic_features(end="2023-08-01"):
             "yellow_lag168": lag, "yellow_pickups": counts, "y_yellow": np.log1p(counts),
         }))
     frame = pd.concat(rows, ignore_index=True).dropna()
-    return frame.loc[frame.hour >= "2023-01-01"].reset_index(drop=True)
+    frame = frame.loc[frame.hour >= "2023-01-01"].reset_index(drop=True)
+    frame[["month_sin", "month_cos"]] = cyclic_month_values(frame.month)
+    frame["valid_yellow_base"] = valid_model_rows(frame.hour, "yellow", ["yellow_lag168"])
+    return frame
 
 
 def write_inputs(folder, frame):
     frame.to_parquet(folder / "features.parquet", index=False)
-    columns = ["zone", "borough", "hour_of_day", "day_of_week", "month", "temp_c", "yellow_lag168"]
+    columns = ["zone", "borough", "hour_of_day", "day_of_week", "month_sin", "month_cos", "temp_c", "yellow_lag168"]
     (folder / "feature_sets.json").write_text(json.dumps({
         "yellow_base": columns, "targets": {"yellow": "y_yellow"}}))
-    (folder / "feature_manifest.json").write_text(json.dumps({"synthetic": True}))
+    (folder / "feature_manifest.json").write_text(json.dumps({"synthetic": True, "model_input_policy": input_policy_metadata(),
+        "quality_flags": {"yellow_base": "valid_yellow_base"}}))
     return columns
 
 
