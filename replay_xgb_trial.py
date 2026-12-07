@@ -10,7 +10,7 @@ import sys
 from xgboost_search import FOLDS, INPUTS, SERVICES, digest, read, write
 
 REPO = Path(__file__).resolve().parent
-REPORTS = REPO / "reports/xgboost_tuning"
+REPORTS = REPO / "sections_3_4_results/xgboost_tuning"
 PARAMETERS = ("max_depth", "learning_rate", "min_child_weight", "subsample",
               "colsample_bytree", "reg_alpha", "reg_lambda")
 

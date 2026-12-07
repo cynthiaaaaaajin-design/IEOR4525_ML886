@@ -79,7 +79,7 @@ def worker(args):
     job = read(root / "job.json")
     service = job["service"]
     threads = job["threads"]
-    reference = pd.read_csv(Path(__file__).resolve().parent / "reports/sections_3_4/metrics.csv")
+    reference = pd.read_csv(Path(__file__).resolve().parent / "sections_3_4_results/untuned/metrics.csv")
     reference = reference[(reference.service == service) & (reference.model == "xgboost")].set_index("split")
     frame, columns, target, key, _ = load_inputs(
         args.features, service, end_exclusive=SPLITS[FOLDS[-1]].eval_end)
@@ -303,7 +303,7 @@ def conduct(args):
     config_path = root / "run_config.json"
     config = read(config_path)
     inputs = {name: digest(args.features / name) for name in INPUTS}
-    frozen = read(Path(__file__).resolve().parent / "reports/sections_3_4/run_config.json")
+    frozen = read(Path(__file__).resolve().parent / "sections_3_4_results/untuned/run_config.json")
     reference = {name: data["sha256"] for name, data in
                  frozen["service_input_policies"]["yellow"]["source_files"].items()}
     if inputs != reference:
