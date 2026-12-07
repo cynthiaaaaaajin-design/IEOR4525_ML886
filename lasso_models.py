@@ -25,46 +25,10 @@ from sklearn.linear_model import lasso_path
 from sklearn.preprocessing import StandardScaler
 
 from baseline_models import (FINAL_SPLIT, VALIDATION_SPLITS, linear_model, load_inputs, score,
-                             split_frames, training_statistics)
+                             selection_fingerprint, split_frames, training_statistics)
 from model_input_policy import input_policy_metadata
 
 DEFAULT_ALPHAS = np.logspace(-6, 0, 13)
-
-
-def selection_fingerprint(frame, columns, target, service, splits):
-    """Hash keyed selection inputs, independent of export length and row order.
-
-    Include exactly the union of training/evaluation windows and metric inputs.
-    Numeric fields use float64, timestamps nanoseconds, and text UTF-8 strings.
-    Later appended observations cannot change this selection-era identity.
-    """
-    mask = np.zeros(len(frame), dtype=bool)
-    for split in splits:
-        mask |= ((frame.hour >= "2023-01-01") & (frame.hour < split.train_end)).to_numpy()
-        mask |= ((frame.hour >= split.eval_start) & (frame.hour < split.eval_end)).to_numpy()
-    fields = list(dict.fromkeys(["hour", "zone", "borough", "hour_of_day", "day_of_week",
-                                *columns, target, f"{service}_pickups", f"{service}_lag168"]))
-    part = frame.loc[mask, fields].sort_values(["hour", "zone"])
-    metadata = {"version": "selection_xy_v1", "service": service, "predictors": list(columns),
-                "target": target, "fields": fields, "rows": len(part),
-                "splits": [asdict(split) for split in splits],
-                "policy": input_policy_metadata()}
-    digest = hashlib.sha256(json.dumps(metadata, sort_keys=True).encode())
-    # Hash one column at a time to limit memory on full zone-hour panels.
-    for field in fields:
-        values = part[field]
-        if field == "hour":
-            payload = values.to_numpy(dtype="datetime64[ns]").astype("<i8").tobytes()
-        elif pd.api.types.is_numeric_dtype(values.dtype):
-            numeric = values.to_numpy(dtype="<f8", copy=True)
-            numeric[numeric == 0] = 0  # canonicalize signed zero
-            payload = numeric.tobytes()
-        else:
-            payload = json.dumps(values.astype(str).tolist(), ensure_ascii=False,
-                                 separators=(",", ":")).encode("utf-8")
-        digest.update(len(payload).to_bytes(8, "little"))
-        digest.update(payload)
-    return {**metadata, "sha256": digest.hexdigest()}
 
 
 def fit_lasso_path(train, columns, target, alphas):
@@ -190,21 +154,15 @@ def run_lasso(feature_dir="features_v2", output_dir="results/lasso",
     if baseline_dir is not None:
         baseline_dir = Path(baseline_dir)
         baseline_config = json.loads((baseline_dir / "run_config.json").read_text())
-        if baseline_config["splits"] != [asdict(s) for s in splits]:
-            raise ValueError("Baseline and Lasso must use identical time splits.")
-        expected_hash = hashlib.sha256((Path(feature_dir) / "feature_sets.json").read_bytes()).hexdigest()
-        if baseline_config["source_feature_sets_sha256"] != expected_hash:
-            raise ValueError("Baseline feature lists do not match current input.")
-        if baseline_config.get("model_input_policy") != input_policy_metadata():
-            raise ValueError("Baseline has a different model-input policy; rerun it first.")
     for service in services:
         frame, columns, target, key, manifest = load_inputs(
             feature_dir, service, end_exclusive=max(s.eval_end for s in splits))
         fingerprints[service] = selection_fingerprint(frame, columns, target, service, splits)
         sources[service] = manifest
         input_policies[service] = frame.attrs["input_policy"]
-        if baseline_config is not None and baseline_config["source_manifests"][service] != manifest:
-            raise ValueError("Baseline and Lasso data manifests differ.")
+        if (baseline_config is not None
+                and baseline_config.get("input_fingerprints", {}).get(service) != fingerprints[service]):
+            raise ValueError("Baseline and Lasso inputs differ or lack fingerprints; rerun baselines on the same data.")
         fitted = []
         for split in splits:
             train, evaluation = split_frames(frame, split)
@@ -298,6 +256,7 @@ def run_lasso(feature_dir="features_v2", output_dir="results/lasso",
     config = {
         "services": list(services), "splits": [asdict(s) for s in splits], "alphas": alphas.tolist(),
         "selection_fingerprints": fingerprints,
+        "selected_alphas": {row["service"]: row["selected_alpha"] for row in selections},
         "source_manifests": sources, "baseline_dir": str(baseline_dir) if baseline_dir else None,
         "model_input_policy": input_policy_metadata(), "service_input_policies": input_policies,
         "source_feature_sets_sha256": hashlib.sha256((Path(feature_dir) / "feature_sets.json").read_bytes()).hexdigest(),
@@ -350,9 +309,9 @@ def evaluate_lasso_2024(selection_dir, feature_dir="features_v2",
         if service not in selection_config["services"] or len(rows) != 1:
             raise ValueError(f"Expected one validation-selected alpha for {service}.")
         alpha = float(rows.selected_alpha.iloc[0])
-        if (not np.isfinite(alpha) or alpha <= 0 or not np.isclose(
-                selection_config["alphas"], alpha, rtol=1e-12, atol=0).any()):
-            raise ValueError(f"Invalid frozen alpha for {service}: {alpha}")
+        recorded_alpha = selection_config.get("selected_alphas", {}).get(service, np.nan)
+        if not np.isclose(alpha, recorded_alpha, rtol=1e-12, atol=0):
+            raise ValueError(f"Frozen alpha differs from the selection config for {service}; rerun 2023 selection if missing.")
         fixed_alphas[service] = alpha
     if out.exists() and any(out.iterdir()):
         raise FileExistsError(f"Choose a new final-test output directory: {out}")
@@ -367,9 +326,6 @@ def evaluate_lasso_2024(selection_dir, feature_dir="features_v2",
             if fingerprint != selection_config["selection_fingerprints"][service]:
                 raise ValueError("Selection-era inputs changed after alpha selection; rerun 2023 validation.")
             train, test = split_frames(frame, FINAL_SPLIT)
-            required = set(pd.period_range("2023-01", "2023-12", freq="M"))
-            if not required.issubset(set(train.hour.dt.to_period("M"))):
-                raise ValueError("Final refit requires eligible data from all twelve 2023 months.")
             alpha = fixed_alphas[service]
             # Exactly ONE stored alpha: no grid search, even if test scores are poor.
             model = fit_lasso_path(train, columns, target, [alpha])

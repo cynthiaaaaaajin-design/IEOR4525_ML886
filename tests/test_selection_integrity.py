@@ -8,7 +8,7 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-from baseline_models import VALIDATION_SPLITS, load_inputs
+from baseline_models import VALIDATION_SPLITS, load_inputs, run_experiments
 from lasso_models import evaluate_lasso_2024, run_lasso, selection_fingerprint
 from test_baselines import synthetic_features, write_inputs
 
@@ -110,6 +110,67 @@ class SelectionIntegrityTests(unittest.TestCase):
                 self.assertFalse(out.exists())
                 self.assertFalse(list(root.glob(f".{change}.*")))
 
+    def test_baseline_comparison_requires_same_actual_inputs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            inputs, baseline = root / "inputs", root / "baseline"
+            inputs.mkdir()
+            frame = synthetic_features()
+            write_inputs(inputs, frame)
+            splits = [VALIDATION_SPLITS[0]]
+            run_experiments(inputs, baseline, services=["yellow"], splits=splits)
+            # Descriptive manifest changes and appended future rows do not
+            # affect the inputs used for this validation comparison.
+            write_inputs(inputs, synthetic_features("2023-09-01"))
+            manifest_path = inputs / "feature_manifest.json"
+            manifest = json.loads(manifest_path.read_text())
+            manifest["study_end_exclusive"] = "2023-09-01"
+            manifest_path.write_text(json.dumps(manifest))
+            run_lasso(inputs, root / "matching", services=["yellow"],
+                      alphas=[.001], splits=splits, baseline_dir=baseline)
+            # Same keys, feature lists and manifest, different actual targets.
+            frame["yellow_pickups"] += 100
+            frame["y_yellow"] = np.log1p(frame.yellow_pickups)
+            frame.to_parquet(inputs / "features.parquet", index=False)
+            with patch("lasso_models.fit_lasso_path") as fit:
+                with self.assertRaisesRegex(ValueError, "Baseline and Lasso inputs differ"):
+                    run_lasso(inputs, root / "mixed", services=["yellow"],
+                              alphas=[.001], splits=splits, baseline_dir=baseline)
+                fit.assert_not_called()
+
+    def test_modified_alpha_rejected_before_loading_final_inputs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            inputs, selection = root / "inputs", root / "selection"
+            inputs.mkdir()
+            write_inputs(inputs, synthetic_features("2023-12-01"))
+            run_lasso(inputs, selection, services=["yellow"], alphas=[.001, .1])
+            path = selection / "selected_alphas.csv"
+            choices = pd.read_csv(path)
+            choices["selected_alpha"] = .1 if choices.selected_alpha.iloc[0] != .1 else .001
+            choices.to_csv(path, index=False)
+            with patch("lasso_models.load_inputs") as loader:
+                with self.assertRaisesRegex(ValueError, "Frozen alpha differs"):
+                    evaluate_lasso_2024(selection, inputs, root / "final",
+                                        services=["yellow"], evaluate_2024=True)
+                loader.assert_not_called()
+            self.assertFalse((root / "final").exists())
+
+    def test_baseline_final_requires_all_training_months(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            inputs = root / "inputs"
+            inputs.mkdir()
+            frame = synthetic_features("2025-01-01")
+            frame = frame.loc[~((frame.hour.dt.year == 2023) & (frame.hour.dt.month == 12))]
+            write_inputs(inputs, frame)
+            with patch("baseline_models.HistoricalMean.fit") as fit:
+                with self.assertRaisesRegex(ValueError, "twelve 2023 months"):
+                    run_experiments(inputs, root / "final", services=["yellow"],
+                                    splits=[], include_final_test=True)
+                fit.assert_not_called()
+            self.assertFalse(list((root / "final").rglob("*_predictions.parquet")))
+
     def test_failure_on_second_service_leaves_no_partial_final_results(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -120,6 +181,7 @@ class SelectionIntegrityTests(unittest.TestCase):
             config_path = selection / "run_config.json"
             config = json.loads(config_path.read_text())
             config["services"].append("fhvhv")
+            config["selected_alphas"]["fhvhv"] = config["selected_alphas"]["yellow"]
             config["selection_fingerprints"]["fhvhv"] = config["selection_fingerprints"]["yellow"]
             config_path.write_text(json.dumps(config))
             choices = pd.read_csv(selection / "selected_alphas.csv")

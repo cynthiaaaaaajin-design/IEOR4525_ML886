@@ -122,11 +122,9 @@ def load_inputs(feature_dir, service, feature_key=None, end_exclusive=None):
         raise ValueError("Invalid numeric features or negative counts.")
     before = len(frame)
     valid = valid_model_rows(frame.hour, service, columns)
-    if quality_flag:
-        stored = frame[quality_flag].to_numpy()
-        if stored.dtype != bool or not np.array_equal(stored, valid):
-            raise ValueError(f"Saved quality flag disagrees with model policy: {quality_flag}")
-        valid = stored
+    stored = frame[quality_flag].to_numpy()
+    if stored.dtype != bool or not np.array_equal(stored, valid):
+        raise ValueError(f"Saved quality flag disagrees with model policy: {quality_flag}")
     frame = frame.loc[valid]
     frame = frame.sort_values(["hour", "zone"]).reset_index(drop=True)
     frame.attrs["input_policy"] = {**input_policy_metadata(),
@@ -148,9 +146,47 @@ def split_frames(frame, split):
                                      pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
     if not set(expected_months).issubset(set(evaluation.hour.dt.to_period("M"))):
         raise ValueError(f"Missing evaluation months in {split.name}.")
+    if split == FINAL_SPLIT and set(train.hour.dt.month) != set(range(1, 13)):
+        raise ValueError("Final refit requires eligible data from all twelve 2023 months.")
     if train.hour.max() >= evaluation.hour.min():
         raise ValueError("Training must strictly precede evaluation.")
     return train, evaluation
+
+
+def selection_fingerprint(frame, columns, target, service, splits):
+    """Hash keyed selection inputs, independent of export length and row order.
+
+    Include exactly the union of training/evaluation windows and metric inputs.
+    Numeric fields use float64, timestamps nanoseconds, and text UTF-8 strings.
+    Later appended observations cannot change this selection-era identity.
+    """
+    mask = np.zeros(len(frame), dtype=bool)
+    for split in splits:
+        mask |= ((frame.hour >= "2023-01-01") & (frame.hour < split.train_end)).to_numpy()
+        mask |= ((frame.hour >= split.eval_start) & (frame.hour < split.eval_end)).to_numpy()
+    fields = list(dict.fromkeys(["hour", "zone", "borough", "hour_of_day", "day_of_week",
+                                *columns, target, f"{service}_pickups", f"{service}_lag168"]))
+    part = frame.loc[mask, fields].sort_values(["hour", "zone"])
+    metadata = {"version": "selection_xy_v1", "service": service, "predictors": list(columns),
+                "target": target, "fields": fields, "rows": len(part),
+                "splits": [asdict(split) for split in splits],
+                "policy": input_policy_metadata()}
+    digest = hashlib.sha256(json.dumps(metadata, sort_keys=True).encode())
+    # Hash one column at a time to limit memory on full zone-hour panels.
+    for field in fields:
+        values = part[field]
+        if field == "hour":
+            payload = values.to_numpy(dtype="datetime64[ns]").astype("<i8").tobytes()
+        elif pd.api.types.is_numeric_dtype(values.dtype):
+            numeric = values.to_numpy(dtype="<f8", copy=True)
+            numeric[numeric == 0] = 0  # canonicalize signed zero
+            payload = numeric.tobytes()
+        else:
+            payload = json.dumps(values.astype(str).tolist(), ensure_ascii=False,
+                                 separators=(",", ":")).encode("utf-8")
+        digest.update(len(payload).to_bytes(8, "little"))
+        digest.update(payload)
+    return {**metadata, "sha256": digest.hexdigest()}
 
 
 def training_statistics(train, service):
@@ -207,10 +243,12 @@ def run_experiments(feature_dir="features_v2", output_dir="results/baselines",
                                       for s in chosen_splits):
         raise ValueError("2024 evaluation requires include_final_test=True.")
     summary, breakdowns, source_manifests, input_policies = [], [], {}, {}
+    fingerprints = {}
     for service in services:
         frame, columns, target, key, manifest = load_inputs(
             feature_dir, service, (feature_keys or {}).get(service),
             max(max(s.train_end, s.eval_end) for s in chosen_splits))
+        fingerprints[service] = selection_fingerprint(frame, columns, target, service, chosen_splits)
         source_manifests[service] = manifest
         input_policies[service] = frame.attrs["input_policy"]
         # Default validation does not inspect 2024 target outcomes in summaries.
@@ -281,7 +319,7 @@ def run_experiments(feature_dir="features_v2", output_dir="results/baselines",
         "include_final_test": include_final_test,
         "python": platform.python_version(), "numpy": np.__version__,
         "pandas": pd.__version__, "sklearn": sklearn.__version__,
-        "source_manifests": source_manifests,
+        "source_manifests": source_manifests, "input_fingerprints": fingerprints,
         "model_input_policy": input_policy_metadata(), "service_input_policies": input_policies,
         "source_feature_sets_sha256": hashlib.sha256((Path(feature_dir) / "feature_sets.json").read_bytes()).hexdigest(),
         "model_code_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
