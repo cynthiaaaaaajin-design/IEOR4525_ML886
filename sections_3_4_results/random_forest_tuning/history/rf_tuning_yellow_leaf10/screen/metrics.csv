@@ -1,0 +1,2 @@
+service,stage,split,trial,encoding,n_estimators,max_depth,min_samples_leaf,max_features,max_samples,train_rows,model_mb,n_features,busy_threshold,n,mae,rmse,mase,mase_n,mase_coverage,log_rmse,fit_seconds,predict_seconds,n_jobs
+yellow,screen,val_2023_07,dNone_leaf10_f0.25_sall_n50,integer_dense,50,,10,0.25,,1083297,283.11048,29,121.0,194883,2.3183253293832484,7.670324291827493,0.905820215177874,192660,0.9885931558935361,0.30644686325155557,15.621786583,0.19569362500000054,-1

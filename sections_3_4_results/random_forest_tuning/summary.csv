@@ -1,0 +1,3 @@
+service,folds,mae,rmse,mase,fit_seconds,predict_seconds,n_estimators,min_samples_leaf,max_features,max_depth,max_samples,encoding
+fhvhv,5,11.0740212190605,21.306814111095967,0.7051880242639577,388.87655287499996,5.946263666999869,100,3,0.2,None,None,integer_dense
+yellow,5,2.456734223450186,8.183555803195906,0.9583375156873795,246.0802946250002,2.377929667000217,100,5,0.2,None,None,integer_dense

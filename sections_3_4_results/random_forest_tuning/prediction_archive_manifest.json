@@ -1,0 +1,66 @@
+{
+  "archive": "validation_predictions.zip",
+  "sha256": "23aefc14690508449ece48d6090bf7e7ecdffc39f0bc0c0f74ac11bee34a3b0b",
+  "members": [
+    {
+      "archive_path": "yellow/val_2023_07/random_forest_tuned_predictions.parquet",
+      "sha256": "96d81c879aed0f2dce8e08467d8f148cfe6f966d1244d6ec1f10319740f43631",
+      "rows": 194883,
+      "source_path": "results/rf_autotune/yellow/iter1/final/yellow/dNone_leaf5_f0.2_sall_n100/val_2023_07"
+    },
+    {
+      "archive_path": "yellow/val_2023_08/random_forest_tuned_predictions.parquet",
+      "sha256": "16616080105211284005dd0cc359ef0c3b09e6a033bc780059a985240d917838",
+      "rows": 193305,
+      "source_path": "results/rf_autotune/yellow/iter1/final/yellow/dNone_leaf5_f0.2_sall_n100/val_2023_08"
+    },
+    {
+      "archive_path": "yellow/val_2023_09/random_forest_tuned_predictions.parquet",
+      "sha256": "b1bde417fe4be55550bfe76ab9a0628c86e4779061e24aab082ecfdd478b573f",
+      "rows": 128870,
+      "source_path": "results/rf_autotune/yellow/iter1/final/yellow/dNone_leaf5_f0.2_sall_n100/val_2023_09"
+    },
+    {
+      "archive_path": "yellow/val_2023_10/random_forest_tuned_predictions.parquet",
+      "sha256": "72270622d445374e27ccd39d9c69b349efe9e12c5c45bc10c36f17373d5f2be8",
+      "rows": 122032,
+      "source_path": "results/rf_autotune/yellow/iter1/final/yellow/dNone_leaf5_f0.2_sall_n100/val_2023_10"
+    },
+    {
+      "archive_path": "yellow/val_2023_11/random_forest_tuned_predictions.parquet",
+      "sha256": "1b099e53b4f7c59b9b6da9eaf511ca2b924a3b6626732b3a58874ce631860ad2",
+      "rows": 126503,
+      "source_path": "results/rf_autotune/yellow/iter1/final/yellow/dNone_leaf5_f0.2_sall_n100/val_2023_11"
+    },
+    {
+      "archive_path": "fhvhv/val_2023_07/random_forest_tuned_predictions.parquet",
+      "sha256": "d36c3ddcdc986b4eb4d0220370a5eea802ce867a5514ea417ba5775b88c495ae",
+      "rows": 194883,
+      "source_path": "results/rf_autotune/fhvhv/iter1/final/fhvhv/dNone_leaf3_f0.2_sall_n100/val_2023_07"
+    },
+    {
+      "archive_path": "fhvhv/val_2023_08/random_forest_tuned_predictions.parquet",
+      "sha256": "3fefa167ade8f66fcf9da0ac1901ec136f3225ff154ac3ca65b8c3c8556f6740",
+      "rows": 193305,
+      "source_path": "results/rf_autotune/fhvhv/iter1/final/fhvhv/dNone_leaf3_f0.2_sall_n100/val_2023_08"
+    },
+    {
+      "archive_path": "fhvhv/val_2023_09/random_forest_tuned_predictions.parquet",
+      "sha256": "62b91dd0403bca3d10d604035a4e57ee70f10cded8ce73b41c12de1b34adfa86",
+      "rows": 188571,
+      "source_path": "results/rf_autotune/fhvhv/iter1/final/fhvhv/dNone_leaf3_f0.2_sall_n100/val_2023_09"
+    },
+    {
+      "archive_path": "fhvhv/val_2023_10/random_forest_tuned_predictions.parquet",
+      "sha256": "73e5dfa4367e1cb789eb204fa71e48c72cf5e4f28774cd547f893d410d74fe70",
+      "rows": 191464,
+      "source_path": "results/rf_autotune/fhvhv/iter1/final/fhvhv/dNone_leaf3_f0.2_sall_n100/val_2023_10"
+    },
+    {
+      "archive_path": "fhvhv/val_2023_11/random_forest_tuned_predictions.parquet",
+      "sha256": "93f67ae0f356f7d3e8065ceb2bb9b351c4792476fc071a1ba17babdce453f792",
+      "rows": 126503,
+      "source_path": "results/rf_autotune/fhvhv/iter1/final/fhvhv/dNone_leaf3_f0.2_sall_n100/val_2023_11"
+    }
+  ]
+}

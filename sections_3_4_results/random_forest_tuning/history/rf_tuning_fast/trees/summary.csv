@@ -1,0 +1,2 @@
+service,trial,n_estimators,max_depth,min_samples_leaf,max_features,max_samples,folds,mae,rmse,mase,fit_minutes
+fhvhv,dNone_leaf5_f0.33_s0.25_n300,300,,5,0.33,0.25,1,11.242488343944595,21.618881697411307,0.7244890996146895,1.3636334909833332
