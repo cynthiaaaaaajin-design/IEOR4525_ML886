@@ -1,0 +1,61 @@
+{
+  "model": "xgboost",
+  "parameters": {
+    "n_jobs": 4,
+    "random_state": 42,
+    "tree_method": "hist",
+    "enable_categorical": true,
+    "objective": "reg:squarederror",
+    "max_depth": 8,
+    "learning_rate": 0.085,
+    "min_child_weight": 4.0,
+    "subsample": 1.0,
+    "colsample_bytree": 1.0,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0
+  },
+  "services": [
+    "yellow"
+  ],
+  "validation_folds": [
+    "val_2023_07",
+    "val_2023_08",
+    "val_2023_09",
+    "val_2023_10",
+    "val_2023_11"
+  ],
+  "feature_dir": "features_v2",
+  "experiment": "tuned_dropoffs",
+  "cross_service_feature_groups": {
+    "pickup_demand": [
+      "lag1",
+      "lag2",
+      "lag3",
+      "lag24",
+      "lag168",
+      "roll3",
+      "roll24",
+      "roll168",
+      "samehour_4wk",
+      "trend3",
+      "nbr_lag1",
+      "nbr_roll3"
+    ],
+    "dropoffs": [
+      "drop_lag1",
+      "drop_sum3"
+    ],
+    "trip_duration": [
+      "dur_lag1",
+      "city_dur_lag1"
+    ]
+  },
+  "tuned_model": "xgboost_tuned_trial_020",
+  "boosting_rounds_by_fold": {
+    "val_2023_07": 304,
+    "val_2023_08": 422,
+    "val_2023_09": 302,
+    "val_2023_10": 404,
+    "val_2023_11": 385
+  }
+}
