@@ -1,2 +1,0 @@
-service,trial,n_estimators,max_depth,min_samples_leaf,max_features,max_samples,folds,mae,rmse,mase,fit_minutes
-yellow,dNone_leaf10_f0.25_sall_n100,100,,10,0.25,,5,2.494577658141194,8.349343531703793,0.945222201877271,3.929579695833333
