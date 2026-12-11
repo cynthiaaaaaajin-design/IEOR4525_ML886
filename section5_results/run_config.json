@@ -1,0 +1,42 @@
+{
+  "scope": "2023 validation only; no training or 2024 evaluation",
+  "primary_models": {
+    "yellow": {
+      "historical_mean": "historical_mean",
+      "linear_regression": "linear_regression",
+      "lasso": "lasso",
+      "random_forest": "random_forest",
+      "xgboost": "xgboost_tuned_trial_020"
+    },
+    "fhvhv": {
+      "historical_mean": "historical_mean",
+      "linear_regression": "linear_regression",
+      "lasso": "lasso",
+      "random_forest": "random_forest",
+      "xgboost": "xgboost_tuned_trial_021"
+    }
+  },
+  "selection": "Existing MAE-leading XGBoost shortlist; not a newly selected independent test winner",
+  "aggregation": "Headlines: equal-fold means. Group tables: pooled retained rows.",
+  "published_row_identity_verified": false,
+  "prediction_analysis_completed": false,
+  "demand_level": "Terciles of zone mean demand in each training fold, not instantaneous demand bins",
+  "busy": "Actual demand > service-wide training 95th percentile; not a zone-relative anomaly",
+  "zone_relative_busy": "Optional: actual demand > zone training q95; q95<=0/unseen zones excluded",
+  "allow_intersection": false,
+  "python": "3.13.11",
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "analysis_code_sha256": "4c2f2fdaaeee01bf5576dd647ee7ace7f110f3f8d85afb77867d9db3997bfeb3",
+  "sources": {
+    "section2_results/validation/baselines/metrics.csv": "ecc2e3ae055b6b7322604a8888704444e4573ce7d70d98e6ac07ab20efd8ab91",
+    "section2_results/validation/lasso/selected_lasso_metrics.csv": "52f260a820be710026df112e0542979463ee8daa7030f602e619d71931fea43b",
+    "sections_3_4_results/untuned/metrics.csv": "9dfa787e36fbb5b321060dbaa93c839880033484c46240167ad8a3c839087869",
+    "sections_3_4_results/xgboost_tuning/metrics.csv": "8538f33d10bf493e3113fd0e2f5c65f56b7402558f05643601f3d705c34fbb91",
+    "section2_results/pooled_error_breakdowns.csv": "5956d53826985c3c03fc6d3560ab1c91fedbfa85a93b5995e56ad68ace41e462",
+    "section2_results/validation/baselines/run_config.json": "36e2c3d6cc8c0e5a8285a28c7a39a10133bb89b3a12e33843f99f81de6a89231",
+    "section2_results/validation/lasso/run_config.json": "911678b96e6951fb0994e25dc7a2ae5cfbd935feccd9c9b6247d1b678c131d8f",
+    "sections_3_4_results/untuned/run_config.json": "36689076661c371541cfec9e09fb7adf752ebc62161521be9f3c0a74bd364944",
+    "sections_3_4_results/xgboost_tuning/run_config.json": "a5dcee0147668b5a1530394949cf1f560d96a03b8c798f76d21ce4bbc972b5fb"
+  }
+}

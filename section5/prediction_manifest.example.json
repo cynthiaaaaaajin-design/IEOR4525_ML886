@@ -1,0 +1,358 @@
+{
+  "services": [
+    "yellow",
+    "fhvhv"
+  ],
+  "predictions": [
+    {
+      "service": "yellow",
+      "split": "val_2023_07",
+      "model": "historical_mean",
+      "source_model": "historical_mean",
+      "path": "REPLACE_WITH_SHARED_FILES/yellow/val_2023_07/historical_mean_predictions.parquet"
+    },
+    {
+      "service": "yellow",
+      "split": "val_2023_07",
+      "model": "linear_regression",
+      "source_model": "linear_regression",
+      "path": "REPLACE_WITH_SHARED_FILES/yellow/val_2023_07/linear_regression_predictions.parquet"
+    },
+    {
+      "service": "yellow",
+      "split": "val_2023_07",
+      "model": "lasso",
+      "source_model": "lasso",
+      "path": "REPLACE_WITH_SHARED_FILES/yellow/val_2023_07/lasso_predictions.parquet"
+    },
+    {
+      "service": "yellow",
+      "split": "val_2023_07",
+      "model": "random_forest",
+      "source_model": "random_forest",
+      "path": "REPLACE_WITH_SHARED_FILES/yellow/val_2023_07/random_forest_predictions.parquet"
+    },
+    {
+      "service": "yellow",
+      "split": "val_2023_07",
+      "model": "xgboost",
+      "source_model": "xgboost_tuned_trial_020",
+      "path": "REPLACE_WITH_SHARED_FILES/yellow/val_2023_07/xgboost_tuned_trial_020_predictions.parquet"
+    },
+    {
+      "service": "yellow",
+      "split": "val_2023_08",
+      "model": "historical_mean",
+      "source_model": "historical_mean",
+      "path": "REPLACE_WITH_SHARED_FILES/yellow/val_2023_08/historical_mean_predictions.parquet"
+    },
+    {
+      "service": "yellow",
+      "split": "val_2023_08",
+      "model": "linear_regression",
+      "source_model": "linear_regression",
+      "path": "REPLACE_WITH_SHARED_FILES/yellow/val_2023_08/linear_regression_predictions.parquet"
+    },
+    {
+      "service": "yellow",
+      "split": "val_2023_08",
+      "model": "lasso",
+      "source_model": "lasso",
+      "path": "REPLACE_WITH_SHARED_FILES/yellow/val_2023_08/lasso_predictions.parquet"
+    },
+    {
+      "service": "yellow",
+      "split": "val_2023_08",
+      "model": "random_forest",
+      "source_model": "random_forest",
+      "path": "REPLACE_WITH_SHARED_FILES/yellow/val_2023_08/random_forest_predictions.parquet"
+    },
+    {
+      "service": "yellow",
+      "split": "val_2023_08",
+      "model": "xgboost",
+      "source_model": "xgboost_tuned_trial_020",
+      "path": "REPLACE_WITH_SHARED_FILES/yellow/val_2023_08/xgboost_tuned_trial_020_predictions.parquet"
+    },
+    {
+      "service": "yellow",
+      "split": "val_2023_09",
+      "model": "historical_mean",
+      "source_model": "historical_mean",
+      "path": "REPLACE_WITH_SHARED_FILES/yellow/val_2023_09/historical_mean_predictions.parquet"
+    },
+    {
+      "service": "yellow",
+      "split": "val_2023_09",
+      "model": "linear_regression",
+      "source_model": "linear_regression",
+      "path": "REPLACE_WITH_SHARED_FILES/yellow/val_2023_09/linear_regression_predictions.parquet"
+    },
+    {
+      "service": "yellow",
+      "split": "val_2023_09",
+      "model": "lasso",
+      "source_model": "lasso",
+      "path": "REPLACE_WITH_SHARED_FILES/yellow/val_2023_09/lasso_predictions.parquet"
+    },
+    {
+      "service": "yellow",
+      "split": "val_2023_09",
+      "model": "random_forest",
+      "source_model": "random_forest",
+      "path": "REPLACE_WITH_SHARED_FILES/yellow/val_2023_09/random_forest_predictions.parquet"
+    },
+    {
+      "service": "yellow",
+      "split": "val_2023_09",
+      "model": "xgboost",
+      "source_model": "xgboost_tuned_trial_020",
+      "path": "REPLACE_WITH_SHARED_FILES/yellow/val_2023_09/xgboost_tuned_trial_020_predictions.parquet"
+    },
+    {
+      "service": "yellow",
+      "split": "val_2023_10",
+      "model": "historical_mean",
+      "source_model": "historical_mean",
+      "path": "REPLACE_WITH_SHARED_FILES/yellow/val_2023_10/historical_mean_predictions.parquet"
+    },
+    {
+      "service": "yellow",
+      "split": "val_2023_10",
+      "model": "linear_regression",
+      "source_model": "linear_regression",
+      "path": "REPLACE_WITH_SHARED_FILES/yellow/val_2023_10/linear_regression_predictions.parquet"
+    },
+    {
+      "service": "yellow",
+      "split": "val_2023_10",
+      "model": "lasso",
+      "source_model": "lasso",
+      "path": "REPLACE_WITH_SHARED_FILES/yellow/val_2023_10/lasso_predictions.parquet"
+    },
+    {
+      "service": "yellow",
+      "split": "val_2023_10",
+      "model": "random_forest",
+      "source_model": "random_forest",
+      "path": "REPLACE_WITH_SHARED_FILES/yellow/val_2023_10/random_forest_predictions.parquet"
+    },
+    {
+      "service": "yellow",
+      "split": "val_2023_10",
+      "model": "xgboost",
+      "source_model": "xgboost_tuned_trial_020",
+      "path": "REPLACE_WITH_SHARED_FILES/yellow/val_2023_10/xgboost_tuned_trial_020_predictions.parquet"
+    },
+    {
+      "service": "yellow",
+      "split": "val_2023_11",
+      "model": "historical_mean",
+      "source_model": "historical_mean",
+      "path": "REPLACE_WITH_SHARED_FILES/yellow/val_2023_11/historical_mean_predictions.parquet"
+    },
+    {
+      "service": "yellow",
+      "split": "val_2023_11",
+      "model": "linear_regression",
+      "source_model": "linear_regression",
+      "path": "REPLACE_WITH_SHARED_FILES/yellow/val_2023_11/linear_regression_predictions.parquet"
+    },
+    {
+      "service": "yellow",
+      "split": "val_2023_11",
+      "model": "lasso",
+      "source_model": "lasso",
+      "path": "REPLACE_WITH_SHARED_FILES/yellow/val_2023_11/lasso_predictions.parquet"
+    },
+    {
+      "service": "yellow",
+      "split": "val_2023_11",
+      "model": "random_forest",
+      "source_model": "random_forest",
+      "path": "REPLACE_WITH_SHARED_FILES/yellow/val_2023_11/random_forest_predictions.parquet"
+    },
+    {
+      "service": "yellow",
+      "split": "val_2023_11",
+      "model": "xgboost",
+      "source_model": "xgboost_tuned_trial_020",
+      "path": "REPLACE_WITH_SHARED_FILES/yellow/val_2023_11/xgboost_tuned_trial_020_predictions.parquet"
+    },
+    {
+      "service": "fhvhv",
+      "split": "val_2023_07",
+      "model": "historical_mean",
+      "source_model": "historical_mean",
+      "path": "REPLACE_WITH_SHARED_FILES/fhvhv/val_2023_07/historical_mean_predictions.parquet"
+    },
+    {
+      "service": "fhvhv",
+      "split": "val_2023_07",
+      "model": "linear_regression",
+      "source_model": "linear_regression",
+      "path": "REPLACE_WITH_SHARED_FILES/fhvhv/val_2023_07/linear_regression_predictions.parquet"
+    },
+    {
+      "service": "fhvhv",
+      "split": "val_2023_07",
+      "model": "lasso",
+      "source_model": "lasso",
+      "path": "REPLACE_WITH_SHARED_FILES/fhvhv/val_2023_07/lasso_predictions.parquet"
+    },
+    {
+      "service": "fhvhv",
+      "split": "val_2023_07",
+      "model": "random_forest",
+      "source_model": "random_forest",
+      "path": "REPLACE_WITH_SHARED_FILES/fhvhv/val_2023_07/random_forest_predictions.parquet"
+    },
+    {
+      "service": "fhvhv",
+      "split": "val_2023_07",
+      "model": "xgboost",
+      "source_model": "xgboost_tuned_trial_021",
+      "path": "REPLACE_WITH_SHARED_FILES/fhvhv/val_2023_07/xgboost_tuned_trial_021_predictions.parquet"
+    },
+    {
+      "service": "fhvhv",
+      "split": "val_2023_08",
+      "model": "historical_mean",
+      "source_model": "historical_mean",
+      "path": "REPLACE_WITH_SHARED_FILES/fhvhv/val_2023_08/historical_mean_predictions.parquet"
+    },
+    {
+      "service": "fhvhv",
+      "split": "val_2023_08",
+      "model": "linear_regression",
+      "source_model": "linear_regression",
+      "path": "REPLACE_WITH_SHARED_FILES/fhvhv/val_2023_08/linear_regression_predictions.parquet"
+    },
+    {
+      "service": "fhvhv",
+      "split": "val_2023_08",
+      "model": "lasso",
+      "source_model": "lasso",
+      "path": "REPLACE_WITH_SHARED_FILES/fhvhv/val_2023_08/lasso_predictions.parquet"
+    },
+    {
+      "service": "fhvhv",
+      "split": "val_2023_08",
+      "model": "random_forest",
+      "source_model": "random_forest",
+      "path": "REPLACE_WITH_SHARED_FILES/fhvhv/val_2023_08/random_forest_predictions.parquet"
+    },
+    {
+      "service": "fhvhv",
+      "split": "val_2023_08",
+      "model": "xgboost",
+      "source_model": "xgboost_tuned_trial_021",
+      "path": "REPLACE_WITH_SHARED_FILES/fhvhv/val_2023_08/xgboost_tuned_trial_021_predictions.parquet"
+    },
+    {
+      "service": "fhvhv",
+      "split": "val_2023_09",
+      "model": "historical_mean",
+      "source_model": "historical_mean",
+      "path": "REPLACE_WITH_SHARED_FILES/fhvhv/val_2023_09/historical_mean_predictions.parquet"
+    },
+    {
+      "service": "fhvhv",
+      "split": "val_2023_09",
+      "model": "linear_regression",
+      "source_model": "linear_regression",
+      "path": "REPLACE_WITH_SHARED_FILES/fhvhv/val_2023_09/linear_regression_predictions.parquet"
+    },
+    {
+      "service": "fhvhv",
+      "split": "val_2023_09",
+      "model": "lasso",
+      "source_model": "lasso",
+      "path": "REPLACE_WITH_SHARED_FILES/fhvhv/val_2023_09/lasso_predictions.parquet"
+    },
+    {
+      "service": "fhvhv",
+      "split": "val_2023_09",
+      "model": "random_forest",
+      "source_model": "random_forest",
+      "path": "REPLACE_WITH_SHARED_FILES/fhvhv/val_2023_09/random_forest_predictions.parquet"
+    },
+    {
+      "service": "fhvhv",
+      "split": "val_2023_09",
+      "model": "xgboost",
+      "source_model": "xgboost_tuned_trial_021",
+      "path": "REPLACE_WITH_SHARED_FILES/fhvhv/val_2023_09/xgboost_tuned_trial_021_predictions.parquet"
+    },
+    {
+      "service": "fhvhv",
+      "split": "val_2023_10",
+      "model": "historical_mean",
+      "source_model": "historical_mean",
+      "path": "REPLACE_WITH_SHARED_FILES/fhvhv/val_2023_10/historical_mean_predictions.parquet"
+    },
+    {
+      "service": "fhvhv",
+      "split": "val_2023_10",
+      "model": "linear_regression",
+      "source_model": "linear_regression",
+      "path": "REPLACE_WITH_SHARED_FILES/fhvhv/val_2023_10/linear_regression_predictions.parquet"
+    },
+    {
+      "service": "fhvhv",
+      "split": "val_2023_10",
+      "model": "lasso",
+      "source_model": "lasso",
+      "path": "REPLACE_WITH_SHARED_FILES/fhvhv/val_2023_10/lasso_predictions.parquet"
+    },
+    {
+      "service": "fhvhv",
+      "split": "val_2023_10",
+      "model": "random_forest",
+      "source_model": "random_forest",
+      "path": "REPLACE_WITH_SHARED_FILES/fhvhv/val_2023_10/random_forest_predictions.parquet"
+    },
+    {
+      "service": "fhvhv",
+      "split": "val_2023_10",
+      "model": "xgboost",
+      "source_model": "xgboost_tuned_trial_021",
+      "path": "REPLACE_WITH_SHARED_FILES/fhvhv/val_2023_10/xgboost_tuned_trial_021_predictions.parquet"
+    },
+    {
+      "service": "fhvhv",
+      "split": "val_2023_11",
+      "model": "historical_mean",
+      "source_model": "historical_mean",
+      "path": "REPLACE_WITH_SHARED_FILES/fhvhv/val_2023_11/historical_mean_predictions.parquet"
+    },
+    {
+      "service": "fhvhv",
+      "split": "val_2023_11",
+      "model": "linear_regression",
+      "source_model": "linear_regression",
+      "path": "REPLACE_WITH_SHARED_FILES/fhvhv/val_2023_11/linear_regression_predictions.parquet"
+    },
+    {
+      "service": "fhvhv",
+      "split": "val_2023_11",
+      "model": "lasso",
+      "source_model": "lasso",
+      "path": "REPLACE_WITH_SHARED_FILES/fhvhv/val_2023_11/lasso_predictions.parquet"
+    },
+    {
+      "service": "fhvhv",
+      "split": "val_2023_11",
+      "model": "random_forest",
+      "source_model": "random_forest",
+      "path": "REPLACE_WITH_SHARED_FILES/fhvhv/val_2023_11/random_forest_predictions.parquet"
+    },
+    {
+      "service": "fhvhv",
+      "split": "val_2023_11",
+      "model": "xgboost",
+      "source_model": "xgboost_tuned_trial_021",
+      "path": "REPLACE_WITH_SHARED_FILES/fhvhv/val_2023_11/xgboost_tuned_trial_021_predictions.parquet"
+    }
+  ]
+}
