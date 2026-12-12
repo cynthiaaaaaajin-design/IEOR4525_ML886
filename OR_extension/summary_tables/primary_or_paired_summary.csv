@@ -1,0 +1,3 @@
+penalty,hours,mean_delta_move_vehicle_km,mean_delta_shortfall,mean_delta_cost,tuned_lower_cost_hours,tied_cost_hours,tuned_higher_cost_hours,mean_cost_change_percent
+2,735,-2.650161197750618,-5.520862504257759,-13.691886206266128,464,0,271,-0.49587535219464934
+5,735,6.450850888715875,-8.645599704503018,-36.77714763379924,471,0,264,-0.5857466207683887
