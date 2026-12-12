@@ -1,0 +1,23 @@
+{
+  "annual_metrics_recomputed": {
+    "yellow": {
+      "zone_hours": 2165542,
+      "mase_scored_zone_hours": 2149074,
+      "zone_hour_keys_unique": true,
+      "test_months": 12
+    },
+    "fhvhv": {
+      "zone_hours": 2165542,
+      "mase_scored_zone_hours": 2149074,
+      "zone_hour_keys_unique": true,
+      "test_months": 12
+    }
+  },
+  "coverage_by_dimension_verified": true,
+  "yellow_xgboost_difference_from_or_extension": {
+    "mae": 0.0,
+    "rmse": 0.0,
+    "mase": 0.0
+  },
+  "yellow_xgboost_matches_or_extension_at_4_decimal_places": true
+}

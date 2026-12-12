@@ -10,7 +10,7 @@ Project models: historical mean, linear regression, Lasso, random forest, and XG
 
 Install `requirements-trees.txt` in a separate virtual environment. Its pinned NumPy, pandas, and scikit-learn versions are lower than those recorded in the saved Section 2 runs; installing them into the same environment changes that environment.
 
-Open [the executed Sections 3–4 notebook](06_random_forest_and_xgboost_untuned.ipynb) to view the 20 untuned runs on the shared July–November 2023 folds. The notebook reads the committed [fold metrics](sections_3_4_results/untuned/metrics.csv), [compute costs](sections_3_4_results/untuned/fold_costs.csv), and [run configuration](sections_3_4_results/untuned/run_config.json). XGBoost tuning is documented in the next section. The 2024 test is pending.
+Open [the executed Sections 3–4 notebook](06_random_forest_and_xgboost_untuned.ipynb) to view the 20 untuned runs on the shared July–November 2023 folds. The notebook reads the committed [fold metrics](sections_3_4_results/untuned/metrics.csv), [compute costs](sections_3_4_results/untuned/fold_costs.csv), and [run configuration](sections_3_4_results/untuned/run_config.json). XGBoost tuning is documented in the next section. The tuned tree models appear in the [2024 final comparison](#section-5--2024-final-evaluation).
 
 To reproduce a fold, use the three matching notebook 02 exports in `features_v2/` and install the tree-model dependencies. On macOS, XGBoost also needs an OpenMP runtime such as Homebrew's `libomp`. The shared v4 feature lists and validity flags must be present. The run configuration records hashes for the specific 2023 export used for the saved results.
 
@@ -44,6 +44,16 @@ Matching baseline/Lasso input fingerprints and the selected alpha mapping are no
 Open [the executed training-data notebook](08_section5_training_experiments.ipynb) for the experiment overview, tables, and figure gallery. The experiments compare cross-service inputs, historical window length, fitting-row count within the same window, historical coverage at a fixed row count, and the sensitivity of the Yellow Taxi dropoff finding to the team's tuned XGBoost. They use the five July–November 2023 validation folds.
 
 The [analysis and reproduction commands](section5_results/analysis.md) link to the saved metrics, run settings, and figures. Use the tree-model environment and matching notebook 02 exports to rerun `section5_training_experiments.py`. The notebook displays saved outputs without fitting models.
+
+## Section 5 — 2024 final evaluation
+
+The five models were refit on eligible 2023 rows using frozen specifications and scored on the same 2,165,542 eligible 2024 zone-hours per service. Open the [report draft](section5_results/final_2024/report_draft.md), [annual metrics](section5_results/final_2024/metrics_2024.csv), [comparison figure](section5_results/final_2024/model_comparison_2024.png), and [error breakdowns](section5_results/final_2024/error_breakdowns_2024.csv). The [run configuration](section5_results/final_2024/run_config.json) records the frozen settings and data fingerprints.
+
+To reproduce the evaluation, install `requirements-trees.txt` and use a notebook 02 export that covers both years and matches the recorded selection inputs. The runner checks the 2023 input fingerprints before fitting. It saves metrics and per-zone-hour predictions to a new local output directory.
+
+```bash
+python section5_final_evaluation.py --evaluate-2024 --output results/section5_final_2024_rerun
+```
 
 ## Minimal reproduction
 
@@ -143,7 +153,7 @@ run_lasso(feature_dir="features_v2", output_dir="results/lasso/<a_new_2023_run_n
 
 For a newly generated run, use its directory as `selection_dir` instead of the committed snapshot in the final call above. Alternatively, set `RUN_TRAINING=True` in notebook 05 to regenerate both baseline and Lasso validation runs; leave `RUN_FINAL_TEST=False` until the group freezes its protocol. `load_inputs` now strictly rejects exports without the current policy, per-feature-set quality flags, and cyclic month predictors; regenerate those exports with notebook 02.
 
-The API has been tested with synthetic full-year inputs; **no real 2024 model evaluation has been run in the saved project report**.
+The Lasso API has been tested with synthetic full-year inputs. The [2024 final comparison](#section-5--2024-final-evaluation) includes the real-data Lasso results alongside the other four models.
 
 **Reporting Lasso correctly:** both services currently select alpha `1e-6`, the lower boundary of the searched grid. Lasso is practically OLS-like at these weak penalties, rather than mathematically identical to unpenalized OLS. Report the coefficient-retention analysis as a regularization diagnostic, not successful feature selection. The name `selected_coefficients.csv` means coefficients at the selected alpha, not a small selected subset of predictors.
 
