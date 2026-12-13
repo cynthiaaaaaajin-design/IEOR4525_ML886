@@ -1,0 +1,47 @@
+{
+  "model": "xgboost",
+  "parameters": {
+    "n_estimators": 100,
+    "n_jobs": 4,
+    "random_state": 42,
+    "tree_method": "hist",
+    "enable_categorical": true,
+    "objective": "reg:squarederror"
+  },
+  "services": [
+    "yellow",
+    "fhvhv"
+  ],
+  "validation_folds": [
+    "val_2023_07",
+    "val_2023_08",
+    "val_2023_09",
+    "val_2023_10",
+    "val_2023_11"
+  ],
+  "feature_dir": "features_v2",
+  "cross_service_feature_groups": {
+    "pickup_demand": [
+      "lag1",
+      "lag2",
+      "lag3",
+      "lag24",
+      "lag168",
+      "roll3",
+      "roll24",
+      "roll168",
+      "samehour_4wk",
+      "trend3",
+      "nbr_lag1",
+      "nbr_roll3"
+    ],
+    "dropoffs": [
+      "drop_lag1",
+      "drop_sum3"
+    ],
+    "trip_duration": [
+      "dur_lag1",
+      "city_dur_lag1"
+    ]
+  }
+}

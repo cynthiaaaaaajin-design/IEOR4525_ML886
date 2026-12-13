@@ -1,0 +1,33 @@
+{
+  "purpose": "Robustness analysis after the primary OR comparison, with no model refit or new tuning.",
+  "time_blocks": [
+    ["overnight", 0, 6],
+    ["morning", 6, 10],
+    ["midday", 10, 17],
+    ["evening_rush", 17, 20],
+    ["late_evening", 20, 24]
+  ],
+  "hour_coverage": "All 2024 hours for which both forecasts cover the full zone grid. Examine weekday and weekend separately and combine only for a supplemental full-day summary.",
+  "time_experiment": {"region": "Manhattan", "penalties": [2, 5], "fleet_multiplier": 1.0},
+  "geography_experiment": {
+    "regions": ["Bronx", "Brooklyn", "Queens", "Staten Island", "NYC five boroughs"],
+    "hours": "Matched Manhattan primary weekday evening hours. In each individual borough the fleet stays inside its boundary. In the five-borough run vehicles may cross borough lines. Exclude the EWR zone.",
+    "penalties": [2, 5],
+    "fleet_multiplier": 1.0
+  },
+  "scenario_experiment": {
+    "region": "Manhattan",
+    "hours": "Matched primary weekday evening hours",
+    "penalties": [1, 2, 5, 10],
+    "fleet_multipliers": [0.8, 1.0, 1.2],
+    "note": "Reuse the primary cases within the Manhattan time experiment. Scaling the fleet changes availability, not per-vehicle capacity."
+  },
+  "common": {
+    "capacity_per_vehicle": 1,
+    "fleet": "2023 eligible average by weekday and hour, allocated within the selected region using prior-hour drop-off shares, with historical zone pickup shares as a zero-drop-off fallback.",
+    "cost": "Full centroid-to-centroid distance in km; zero when staying. The same rules and inputs apply to each forecast.",
+    "evaluation": "Paired realized cost, modeled vehicle-km and observed shortage. Weekly paired bootstrap intervals summarize variation across 2024 weeks; the intervals are descriptive and are not adjusted across comparisons.",
+    "bootstrap_repetitions": 2000,
+    "bootstrap_seed": 42
+  }
+}

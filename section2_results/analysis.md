@@ -74,7 +74,7 @@ The shared [baseline config](validation/baselines/run_config.json) and [Lasso co
 
 The rerun used the same modeling specification and prepared data as the previous saved run. The maximum absolute change across mean MAE, RMSE, MASE and log RMSE was 0; the substantive conclusions are unchanged.
 
-Open notebooks 03–05 for executed tables and figures. From the shared prepared feature files, notebook 05 with RUN_TRAINING=True regenerates the baseline/Lasso runs and report. Keep RUN_FINAL_TEST=False during validation. Full prediction Parquets and fitted fold models remain in the local results directories and can be shared separately with the evaluation team.
+Open notebooks 03–05 for executed tables and figures. From the shared prepared feature files, notebook 05 with RUN_TRAINING=True regenerates the baseline/Lasso runs and report. Keep RUN_FINAL_TEST=False during validation. The [Section 2 prediction archive](../section5_validation_handoff/section2_validation_predictions.zip) contains all 30 validation prediction Parquets and their run configs for the evaluation team. Fitted fold models remain in the local results directories.
 
 For the later group-approved final evaluation, the compact selection directory `section2_results/validation/lasso` can be passed to `evaluate_lasso_2024`, together with the matching prepared inputs and an explicit final-test opt-in. The evaluator freezes these alphas, refits on all eligible January–December 2023 rows, and evaluates 2024. The committed selection artifacts do not require another validation run when the data and specification remain unchanged.
 
