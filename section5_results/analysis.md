@@ -69,18 +69,21 @@ Compare each `add_*` variant with `own_full` to measure the group's contribution
 ```sh
 python section5_training_experiments.py --sample-size --output-dir results/section5_training/sample_size
 python section5_training_experiments.py --tuned-dropoffs --output-dir results/section5_training/tuned_dropoffs
+python section5_memory_benchmark.py --output results/section5_training/peak_fit_memory.csv
 ```
 
-The sample-size experiment keeps each fold's eligible date range and own-service feature list fixed. It fits on 25%, 50%, 75%, or 100% of eligible training rows. The partial samples use seeds 42, 123, and 2026 and are nested within each seed, with sampling stratified by calendar month and hour of day. Features still have access to the original lag history. Each fold's validation rows and seasonal MASE scale are shared. The table averages seeds within each fold before averaging the five folds equally.
+The sample-size experiment keeps each fold's eligible date range and own-service feature list fixed. It fits on 25%, 50%, 75%, or 100% of eligible training rows. The partial samples use seeds 42, 123, and 2026 and are nested within each seed, with sampling stratified by calendar month and hour of day. Features still have access to the original lag history. Each fold's validation rows and seasonal MASE scale are shared. MAE and timing average seeds within each fold before averaging the five folds equally.
 
-| Fitting rows | Yellow Taxi MAE | Yellow Taxi fit (s) | FHVHV MAE | FHVHV fit (s) |
-|---:|---:|---:|---:|---:|
-| 25% | 2.5896 | 0.78 | 11.4784 | 1.05 |
-| 50% | 2.5349 | 1.62 | 11.3106 | 2.27 |
-| 75% | **2.5017** | 2.45 | 11.2194 | 3.51 |
-| 100% | 2.5194 | 3.22 | **11.1701** | 4.60 |
+The supplementary [memory measurements](sample_size/peak_fit_memory.csv) replay the two services and four row shares in all five folds (40 fits), using seed 42 for partial samples. Each XGBoost 2.1.4 fit runs in a fresh process on macOS ARM64. Peak RSS is the peak resident set size of that process through the end of fitting. It includes the Python runtime, loading the already encoded input, and the estimator, and excludes feature preparation in the parent process. The table reports the mean of the five per-fold peaks in MiB.
 
-At 75%, Yellow Taxi mean MAE was 0.70% lower than the full-sample fit, with improvements in three of five folds. For FHVHV, the full sample had the best MAE in all five folds versus 75%, although the average gap was 0.44% relative to the full sample. Fitting on 75% of the rows took about 24% less time for either service. These small gaps are specific to the tested model and validation folds.
+| Fitting rows | Taxi MAE | Taxi fit (s) | Taxi predict (s) | Taxi peak RSS (MiB) | FHVHV MAE | FHVHV fit (s) | FHVHV predict (s) | FHVHV peak RSS (MiB) |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 25% | 2.5896 | 0.78 | 0.102 | 301 | 11.4784 | 1.05 | 0.135 | 304 |
+| 50% | 2.5349 | 1.62 | 0.100 | 403 | 11.3106 | 2.27 | 0.133 | 407 |
+| 75% | **2.5017** | 2.45 | 0.100 | 505 | 11.2194 | 3.51 | 0.134 | 512 |
+| 100% | 2.5194 | 3.22 | 0.099 | 616 | **11.1701** | 4.60 | 0.135 | 622 |
+
+At 75%, Yellow Taxi mean MAE was 0.70% lower than the full-sample fit, with improvements in three of five folds. For FHVHV, the full sample had the best MAE in all five folds versus 75%, although the average gap was 0.44% relative to the full sample. Fitting on 75% of the rows took about 24% less time and used about 18% less peak RSS for either service. Prediction time for an entire validation fold remained close to 0.10 seconds for Yellow Taxi and 0.13–0.14 seconds for FHVHV. Timing excludes feature loading and encoding. These results are specific to the tested model, machine, and validation folds.
 
 ![Forecast error and fit time at each share of training rows](figures/sample_size_control.png)
 
