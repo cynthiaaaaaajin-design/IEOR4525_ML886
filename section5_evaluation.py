@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent
 SERVICES = ("yellow", "fhvhv")
 SPLITS = tuple(f"val_2023_{month:02d}" for month in range(7, 12))
 MODELS = ("historical_mean", "linear_regression", "lasso", "random_forest", "xgboost")
-LABELS = dict(zip(MODELS, ("Historical mean", "OLS", "Lasso", "Random Forest", "XGBoost (tuned)")))
+LABELS = dict(zip(MODELS, ("Historical mean", "OLS", "Lasso", "Random Forest (tuned)", "XGBoost (tuned)")))
 XGB = {"yellow": "xgboost_tuned_trial_020", "fhvhv": "xgboost_tuned_trial_021"}
 METRICS = ("mae", "rmse", "mase")
 KEY = ["zone", "hour"]
@@ -30,6 +30,7 @@ SOURCE_FILES = {
     "baselines": "section2_results/validation/baselines/metrics.csv",
     "lasso": "section2_results/validation/lasso/selected_lasso_metrics.csv",
     "trees": "sections_3_4_results/untuned/metrics.csv",
+    "rf_tuned": "sections_3_4_results/random_forest_tuning/metrics.csv",
     "tuned": "sections_3_4_results/xgboost_tuning/metrics.csv",
     "breakdowns": "section2_results/pooled_error_breakdowns.csv",
 }
@@ -39,6 +40,10 @@ CONFIG_FILES = (
     "sections_3_4_results/untuned/run_config.json",
     "sections_3_4_results/xgboost_tuning/run_config.json",
 )
+
+
+def source_model(service, model):
+    return XGB[service] if model == "xgboost" else ("random_forest_tuned" if model == "random_forest" else model)
 
 
 def digest(path):
@@ -81,11 +86,11 @@ def load_published(root=ROOT):
             raise ValueError("Baseline and Lasso selection fingerprints differ.")
     primary = pd.concat([
         tables["baselines"].query("model in ['historical_mean', 'linear_regression']"),
-        tables["lasso"], tables["trees"].query("model == 'random_forest'"),
+        tables["lasso"], tables["rf_tuned"],
         tables["tuned"].loc[tables["tuned"].apply(lambda r: r.model == XGB.get(r.service), axis=1)],
     ], ignore_index=True)
     primary["source_model"] = primary.model
-    primary["model"] = primary.model.replace({v: "xgboost" for v in XGB.values()})
+    primary["model"] = primary.model.replace({**{v: "xgboost" for v in XGB.values()}, "random_forest_tuned": "random_forest"})
     expected = {(s, f, m) for s in SERVICES for f in SPLITS for m in MODELS}
     keys = list(primary[["service", "split", "model"]].itertuples(index=False, name=None))
     if len(keys) != len(set(keys)) or set(keys) != expected:
@@ -231,7 +236,7 @@ def analyze_predictions(manifest_path, output, allow_intersection=False, feature
             frames = {}
             for model in MODELS:
                 entry = indexed[service, split, model]
-                expected_source = XGB[service] if model == "xgboost" else model
+                expected_source = source_model(service, model)
                 if entry.get("source_model") != expected_source:
                     raise ValueError(f"Unexpected model version for {service}/{model}: expected {expected_source}")
                 path = (manifest_path.parent / entry["path"]).resolve()
@@ -355,9 +360,12 @@ def plot_groups(groups, output, prefix="published_linear"):
             axes[i, j].tick_params(axis="x", labelrotation=30 if dimension == "borough" else 0)
     handles, labels = axes[0, 0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="outside lower center", ncol=5, fontsize=9)
-    fig.suptitle("Pooled validation errors · training-zone demand levels\n" +
+    heading = "Pooled 2024 test errors" if prefix == "final_2024" else "Pooled validation errors"
+    evidence = ("Published final group summaries; upstream key verification" if prefix == "final_2024"
+                else "Five models on aligned prediction keys")
+    fig.suptitle(heading + " · training-zone demand levels\n" +
                  ("Only the three Section 2 models have published group results" if prefix == "published_linear"
-                  else "Five models on aligned prediction keys"))
+                  else evidence))
     fig.savefig(output / f"{prefix}_group_errors.png", dpi=160)
     plt.close(fig)
 
@@ -412,7 +420,7 @@ def _run(output, root=ROOT, predictions=None, allow_intersection=False, feature_
     plot_groups(groups, output)
     state = {
         "scope": "2023 validation only; no training or 2024 evaluation",
-        "primary_models": {s: {m: XGB[s] if m == "xgboost" else m for m in MODELS} for s in SERVICES},
+        "primary_models": {s: {m: source_model(s, m) for m in MODELS} for s in SERVICES},
         "selection": "Existing MAE-leading XGBoost shortlist; not a newly selected independent test winner",
         "aggregation": "Headlines: equal-fold means. Group tables: pooled retained rows.",
         "published_row_identity_verified": False,
@@ -437,6 +445,11 @@ def _run(output, root=ROOT, predictions=None, allow_intersection=False, feature_
             comparison[f"{metric}_difference"] = comparison[f"{metric}_recomputed"] - comparison[f"{metric}_published"]
         comparison.to_csv(output / "prediction_vs_published.csv", index=False)
         state["prediction_analysis_completed"] = True
+        state["aligned_key_identity_verified"] = True
+        retained = pd.read_csv(output / "alignment_coverage.csv")
+        state["alignment_required_no_exclusions"] = bool(retained.dropped_n.eq(0).all())
+        rf_config = root / "sections_3_4_results/random_forest_tuning/run_config.json"
+        state["frozen_rf_config_sha256"] = digest(rf_config)
         state["prediction_manifest_sha256"] = digest(predictions)
         if feature_dir is not None:
             state["threshold_feature_hashes"] = {name: digest(Path(feature_dir) / name) for name in

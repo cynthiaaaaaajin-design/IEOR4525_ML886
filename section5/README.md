@@ -1,96 +1,62 @@
-# Section 5A: Model comparison and error analysis
+# Section 5A: Five-model comparison and error analysis
 
-This is Yuetong's evaluation work. Xin's cross-service, training-size and compute-cost experiments remain separate. Start with the executed [notebook 08](../08_section5_model_comparison.ipynb). All conclusions concern July–November **2023 validation**, not the held-out 2024 test.
+Yuetong's contribution: model comparisons and errors by place, time, demand level and busy periods. Xin's cross-service and training-data experiments are separate. Read [the executed comparison notebook](../08_section5_model_comparison.ipynb).
 
-## What is available now
+## Completed evidence
 
-- A five-model comparison for Yellow and FHVHV, equal-weighted across the five expanding validation months.
-- Explicit model versions: Historical Mean, OLS, selected Lasso, untuned Random Forest, and the existing MAE-leading tuned XGBoost candidates (Yellow trial 20; FHVHV trial 21).
-- A separate XGBoost variant table retaining the untuned model and Yellow trial 2, which has the best shortlisted Yellow MASE. The chosen primary version is not a claim that one candidate wins every metric.
-- Borough, hour, training-zone demand-level and high-volume errors for the **three Section 2 models only**, using their committed summaries.
-- Input-policy, split, row-count, training-boundary, feature-set and MASE-coverage checks. Baseline/Lasso selection fingerprints agree. **Matching counts do not prove that all five models used identical zone/hour keys.** The tree-model input export has a different overall date extent; raw file hashes cannot establish selection-era equivalence across the two exports.
-- A tested importer that independently aligns the five models' predictions and calculates pooled error breakdowns, over/underprediction, the Manhattan evening-rush slice, and a fixed forecast illustration once prediction files arrive.
+- `section5_results/evaluation_validation/`: independently keyed July–November **2023 validation** analysis of five models and both services. Uses shared HM/OLS/Lasso/XGBoost predictions and a replay of the frozen tuned RF. Includes overall and monthly metrics, alignment coverage, borough/hour/day-type/demand-tier/high-volume/local-busy breakdowns, signed bias, Manhattan weekday evening rush, and actual/predicted curves.
+- `section5_results/evaluation_final_2024/`: separate **2024 holdout summary** from the final evaluation already committed by the group. Audits all 10 model/service results and reconstructs annual MAE/RMSE/MASE from each group dimension. It does not refit or retune models. Upstream final predictions are not in the shared archives, so row identity relies on the group's final runner and verification. Signed final bias and the Manhattan final intersection cannot be recovered from these marginal summaries.
+- Root-level `published_*` files retain the source-summary comparison with the tuned RF snapshot. The validation replay reconciliation table discloses differences instead of silently replacing original published results.
 
-## Reproduce the committed report
+## Reproduce
 
-From the repository root, use a separate environment:
+Use a separate virtual environment with `requirements-section5.txt` from the repository root. No XGBoost installation is required to analyze saved predictions or final summaries. The tuned RF replay uses scikit-learn. RF results can vary across library versions; the replay saves its version and input fingerprint, and the analysis exports differences versus published metrics. Use the original tree-model environment for exact version matching where possible.
 
 ```bash
-python3 -m venv .venv-section5
-source .venv-section5/bin/activate
-python -m pip install -r requirements-section5.txt
-python section5_evaluation.py --output-dir results/section5/reproduction_01
-python -m unittest discover -s tests -p 'test_section5.py' -v
+python prepare_section5_predictions.py --replay-rf
+python section5_evaluation.py \
+  --prediction-manifest results/section5_inputs/complete_manifest.json \
+  --feature-dir results/section5_inputs/features_v2 \
+  --output-dir results/section5/reproduction_validation
+python section5_final_summary.py --output-dir results/section5/reproduction_final
+python -m unittest discover -s tests -v
 ```
 
-The CLI requires a new output directory and publishes it only after successful completion. It does not fit models or download trip data. The notebook defaults to reading `section5_results/`, so it can be run from a fresh clone with analysis dependencies. Set `REBUILD_PUBLISHED=True` to regenerate into a new local run directory. No prepared features are required for the published-summary route.
+The first command extracts the three committed archives and replays the 10 tuned RF folds with frozen settings; it may take several minutes. It does no hyperparameter search. Use new output paths for another run (`--rf-root`, `--manifest` and `--output-dir`). To reuse the replay already on this machine, omit `--replay-rf`. Large feature/prediction files stay under ignored `results/`; compact tables, audit hashes and figures are committed. The notebook reads the committed compact outputs without training or extraction.
 
-## How to read the metrics
+## Model and sample contract
 
-| Quantity | Definition |
-|---|---|
-| MAE | Mean absolute count error; primary descriptive ranking |
-| RMSE | Square root of mean squared count error; more sensitive to large errors |
-| MASE | Absolute count error divided by the zone's training-only 168-calendar-hour seasonal scale; exclude nonpositive/missing scales and report coverage |
-| Bias | Mean(predicted − actual); positive means overprediction. Requires row-level predictions |
-| Underprediction rate | Fraction of rows with predicted < actual; exact ties are neither over- nor underprediction |
-| Headline aggregation | Arithmetic mean of the five monthly metrics; fold SD is descriptive variability, not a standard error or confidence interval |
-| Group aggregation | Pool retained rows; weight MAE by n, RMSE squared by n, and MASE by valid-scale n before final transformations |
+The five model labels are HM, OLS, Lasso, **tuned RF**, and tuned XGBoost. RF uses the published per-service settings (100 trees, max_features 0.2, minimum leaves 5/3). XGBoost uses Yellow trial 020 and FHVHV trial 021. Existing final fits use the median validation stopping rounds (385/499). Version selection is frozen from 2023; the test summary does not select models using 2024 scores.
 
-Yellow and FHVHV are separate tasks with different demand scales. Do not interpret their absolute MAEs as comparable task difficulty. Hyperparameters and representation choices used these validation folds; this report is not an independent test or significance analysis.
-
-## Group definitions
-
-- **Borough:** shared TLC lookup, retaining EWR as its own category.
-- **Hour:** New York local clock, 0–23. Missing/excluded hours are not filled.
-- **Day type:** Monday–Friday versus Saturday–Sunday; weekday is not a holiday-excluded working-day definition.
-- **Demand level:** terciles of zone means computed within each training fold, inherited from `training_statistics`. This describes normally low/medium/high-demand zones, not low/medium/high realized demand in an individual hour. Unseen zones remain explicit.
-- **High volume (`busy`):** actual demand above the service-wide training 95th percentile. This can be dominated by usually busy zones; it is not a local anomaly flag.
-- **Manhattan evening rush:** borough Manhattan, Monday–Friday, hours 16–19 inclusive (16:00–19:59). Evaluate the intersection directly; separate borough and hour summaries cannot answer this question.
-- **Optional zone-relative busy:** actual demand above that zone's training 95th percentile, using matching prepared features. Missing or nonpositive thresholds are labeled `ineligible`, not silently treated as ordinary hours. Thresholds and eligibility are exported. A location-specific threshold still does not adjust for weekday/hour or establish an external event cause.
-- **Forecast illustration:** zone 161, July 10–16, 2023, fixed before examining row-level residuals. This is an illustration, not an automatically chosen busy-period example. Plotting reindexes the hourly grid so lines do not bridge missing observations.
-
-## Prediction handoff: needed to finish all-five-model error analysis
-
-Ask each owner for the five validation-fold prediction files and the corresponding run configuration. Baseline, Lasso, untuned trees, and tuned XGBoost already export the required schema. Request **Yellow trial 20 and FHVHV trial 21**, not an unlabeled XGBoost export. Confirm training versions with the owners; the importer checks declared model versions and saves file hashes but cannot infer how an estimator was trained from predictions alone.
-
-Required columns in each CSV or Parquet:
+CSV/Parquet prediction schema:
 
 ```text
 zone, hour, borough, actual_count, pred_count, mase_scale, demand_level, busy
 ```
 
-Use count-scale predictions, not log predictions. Preserve the training-derived MASE scales and group labels. Do not reconstruct these from validation outcomes. Extra export columns such as `pred_log`, `actual_log`, and `hour_of_day` are accepted but not required.
+Counts are already back-transformed. Scales and grouping labels come from training data. The importer rejects duplicates, wrong-fold or 2024 inputs, unequal key sets by default, conflicting actuals/scales/labels, and nonfinite counts. `--allow-intersection` explicitly permits a common subset and writes original/retained/dropped counts; it does not hide conflicting truth on overlapping keys. Baseline/Lasso and feature-export fingerprints are selection-era equivalent despite different full-file date extents.
 
-Copy [prediction_manifest.example.json](prediction_manifest.example.json) to a local file under `results/`, then replace the example paths with actual shared files. Paths resolve relative to the manifest. It contains all 50 required entries (two services × five months × five models). To evaluate one service, remove the other service from both `services` and `predictions`; all five months and models are still required. The template contains no real predictions.
+## Metrics and groups
 
-```bash
-python section5_evaluation.py \
-  --prediction-manifest results/section5_inputs/prediction_manifest.json \
-  --output-dir results/section5/aligned_01
-```
+- Validation headlines: equal-weight means of five monthly scores. Final annual headlines: pooled 2024 rows. These are displayed separately. Validation fold SD is descriptive, not a confidence interval.
+- MAE/RMSE: pickups per zone-hour. MASE: absolute error / training-only zone weekly-seasonal scale; nonpositive/missing scales are excluded with coverage reported. Pooled RMSE is reconstructed from weighted squared RMSE, not directly averaged.
+- Bias = mean(predicted − actual); positive means overprediction. Underprediction rate is the fraction with predicted < actual; ties are neither high nor low.
+- Borough includes EWR separately. Hour uses the shared naive New York local clock. Day type means Mon–Fri versus weekend, not holiday-excluded business days.
+- Demand level: training-zone mean demand terciles, not instantaneous demand bins. Global `busy`: actual demand exceeds the service-wide training q95. Local busy: actual exceeds zone training q95; unseen/nonpositive thresholds are ineligible. Thresholds are estimated only on pre-validation months, exported, and never adjusted using residuals.
+- Manhattan case: weekdays, hours 16–19 (16:00–19:59). OR uses hours 17–19; these scopes are explicitly different.
+- Fixed illustration: zone 161, July 10–16, 2023. Selected independently of residuals, not presented as an externally verified busy event. Missing hours remain gaps.
 
-By default the importer rejects mismatched key sets. Investigate differences first. If a common-subset comparison is intentional, pass `--allow-intersection`; the original, retained and dropped counts for every model/fold are exported in `alignment_coverage.csv`. It rejects duplicate keys, nonfinite or negative counts, conflicting actuals, incompatible MASE scales/group labels, wrong-month rows and any 2024 outcomes. It processes one service/fold at a time.
+## Read the outputs
 
-For zone-relative busy-period analysis, add `--feature-dir features_v2`. This uses the shared loader and quality mask, restricts inputs to pre-December 2023, estimates thresholds on January up to each validation month, and checks that the feature outcomes match the evaluated keys. The full feature files and their hashes are needed only for this optional route.
-
-Key outputs after prediction handoff:
-
-| File | Purpose |
+| File | Meaning |
 |---|---|
-| `aligned_fold_metrics.csv`, `aligned_equal_fold.csv` | Recomputed five-model overall comparison |
-| `aligned_group_folds.csv`, `aligned_group_pooled.csv` | Borough/hour/day type/demand/busy errors, sample counts, mean actual, bias and underprediction rate |
-| `manhattan_evening_pooled.csv`, `manhattan_evening.png` | Direct answer to the Manhattan evening-rush question |
-| `alignment_coverage.csv` | Exact sample-alignment audit, including exclusions |
-| `prediction_vs_published.csv` | Differences from published metrics/counts; investigate changes rather than overwrite the published results |
-| `prediction_sources.json`, `run_config.json` | Input hashes, versions, aggregation and scope |
-| `fixed_forecast_example.csv`, `fixed_forecast_example.png` | Actual-versus-predicted illustration, if the fixed window is available |
-| `zone_busy_thresholds.csv` | Optional training-only local thresholds and eligibility |
+| `aligned_equal_fold.csv`, `aligned_fold_metrics.csv` | Recomputed validation comparison |
+| `alignment_coverage.csv` | Per-model/fold exact-key retention |
+| `aligned_group_pooled.csv`, `aligned_group_folds.csv` | All group errors, n, mean actual, signed bias and underprediction rate |
+| `manhattan_evening_pooled.csv` | Direct borough × weekday × hour intersection |
+| `zone_busy_thresholds.csv` | Training-only per-zone thresholds and eligibility |
+| `prediction_vs_published.csv` | Replay/input reconciliation, including library-dependent RF differences |
+| `prediction_sources.json`, `run_config.json` | File hashes, declared versions, scope and provenance |
+| `evaluation_final_2024/audit.json` | Final-summary checks and limits of upstream evidence |
 
-`aligned_group_pooled.csv` includes a `folds` column; group coverage may vary. Missing groups are not zero-error groups. Group sample sizes and average actual demand should accompany absolute-error comparisons.
-
-## Current conclusions and remaining work
-
-The published overall scores favor tuned XGBoost for both services. Linear-model summaries already show that an overall improvement does not imply improvement in every area or demand group. The executed notebook develops these findings with exact tables and figures.
-
-Five-model group rankings, signed bias, and the Manhattan evening-rush answer remain **pending shared predictions**. Zone-relative busy analysis additionally needs matching prepared features. No such missing empirical result is synthesized here. The optional notebook cells run the completed importer once these files are supplied. Freeze the group protocol before the separate final 2024 evaluation.
+The validation curves and final scores support model comparison, not causal claims or statistical significance. Nonrandom source/DST/weather exclusions limit coverage. Yellow and FHVHV absolute MAEs have different scales. Final signed residuals or a final Manhattan case would require the two wide `*_predictions_2024.parquet` files from the final evaluator; the summary route explicitly records that limitation.

@@ -35,9 +35,9 @@ python replay_xgb_trial.py --service yellow --trial 20 --split val_2023_07 \
 
 ## Section 5A: Model comparison and error analysis
 
-Open [08_section5_model_comparison.ipynb](08_section5_model_comparison.ipynb) for the executed five-model comparison and available borough/hour/demand-level analysis. [Section 5 instructions](section5/README.md) explain model versions, aggregation, reproducibility, and the prediction handoff. Compact tables and figures are committed in `section5_results/`.
+Open [08_section5_model_comparison.ipynb](08_section5_model_comparison.ipynb) for the executed prediction-level five-model validation analysis and separate 2024 test summary. It uses tuned RF and tuned XGBoost, audits common zone/hour keys, and reports group errors, signed validation bias, Manhattan evening rush and zone-relative busy periods. [Reproduction guide](section5/README.md) documents replay versions and the distinction between validation and final test evidence.
 
-The published comparison uses Historical Mean, OLS, Lasso, untuned Random Forest, and the existing MAE-leading tuned XGBoost candidates. Published metadata matches, but all-five-model zone/hour identity still needs the separately shared predictions. Only Section 2 group summaries are currently committed. `section5_evaluation.py` can align the five models' predictions and compute full group errors, signed bias, and the Manhattan weekday evening-rush comparison; these results remain pending input files. This section does not run training or the 2024 final test. Cross-service and training-size/compute experiments remain separate Section 5 work.
+Compact validation results are in `section5_results/evaluation_validation/`; the separately audited final summary is in `section5_results/evaluation_final_2024/`. The final summary reuses the group's existing `final_2024/` results without refitting. Final signed bias and the Manhattan intersection require the original final prediction files and are not inferred from marginal tables. Xin's training-data experiments remain separate.
 
 ## Current Section 2 validation results
 

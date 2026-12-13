@@ -10,7 +10,7 @@ import pandas as pd
 from section5_evaluation import (MODELS, SPLITS, XGB, align_predictions,
                                  analyze_predictions, equal_fold_summary,
                                  load_published, pool_metrics, score_rows,
-                                 validate_predictions, zone_busy_thresholds, run)
+                                 validate_predictions, zone_busy_thresholds, run, source_model)
 
 
 def predictions(month=7):
@@ -140,7 +140,7 @@ class Section5Tests(unittest.TestCase):
                     else:
                         frame.to_csv(file, index=False)
                     entries.append({"service": "yellow", "split": split, "model": model,
-                                    "source_model": XGB["yellow"] if model == "xgboost" else model,
+                                    "source_model": source_model("yellow", model),
                                     "path": file.name})
             manifest = root / "manifest.json"
             manifest.write_text(json.dumps({"services": ["yellow"], "predictions": entries}))
