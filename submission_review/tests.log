@@ -1,0 +1,304 @@
+test_end_to_end_and_no_overwrite (test_baselines.BaselineTests.test_end_to_end_and_no_overwrite) ... /Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+yellow | val_2023_07 | historical_mean: MAE=1.122
+yellow | val_2023_07 | linear_regression: MAE=1.196
+yellow | val_2023_07 | seasonal_naive: MAE=1.484
+ok
+test_final_failure_on_second_service_cleans_partial_outputs (test_baselines.BaselineTests.test_final_failure_on_second_service_cleans_partial_outputs) ... /Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+yellow | test_2024 | historical_mean: MAE=1.199
+yellow | test_2024 | linear_regression: MAE=1.249
+yellow | test_2024 | seasonal_naive: MAE=1.574
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+yellow | test_2024 | historical_mean: MAE=1.199
+yellow | test_2024 | linear_regression: MAE=1.249
+yellow | test_2024 | seasonal_naive: MAE=1.574
+ok
+test_historical_mean_and_fallbacks (test_baselines.BaselineTests.test_historical_mean_and_fallbacks) ... ok
+test_mase_zero_scale_and_timestamp_lag (test_baselines.BaselineTests.test_mase_zero_scale_and_timestamp_lag) ... ok
+test_parquet_filter_does_not_read_future_targets (test_baselines.BaselineTests.test_parquet_filter_does_not_read_future_targets) ... /Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/.venv/lib/python3.12/site-packages/pandas/core/internals/concat.py:510: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  return dtype.type("NaT")
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+ok
+test_preprocessing_is_training_only (test_baselines.BaselineTests.test_preprocessing_is_training_only) ... /Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+ok
+test_time_splits_hold_out_future (test_baselines.BaselineTests.test_time_splits_hold_out_future) ... /Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+ok
+test_unsafe_feature_list_rejected (test_baselines.BaselineTests.test_unsafe_feature_list_rejected) ... /Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+ok
+test_cyclic_month_enters_linear_model_without_log_or_one_hot (test_input_policy.InputPolicyTests.test_cyclic_month_enters_linear_model_without_log_or_one_hot) ... ok
+test_cyclic_month_geometry_and_validation (test_input_policy.InputPolicyTests.test_cyclic_month_geometry_and_validation) ... ok
+test_gap_mask_exact_dependencies_and_service_isolation (test_input_policy.InputPolicyTests.test_gap_mask_exact_dependencies_and_service_isolation) ... /Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/tests/test_input_policy.py:76: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  timestamps = [hour] + [hour-pd.Timedelta(hours=k) for k in [*range(1,169),336,504,672]]
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/tests/test_input_policy.py:82: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  self.assertFalse(cross[hours.get_loc(YELLOW_GAP_START+pd.Timedelta(hours=1))])
+ok
+test_log_counts_signed_trend_and_unchanged_weather_duration (test_input_policy.InputPolicyTests.test_log_counts_signed_trend_and_unchanged_weather_duration) ... ok
+test_raw_month_is_not_encoded_or_passed_as_numeric (test_input_policy.InputPolicyTests.test_raw_month_is_not_encoded_or_passed_as_numeric) ... ok
+test_saved_quality_flag_is_used_and_stale_flags_rejected (test_input_policy.InputPolicyTests.test_saved_quality_flag_is_used_and_stale_flags_rejected) ... /Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+ok
+test_end_to_end_selection_and_future_guard (test_lasso.LassoTests.test_end_to_end_selection_and_future_guard) ... /Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+yellow | val_2023_07: fitted 3 alphas on full 13,032-row training fold; KKT max=1.3e-13
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+SELECTED yellow: alpha=0.001, mean validation MAE=1.138
+ok
+test_matches_coordinate_descent_on_same_design (test_lasso.LassoTests.test_matches_coordinate_descent_on_same_design) ... /Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+ok
+test_default_does_not_read_held_out_data (test_lasso_final.FinalLassoTests.test_default_does_not_read_held_out_data) ... ok
+test_fixed_alpha_full_year_refit_and_test_target_isolation (test_lasso_final.FinalLassoTests.test_fixed_alpha_full_year_refit_and_test_target_isolation) ... /Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+yellow | val_2023_07: fitted 2 alphas on full 13,032-row training fold; KKT max=1.3e-13
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+yellow | val_2023_08: fitted 2 alphas on full 15,264-row training fold; KKT max=1.2e-13
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+yellow | val_2023_09: fitted 2 alphas on full 17,496-row training fold; KKT max=1.2e-13
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+yellow | val_2023_10: fitted 2 alphas on full 19,230-row training fold; KKT max=1.1e-13
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+yellow | val_2023_11: fitted 2 alphas on full 21,390-row training fold; KKT max=1.2e-13
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+SELECTED yellow: alpha=0.001, mean validation MAE=1.279
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+ok
+test_alignment_is_keyed_not_positional (test_section5.Section5Tests.test_alignment_is_keyed_not_positional) ... ok
+test_all_zero_mase_scales_preserve_missing_metric (test_section5.Section5Tests.test_all_zero_mase_scales_preserve_missing_metric) ... ok
+test_bias_and_mase_coverage (test_section5.Section5Tests.test_bias_and_mase_coverage) ... ok
+test_conflicting_truth_scales_and_labels_rejected (test_section5.Section5Tests.test_conflicting_truth_scales_and_labels_rejected) ... ok
+test_conflicts_outside_common_intersection_are_not_hidden (test_section5.Section5Tests.test_conflicts_outside_common_intersection_are_not_hidden) ... ok
+test_duplicate_future_invalid_and_wrong_fold_inputs (test_section5.Section5Tests.test_duplicate_future_invalid_and_wrong_fold_inputs) ... ok
+test_failed_run_does_not_publish_partial_output (test_section5.Section5Tests.test_failed_run_does_not_publish_partial_output) ... ok
+test_manifest_end_to_end_csv_and_parquet (test_section5.Section5Tests.test_manifest_end_to_end_csv_and_parquet) ... ok
+test_missing_keys_require_explicit_intersection (test_section5.Section5Tests.test_missing_keys_require_explicit_intersection) ... ok
+test_pooled_rmse_and_mase_use_correct_weights (test_section5.Section5Tests.test_pooled_rmse_and_mase_use_correct_weights) ... ok
+test_published_sources_and_known_scores (test_section5.Section5Tests.test_published_sources_and_known_scores) ... ok
+test_thresholds_never_use_validation_or_future_demand (test_section5.Section5Tests.test_thresholds_never_use_validation_or_future_demand) ... ok
+test_corrupted_group_score_rejected (test_section5_final_summary.FinalSummaryTests.test_corrupted_group_score_rejected) ... ok
+test_missing_month_rejected (test_section5_final_summary.FinalSummaryTests.test_missing_month_rejected) ... ok
+test_published_holdout_reconciles_all_dimensions (test_section5_final_summary.FinalSummaryTests.test_published_holdout_reconciles_all_dimensions) ... ok
+test_append_only_export_accepted_and_historical_mutations_rejected (test_selection_integrity.SelectionIntegrityTests.test_append_only_export_accepted_and_historical_mutations_rejected) ... /Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+yellow | val_2023_07: fitted 1 alphas on full 13,032-row training fold; KKT max=1.2e-13
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+yellow | val_2023_08: fitted 1 alphas on full 15,264-row training fold; KKT max=1.2e-13
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+yellow | val_2023_09: fitted 1 alphas on full 17,496-row training fold; KKT max=1.3e-13
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+yellow | val_2023_10: fitted 1 alphas on full 19,230-row training fold; KKT max=1.3e-13
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+yellow | val_2023_11: fitted 1 alphas on full 21,390-row training fold; KKT max=1.2e-13
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+SELECTED yellow: alpha=0.001, mean validation MAE=1.279
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+ok
+test_baseline_comparison_requires_same_actual_inputs (test_selection_integrity.SelectionIntegrityTests.test_baseline_comparison_requires_same_actual_inputs) ... /Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+yellow | val_2023_07 | historical_mean: MAE=1.122
+yellow | val_2023_07 | linear_regression: MAE=1.196
+yellow | val_2023_07 | seasonal_naive: MAE=1.484
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+yellow | val_2023_07: fitted 1 alphas on full 13,032-row training fold; KKT max=1.2e-13
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+SELECTED yellow: alpha=0.001, mean validation MAE=1.138
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+ok
+test_baseline_final_requires_all_training_months (test_selection_integrity.SelectionIntegrityTests.test_baseline_final_requires_all_training_months) ... /Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+ok
+test_failure_on_second_service_leaves_no_partial_final_results (test_selection_integrity.SelectionIntegrityTests.test_failure_on_second_service_leaves_no_partial_final_results) ... /Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+yellow | val_2023_07: fitted 1 alphas on full 13,032-row training fold; KKT max=1.2e-13
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+yellow | val_2023_08: fitted 1 alphas on full 15,264-row training fold; KKT max=1.2e-13
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+yellow | val_2023_09: fitted 1 alphas on full 17,496-row training fold; KKT max=1.3e-13
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+yellow | val_2023_10: fitted 1 alphas on full 19,230-row training fold; KKT max=1.3e-13
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+yellow | val_2023_11: fitted 1 alphas on full 21,390-row training fold; KKT max=1.2e-13
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+SELECTED yellow: alpha=0.001, mean validation MAE=1.279
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+ok
+test_fingerprint_scope_order_types_and_historical_changes (test_selection_integrity.SelectionIntegrityTests.test_fingerprint_scope_order_types_and_historical_changes) ... /Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+ok
+test_incomplete_selection_rejected_before_loading_test (test_selection_integrity.SelectionIntegrityTests.test_incomplete_selection_rejected_before_loading_test) ... /Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+yellow | val_2023_07: fitted 1 alphas on full 13,032-row training fold; KKT max=1.2e-13
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+SELECTED yellow: alpha=0.001, mean validation MAE=1.138
+ok
+test_legacy_missing_flag_and_raw_month_rejected (test_selection_integrity.SelectionIntegrityTests.test_legacy_missing_flag_and_raw_month_rejected) ... /Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+ok
+test_modified_alpha_rejected_before_loading_final_inputs (test_selection_integrity.SelectionIntegrityTests.test_modified_alpha_rejected_before_loading_final_inputs) ... /Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/model_input_policy.py:66: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  history = times - pd.Timedelta(hours=lag)
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+yellow | val_2023_07: fitted 2 alphas on full 13,032-row training fold; KKT max=1.2e-13
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+yellow | val_2023_08: fitted 2 alphas on full 15,264-row training fold; KKT max=1.1e-13
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+yellow | val_2023_09: fitted 2 alphas on full 17,496-row training fold; KKT max=1.3e-13
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+yellow | val_2023_10: fitted 2 alphas on full 19,230-row training fold; KKT max=1.3e-13
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+yellow | val_2023_11: fitted 2 alphas on full 21,390-row training fold; KKT max=1.2e-13
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+/Users/cynthiajyx/Documents/CU/IEOR4525_ML_FEOR/Semeter Project/baseline_models.py:150: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  pd.Timestamp(split.eval_end) - pd.Timedelta(hours=1), freq="M")
+SELECTED yellow: alpha=0.001, mean validation MAE=1.279
+ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 6.668s
+
+OK

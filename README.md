@@ -1,5 +1,18 @@
 # NYC Taxi Demand Forecasting
 
+## Submission review and contributor-organized package
+
+The December 13 submission review is in [submission_review/REVIEW.md](submission_review/REVIEW.md), with suggested report edits in [submission_review/report_patch.tex](submission_review/report_patch.tex). The local integration includes the completed Section 5A analysis. [Section 2 supplementary evidence](section2_results/supplementary/README.md) supports the report's Appendix D.3.
+
+To create a contributor-organized archive without breaking the code's relative paths:
+
+```bash
+python tools/build_submission.py --output output/submission/ML886_submission_candidate \
+  --report /absolute/path/to/the/reviewed/report.pdf
+```
+
+Use a new output directory. The package's `prepare_workspace.py` verifies file hashes and restores the runnable original layout into a new directory. The report snapshot is copied unchanged; apply the review corrections in the report source before labeling it final. Contributor folders are a navigation aid, and shared contributions remain shared.
+
 Predict next-hour pickups by NYC taxi zone using historical demand, calendar, nearby-zone demand, weather, recent drop-offs, and completed-trip duration. Compare each service's own history with information from both yellow taxis and high-volume ride-hailing vehicles.
 
 Project models: historical mean, linear regression, Lasso, random forest, and XGBoost. Use expanding time validation in 2023 and a separate 2024 test. Report MAE, RMSE, seasonal MASE, and errors by borough, hour, and demand level. Vehicle repositioning is optional.

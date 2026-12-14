@@ -14,3 +14,4 @@ __pycache__/
 # Local model outputs and test caches
 results/
 .pytest_cache/
+output/submission/

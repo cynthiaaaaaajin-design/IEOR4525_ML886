@@ -1,0 +1,34 @@
+% Suggested additions for the CURRENT report source. Not applied to Overleaf.
+% Section 4, after describing the hyperparameter search:
+\paragraph{Meaning of the tuning parameters.}
+The learning rate shrinks each added tree's contribution, while the number of
+boosting rounds controls how many such corrections are added. Maximum depth
+limits interaction complexity. Minimum child weight constrains the sum of loss
+Hessians in a child node; for our unweighted squared-error objective this is
+proportional to its sample count. Row subsampling fits each tree using a sampled
+fraction of training observations, and column subsampling restricts the available
+predictors. L1 and L2 regularization penalize leaf output weights, encouraging
+sparse and smaller corrections, respectively. These penalties act on tree leaves,
+not directly on the original predictors. Larger regularization or more aggressive
+subsampling can reduce variance while increasing bias. We varied these settings
+on the 2023 folds; the selected configurations retained L1=0 and L2=1.
+% Cite the XGBoost documentation and Chen & Guestrin (2016).
+% Add measured sensitivity outcomes from trials.csv; do not invent effects.
+
+% Section 3: precise replacement for the minimum-leaf-size definition:
+% "the minimum number of training observations required in each terminal leaf"
+
+% If retaining Appendix C, replace Figure 15's caption with:
+% Historical validation diagnostics using the depth-16 untuned Random Forest.
+% These figures preserve the original analysis and are not the final tuned-model
+% comparison. Table 8 and Appendix A provide the current aligned comparison;
+% the tuned Random Forest replay differences are disclosed in Section 5.1.
+
+% End of discussion: insert a repository link (requires hyperref):
+The project code and saved summaries are available at
+\url{https://github.com/cynthiaaaaaajin-design/IEOR4525_ML886}.
+The submission archive groups files by contributor; its
+\texttt{prepare\_workspace.py} restores the original runnable directory layout.
+The shared feature archive covers the 2023 selection inputs. Repeating the 2024
+evaluation requires a matching feature export extended through December 2024,
+as described in the repository reproduction instructions.
