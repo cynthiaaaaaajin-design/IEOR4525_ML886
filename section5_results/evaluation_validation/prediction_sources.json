@@ -1,0 +1,402 @@
+[
+  {
+    "service": "yellow",
+    "split": "val_2023_07",
+    "model": "historical_mean",
+    "source_model": "historical_mean",
+    "file": "historical_mean_predictions.parquet",
+    "sha256": "2a76c32c6e535922de704b7fce9cb7842529b84257b63199a39a0280e82727bd"
+  },
+  {
+    "service": "yellow",
+    "split": "val_2023_07",
+    "model": "linear_regression",
+    "source_model": "linear_regression",
+    "file": "linear_regression_predictions.parquet",
+    "sha256": "8e013c50aeab552195733cede9254fe99d1c2c922b63747a2976daa3c5dd5686"
+  },
+  {
+    "service": "yellow",
+    "split": "val_2023_07",
+    "model": "lasso",
+    "source_model": "lasso",
+    "file": "lasso_predictions.parquet",
+    "sha256": "cd827caa8a76fe37ab86da56f1819cc4369eead1cc4190177d43702d549c73b6"
+  },
+  {
+    "service": "yellow",
+    "split": "val_2023_07",
+    "model": "random_forest",
+    "source_model": "random_forest_tuned",
+    "file": "random_forest_tuned_predictions.parquet",
+    "sha256": "c479847bcb0defb3a8d23bf9e10551311f7b8e4be417c14eb90e8997f597e944"
+  },
+  {
+    "service": "yellow",
+    "split": "val_2023_07",
+    "model": "xgboost",
+    "source_model": "xgboost_tuned_trial_020",
+    "file": "xgboost_tuned_trial_020_predictions.parquet",
+    "sha256": "7a86dd2af9e00e09f5c4a5f8e93d4507728baac3ed56034d1c7bee1c06ba30cb"
+  },
+  {
+    "service": "yellow",
+    "split": "val_2023_08",
+    "model": "historical_mean",
+    "source_model": "historical_mean",
+    "file": "historical_mean_predictions.parquet",
+    "sha256": "3df786481fc03a5383da7b6f30d68ecc7f0bde386889cafc9178946f55fa2333"
+  },
+  {
+    "service": "yellow",
+    "split": "val_2023_08",
+    "model": "linear_regression",
+    "source_model": "linear_regression",
+    "file": "linear_regression_predictions.parquet",
+    "sha256": "3d481767b11b8d13ac9f0bd672d6f9da63536b73dcac759716ccb17e149a8ba1"
+  },
+  {
+    "service": "yellow",
+    "split": "val_2023_08",
+    "model": "lasso",
+    "source_model": "lasso",
+    "file": "lasso_predictions.parquet",
+    "sha256": "ac8c5ed00f66716f0d9c99b7b6a88aa915acc5ab8210df8dd456a306ec99d9e0"
+  },
+  {
+    "service": "yellow",
+    "split": "val_2023_08",
+    "model": "random_forest",
+    "source_model": "random_forest_tuned",
+    "file": "random_forest_tuned_predictions.parquet",
+    "sha256": "26ef364815fd82764410a8d2bf02d4d109b80497b2263fa3b0ccfc5bba91df3b"
+  },
+  {
+    "service": "yellow",
+    "split": "val_2023_08",
+    "model": "xgboost",
+    "source_model": "xgboost_tuned_trial_020",
+    "file": "xgboost_tuned_trial_020_predictions.parquet",
+    "sha256": "a1f04c453854d9ed04ff30076a94bef9f4cfb076b34da358f45a0f7a85ba0306"
+  },
+  {
+    "service": "yellow",
+    "split": "val_2023_09",
+    "model": "historical_mean",
+    "source_model": "historical_mean",
+    "file": "historical_mean_predictions.parquet",
+    "sha256": "18b9da257b306c8d4fc88f4f2c0440f570e4bf0ce158e11b39703c66448c9248"
+  },
+  {
+    "service": "yellow",
+    "split": "val_2023_09",
+    "model": "linear_regression",
+    "source_model": "linear_regression",
+    "file": "linear_regression_predictions.parquet",
+    "sha256": "3bdc611735df5cef94d459e6398e571db422ddd208b613085dab91a0dd50dd80"
+  },
+  {
+    "service": "yellow",
+    "split": "val_2023_09",
+    "model": "lasso",
+    "source_model": "lasso",
+    "file": "lasso_predictions.parquet",
+    "sha256": "2f8fc863a0ab6947c8bb4cb86a5c37be2d6f7aae8e2198310873f673fd17d4c1"
+  },
+  {
+    "service": "yellow",
+    "split": "val_2023_09",
+    "model": "random_forest",
+    "source_model": "random_forest_tuned",
+    "file": "random_forest_tuned_predictions.parquet",
+    "sha256": "dd54d2d65429efa399ac6cd480b86628874ae121f9b56a7216d01fbd392ed750"
+  },
+  {
+    "service": "yellow",
+    "split": "val_2023_09",
+    "model": "xgboost",
+    "source_model": "xgboost_tuned_trial_020",
+    "file": "xgboost_tuned_trial_020_predictions.parquet",
+    "sha256": "00ce859fa82023f14ba82f941468db18ff242e5d06f42e81a943c1212649c02f"
+  },
+  {
+    "service": "yellow",
+    "split": "val_2023_10",
+    "model": "historical_mean",
+    "source_model": "historical_mean",
+    "file": "historical_mean_predictions.parquet",
+    "sha256": "5a170fbed45f2f99f1db37178b2f74294cc004cb2a82abc296faf684953cec67"
+  },
+  {
+    "service": "yellow",
+    "split": "val_2023_10",
+    "model": "linear_regression",
+    "source_model": "linear_regression",
+    "file": "linear_regression_predictions.parquet",
+    "sha256": "3da82cca0de21ba0f8362a55d453644a26a3ae02ecbe7aeb7518bcfcf6a805de"
+  },
+  {
+    "service": "yellow",
+    "split": "val_2023_10",
+    "model": "lasso",
+    "source_model": "lasso",
+    "file": "lasso_predictions.parquet",
+    "sha256": "b966254443886e12d1957f82c7fa23b59b422151ef2c99cfeb065b0d11d22777"
+  },
+  {
+    "service": "yellow",
+    "split": "val_2023_10",
+    "model": "random_forest",
+    "source_model": "random_forest_tuned",
+    "file": "random_forest_tuned_predictions.parquet",
+    "sha256": "d0c6af29785208d8a434e81423e4706c8948d29e1d36d811035d9769795fc04a"
+  },
+  {
+    "service": "yellow",
+    "split": "val_2023_10",
+    "model": "xgboost",
+    "source_model": "xgboost_tuned_trial_020",
+    "file": "xgboost_tuned_trial_020_predictions.parquet",
+    "sha256": "0e8bad6af6443682ad26b83a0a35b861d954203950c96f148f23dc98186ab62f"
+  },
+  {
+    "service": "yellow",
+    "split": "val_2023_11",
+    "model": "historical_mean",
+    "source_model": "historical_mean",
+    "file": "historical_mean_predictions.parquet",
+    "sha256": "f3d75a820eda108129db7cf375da6f8c75240274cbf43ad39bec428b7d52fcb6"
+  },
+  {
+    "service": "yellow",
+    "split": "val_2023_11",
+    "model": "linear_regression",
+    "source_model": "linear_regression",
+    "file": "linear_regression_predictions.parquet",
+    "sha256": "1a9c1d2e08c95d4505f12e22358a84b61be947286eb62f037c40f36358d3a96b"
+  },
+  {
+    "service": "yellow",
+    "split": "val_2023_11",
+    "model": "lasso",
+    "source_model": "lasso",
+    "file": "lasso_predictions.parquet",
+    "sha256": "b20c86feb8c86bef919f17b4da58301fa966a48a8ff8ee864ab3ee3cbd919cb0"
+  },
+  {
+    "service": "yellow",
+    "split": "val_2023_11",
+    "model": "random_forest",
+    "source_model": "random_forest_tuned",
+    "file": "random_forest_tuned_predictions.parquet",
+    "sha256": "8790ec33edf09613a9ed0fd59f112109c03cc1bb48ed02a67dd4db62a8e6ff25"
+  },
+  {
+    "service": "yellow",
+    "split": "val_2023_11",
+    "model": "xgboost",
+    "source_model": "xgboost_tuned_trial_020",
+    "file": "xgboost_tuned_trial_020_predictions.parquet",
+    "sha256": "173bdf1e9d032e0077e994ffcc1c9bce44b89552fbd16df10c93c647572596df"
+  },
+  {
+    "service": "fhvhv",
+    "split": "val_2023_07",
+    "model": "historical_mean",
+    "source_model": "historical_mean",
+    "file": "historical_mean_predictions.parquet",
+    "sha256": "0decf3e932bd7a8e9247eff140fe13ce9af7671ad3cf525d0deb1205262f3c9a"
+  },
+  {
+    "service": "fhvhv",
+    "split": "val_2023_07",
+    "model": "linear_regression",
+    "source_model": "linear_regression",
+    "file": "linear_regression_predictions.parquet",
+    "sha256": "4692474e508422fb8cf5445bddbb23e555388970c2e8f224d70dc69e6f451071"
+  },
+  {
+    "service": "fhvhv",
+    "split": "val_2023_07",
+    "model": "lasso",
+    "source_model": "lasso",
+    "file": "lasso_predictions.parquet",
+    "sha256": "f806aeb71714d7f83391424d3ae05b0c3b79dc56e14a87218b27616dea675639"
+  },
+  {
+    "service": "fhvhv",
+    "split": "val_2023_07",
+    "model": "random_forest",
+    "source_model": "random_forest_tuned",
+    "file": "random_forest_tuned_predictions.parquet",
+    "sha256": "1e4ba71406f06bcfe1421ed0ae2da3aa7c2ba3cc52f2865e3a2881630c267037"
+  },
+  {
+    "service": "fhvhv",
+    "split": "val_2023_07",
+    "model": "xgboost",
+    "source_model": "xgboost_tuned_trial_021",
+    "file": "xgboost_tuned_trial_021_predictions.parquet",
+    "sha256": "6d061ff3d3fa9732c84a9d77a8f55851a3f3820fd047e31441547aa93c47789a"
+  },
+  {
+    "service": "fhvhv",
+    "split": "val_2023_08",
+    "model": "historical_mean",
+    "source_model": "historical_mean",
+    "file": "historical_mean_predictions.parquet",
+    "sha256": "621237447ddc1e3f3a174e02a504bab30943fca692fd672f4db7a23e90a72cdc"
+  },
+  {
+    "service": "fhvhv",
+    "split": "val_2023_08",
+    "model": "linear_regression",
+    "source_model": "linear_regression",
+    "file": "linear_regression_predictions.parquet",
+    "sha256": "6d20dace5c6542eca22ffb34ed34edfb9fe9c61e12189e7ac7df6bcbfd51fd83"
+  },
+  {
+    "service": "fhvhv",
+    "split": "val_2023_08",
+    "model": "lasso",
+    "source_model": "lasso",
+    "file": "lasso_predictions.parquet",
+    "sha256": "b65f6ccf152d6c07f655ff9de34d12973631f29cbab640000523461d728f00cf"
+  },
+  {
+    "service": "fhvhv",
+    "split": "val_2023_08",
+    "model": "random_forest",
+    "source_model": "random_forest_tuned",
+    "file": "random_forest_tuned_predictions.parquet",
+    "sha256": "63129cf6b89f441b4233547c1fe3a6b14c778856d57044a875b11e9141b5d4dd"
+  },
+  {
+    "service": "fhvhv",
+    "split": "val_2023_08",
+    "model": "xgboost",
+    "source_model": "xgboost_tuned_trial_021",
+    "file": "xgboost_tuned_trial_021_predictions.parquet",
+    "sha256": "a50031797a7d824bb8595a76427e6570c3bf61ded4ce4634999f438b87033973"
+  },
+  {
+    "service": "fhvhv",
+    "split": "val_2023_09",
+    "model": "historical_mean",
+    "source_model": "historical_mean",
+    "file": "historical_mean_predictions.parquet",
+    "sha256": "4b5987116982ecc897ed959599af1641a635a697932cb3362d9d45a6723ffd39"
+  },
+  {
+    "service": "fhvhv",
+    "split": "val_2023_09",
+    "model": "linear_regression",
+    "source_model": "linear_regression",
+    "file": "linear_regression_predictions.parquet",
+    "sha256": "f2defa53b8cbd05cdd7fb02f19c691cbb22e106841b0f4a0a6a9b4b34c3a7872"
+  },
+  {
+    "service": "fhvhv",
+    "split": "val_2023_09",
+    "model": "lasso",
+    "source_model": "lasso",
+    "file": "lasso_predictions.parquet",
+    "sha256": "76ac2053d94127df7fbf8d4b9e4d81367631b8e6b26325ecc56656501305f71d"
+  },
+  {
+    "service": "fhvhv",
+    "split": "val_2023_09",
+    "model": "random_forest",
+    "source_model": "random_forest_tuned",
+    "file": "random_forest_tuned_predictions.parquet",
+    "sha256": "fe066e8aadc0842aa84b702451caf2f4ddefd313c5bf72342d0c414a1a3245bd"
+  },
+  {
+    "service": "fhvhv",
+    "split": "val_2023_09",
+    "model": "xgboost",
+    "source_model": "xgboost_tuned_trial_021",
+    "file": "xgboost_tuned_trial_021_predictions.parquet",
+    "sha256": "634fdb245e8215f1aee07df2b175de03bb1e0b2781ab9ac8bafe9671ecc1b956"
+  },
+  {
+    "service": "fhvhv",
+    "split": "val_2023_10",
+    "model": "historical_mean",
+    "source_model": "historical_mean",
+    "file": "historical_mean_predictions.parquet",
+    "sha256": "c8f6ab20356b6aeb767dd8fbdcf859da44185a01955042beec132017e4e3dc89"
+  },
+  {
+    "service": "fhvhv",
+    "split": "val_2023_10",
+    "model": "linear_regression",
+    "source_model": "linear_regression",
+    "file": "linear_regression_predictions.parquet",
+    "sha256": "f1a291cfa1592a7bd63fac0667ae0a03c18b69719b3c294d81722f616bed91e2"
+  },
+  {
+    "service": "fhvhv",
+    "split": "val_2023_10",
+    "model": "lasso",
+    "source_model": "lasso",
+    "file": "lasso_predictions.parquet",
+    "sha256": "5ee16c9b31fce4d70a010c465b8dbaed6cd6599ed9b116a30e9811dd24bc0e0a"
+  },
+  {
+    "service": "fhvhv",
+    "split": "val_2023_10",
+    "model": "random_forest",
+    "source_model": "random_forest_tuned",
+    "file": "random_forest_tuned_predictions.parquet",
+    "sha256": "fc44252c69f0f836bfca93462e1560926066e86c92107021eb9cd957d317cd59"
+  },
+  {
+    "service": "fhvhv",
+    "split": "val_2023_10",
+    "model": "xgboost",
+    "source_model": "xgboost_tuned_trial_021",
+    "file": "xgboost_tuned_trial_021_predictions.parquet",
+    "sha256": "5ae16fce470d65b74f9a043a673037e90f472a4770261c24882e64f9dd9ca6e9"
+  },
+  {
+    "service": "fhvhv",
+    "split": "val_2023_11",
+    "model": "historical_mean",
+    "source_model": "historical_mean",
+    "file": "historical_mean_predictions.parquet",
+    "sha256": "c6e13f6cbdc1d4d60519b561b4cc74c0a35ec903af964640afdcca1ff705c031"
+  },
+  {
+    "service": "fhvhv",
+    "split": "val_2023_11",
+    "model": "linear_regression",
+    "source_model": "linear_regression",
+    "file": "linear_regression_predictions.parquet",
+    "sha256": "636996815d50253d8c388326c3fa06ceb819f1b7fc9c73a5486cdc28386cb934"
+  },
+  {
+    "service": "fhvhv",
+    "split": "val_2023_11",
+    "model": "lasso",
+    "source_model": "lasso",
+    "file": "lasso_predictions.parquet",
+    "sha256": "33b9bcc1a7b402ba3abd0bbe8721efe3fbeaf03c834233e6ad3eed7b0ea80820"
+  },
+  {
+    "service": "fhvhv",
+    "split": "val_2023_11",
+    "model": "random_forest",
+    "source_model": "random_forest_tuned",
+    "file": "random_forest_tuned_predictions.parquet",
+    "sha256": "443e90bca15e267554d4aa852acaa1eb393d771072eeca1d515090a368b13841"
+  },
+  {
+    "service": "fhvhv",
+    "split": "val_2023_11",
+    "model": "xgboost",
+    "source_model": "xgboost_tuned_trial_021",
+    "file": "xgboost_tuned_trial_021_predictions.parquet",
+    "sha256": "d1ac58cbe62674f52c05953bfd4d92393f38162193603ab2216eddd490438dea"
+  }
+]

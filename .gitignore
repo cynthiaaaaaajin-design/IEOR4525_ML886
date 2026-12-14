@@ -9,6 +9,7 @@ __pycache__/
 *.py[cod]
 .DS_Store
 .venv/
+.venv-*/
 
 # Local model outputs and test caches
 results/

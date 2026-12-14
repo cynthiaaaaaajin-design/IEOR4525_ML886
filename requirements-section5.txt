@@ -1,0 +1,10 @@
+# Analysis only; no XGBoost installation or model retraining required.
+numpy>=1.24,<3
+pandas>=2.2,<3
+pyarrow>=14
+matplotlib>=3.7
+nbformat>=5
+nbclient>=0.10
+ipykernel>=6
+# Only needed for optional training-only zone thresholds via baseline_models.
+scikit-learn>=1.3,<2

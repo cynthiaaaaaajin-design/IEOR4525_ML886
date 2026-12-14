@@ -33,6 +33,12 @@ python replay_xgb_trial.py --service yellow --trial 20 --split val_2023_07 \
   --output-dir results/trees/yellow_trial_020_replay
 ```
 
+## Section 5A: Model comparison and error analysis
+
+Open [08_section5_model_comparison.ipynb](08_section5_model_comparison.ipynb) for the executed prediction-level five-model validation analysis and separate 2024 test summary. It uses tuned RF and tuned XGBoost, audits common zone/hour keys, and reports group errors, signed validation bias, Manhattan evening rush and zone-relative busy periods. [Reproduction guide](section5/README.md) documents replay versions and the distinction between validation and final test evidence.
+
+Compact validation results are in `section5_results/evaluation_validation/`; the separately audited final summary is in `section5_results/evaluation_final_2024/`. The final summary reuses the group's existing `final_2024/` results without refitting. Final signed bias and the Manhattan intersection require the original final prediction files and are not inferred from marginal tables. Xin's training-data experiments remain separate.
+
 ## Current Section 2 validation results
 
 The full five-fold run `validation_20261207_173957` regenerates both services with the current code. The [English analysis](section2_results/analysis.md), [fold metrics](section2_results/validation/lasso/section2_fold_metrics.csv), [summary](section2_results/validation/lasso/section2_summary.csv), figures, and compact baseline/Lasso configurations are committed under `section2_results/`. These are July–November 2023 validation metrics, not 2024 test scores. The new headline metrics exactly reproduce the previous saved results.
