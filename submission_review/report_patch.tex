@@ -12,7 +12,7 @@ sparse and smaller corrections, respectively. These penalties act on tree leaves
 not directly on the original predictors. Larger regularization or more aggressive
 subsampling can reduce variance while increasing bias. We varied these settings
 on the 2023 folds; the selected configurations retained L1=0 and L2=1.
-% Cite the XGBoost documentation and Chen & Guestrin (2016).
+% references.bib already contains chen2016: add \citep{chen2016} to the XGBoost opening paragraph.
 % Add measured sensitivity outcomes from trials.csv; do not invent effects.
 
 % Section 3: precise replacement for the minimum-leaf-size definition:
@@ -24,11 +24,18 @@ on the 2023 folds; the selected configurations retained L1=0 and L2=1.
 % comparison. Table 8 and Appendix A provide the current aligned comparison;
 % the tuned Random Forest replay differences are disclosed in Section 5.1.
 
-% End of discussion: insert a repository link (requires hyperref):
-The project code and saved summaries are available at
-\url{https://github.com/cynthiaaaaaajin-design/IEOR4525_ML886}.
-The submission archive groups files by contributor; its
-\texttt{prepare\_workspace.py} restores the original runnable directory layout.
+% The existing discussion.tex GitHub hyperlink is correct; keep it.
+% Optional reproduction clarification after that existing sentence:
 The shared feature archive covers the 2023 selection inputs. Repeating the 2024
 evaluation requires a matching feature export extended through December 2024,
 as described in the repository reproduction instructions.
+
+% Replace the single wide scoring display in models.tex with:
+\[
+\begin{aligned}
+\mathrm{MAE}&=\frac{1}{N}\sum_r|\widehat y_r-y_r|,\qquad
+\mathrm{RMSE}=\left(\frac{1}{N}\sum_r(\widehat y_r-y_r)^2\right)^{1/2},\\
+\mathrm{MASE}&=\frac{1}{|\mathcal R^+|}
+\sum_{r\in\mathcal R^+}\frac{|\widehat y_r-y_r|}{s_{i(r)}}.
+\end{aligned}
+\]

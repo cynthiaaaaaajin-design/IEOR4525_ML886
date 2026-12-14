@@ -115,7 +115,8 @@ README = '''# ML886 submission candidate
 This is a contributor-organized review candidate, not a claim that the included PDF
 has been corrected. See review/REVIEW.md and review/report_patch.tex before handing in.
 The report snapshot is the 23-page PDF downloaded on December 13, 2026 at 17:29.
-The current Overleaf document could not be accessed.
+Live source and the compiled preview were subsequently verified using the
+Columbia.edu Chrome profile; see review/REVIEW.md. The PDF snapshot is unchanged.
 
 | Folder | Scope |
 |---|---|

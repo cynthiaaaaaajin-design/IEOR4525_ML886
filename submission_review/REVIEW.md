@@ -1,6 +1,6 @@
 # 提交前审阅（2026-12-13）
 
-审阅对象：Downloads 中 17:29 下载的 `IEOR4525_ML886_Final_Report (10).pdf`，23 页；课程要求 `nyc_cars_project.pdf`（4 页）；更新后的 main（3bca9dc）与 Section 5A 分支（9e8178a）。Overleaf 项目链接在当前浏览器显示 Restricted，因此这里不能保证 PDF 与线上最新稿一致。报告 PDF 保留原样，以下是待应用的修改。
+审阅对象：Downloads 中 17:29 下载的 `IEOR4525_ML886_Final_Report (10).pdf`，23 页；课程要求 `nyc_cars_project.pdf`（4 页）；更新后的 main（3bca9dc）与 Section 5A 分支（9e8178a）。已在第二轮切换到 `columbia.edu` Chrome profile，直接核查线上 main/models/section5/discussion/appendix/forecast_case/references 源码及23页编译预览。此前 Restricted 来自错误的 Chrome profile，并非该账号没有权限。包内仍保留17:29本地PDF快照，线上文件未修改。
 
 ## 结论
 
@@ -8,13 +8,17 @@
 
 ## 应在提交前改掉
 
-1. **Section 4，p.7：补充 boosting 参数含义和实验结果。** 老师明确要求解释 learning rate、minimum child weight、行/列采样、L1/L2 叶权重正则化。目前正文解释了 learning rate，但后三类基本只列出参数名和最终值。尤其不能把 XGBoost 的 `min_child_weight` 与 RF 的 `min_samples_leaf` 直接当作同一个参数。建议加入 `report_patch.tex` 的短段落，并从 `all_candidate_fold_metrics.csv` / `trials.csv` 引用各参数变化对应的实测结果；不要把非单变量候选比较写成因果结论。参考官方参数文档：https://xgboost.readthedocs.io/en/release_2.1.0/parameter.html 。建议补 Chen & Guestrin (2016), https://arxiv.org/abs/1603.02754 的正式引用。
+1. **Section 4，p.7：补充 boosting 参数含义和实验结果。** 老师明确要求解释 learning rate、minimum child weight、行/列采样、L1/L2 叶权重正则化。目前正文解释了 learning rate，但后三类基本只列出参数名和最终值。尤其不能把 XGBoost 的 `min_child_weight` 与 RF 的 `min_samples_leaf` 直接当作同一个参数。建议加入 `report_patch.tex` 的短段落，并从 `all_candidate_fold_metrics.csv` / `trials.csv` 引用各参数变化对应的实测结果；不要把非单变量候选比较写成因果结论。参考官方参数文档：https://xgboost.readthedocs.io/en/release_2.1.0/parameter.html 。线上 references.bib 已有 `chen2016` 条目，但 models.tex 正文未引用；在 XGBoost 首段加 `\citep{chen2016}` 即可，无需重复添加 BibTeX。
 
 2. **复现证据与报告保持一致。** Table 17/18 和 tracemalloc 来自本地补充检查，原 main 没有对应 CSV/脚本。这次已将 `a6_peak_memory.csv`、`a6_ols_training_amount.csv` 和生成脚本收录到 `section2_results/supplementary/`，并核对 Table 18 的 50%/100% MAE、fit time。脚本是当时的实现快照，默认写到 `results/claude_audit/`；它会拟合多个补充检查，不是单独的 Table 18 快速命令。
 
 3. **报告附录 C，p.19：明确历史图的身份。** 正文已正确说明 Appendix C 保留 untuned RF。Figure 15 的 “subsequently reproduced the reported scores” 容易使读者误以为当前 tuned RF 完全复现旧图。实际 tuned RF replay 与原 tuned RF snapshot 也有小差别。建议直接删除附录 C（Figures 15–17，旧诊断已被新版覆盖），或按 `report_patch.tex` 改说明。保留历史图本身不是方法错误。
 
-4. **p.13 给出实际 GitHub URL 和复现入口。** 当前仅说 “The project repository provides ...”，没有链接。还应说明数据获取路线：仓库中的共享 archive 是 2023 selection/validation 用，2024 最终实验需要另行生成覆盖两年的 feature export；不要误称 clone 后已经有全套 2024 特征或 final predictions。
+4. **RF 定义，p.5：改准 minimum leaf size。** 当前 “below which a node is not split” 容易与 min_samples_split 混淆。改为 “the minimum number of training observations required in each terminal leaf”。
+
+5. **评分公式，p.2：拆成两行。** 线上编译日志为 Errors 0、Warnings 0，但有6条排版 Info，其中 models.tex:167 的评分公式 Overfull hbox 13.1218pt。可将 MAE/RMSE 放第一行，MASE 放第二行。其余5条是数据源表的 Underfull hbox，可酌情优化列宽。
+
+**撤回之前的链接问题：** discussion.tex 已经用 `\href` 链接到 GitHub，PDF 提取为纯文字时未显示 URL。无需再补相同链接。复现说明仍应区分2023共享archive和2024扩展特征。
 
 ## 应保留的限制说明
 
@@ -43,7 +47,7 @@
 
 ## 版面与可读性
 
-已将全部23页渲染并检查缩略图，未见整页裁切、空图或明显越界。附录 C 历史图含旧 alignment 字样，信息重复，建议删去可减少两页。其他属于内容精简建议，不是格式不合格。Table 11 和附录图的文字较小，可在最终 PDF 100% 缩放再确认。
+第一轮已将本地23页渲染并检查缩略图；第二轮检查线上编译预览与日志，发现上述13.1218pt公式溢出，未见整页裁切或空图。附录 C 历史图含旧 alignment 字样，信息重复，建议删去可减少两页。其他属于内容精简建议，不是格式不合格。Table 11 和附录图的文字较小，可在最终 PDF 100% 缩放再确认。
 
 ## 仓库处理与交付
 
@@ -52,3 +56,16 @@
 - 提交包按五名成员组织。负责关系依据报告、分支与 git 作者记录推定，联合数据/特征实现保留共同贡献说明；文件位置不代表独占作者权。
 - 包内 `prepare_workspace.py` 根据 manifest 恢复原目录后运行，避免移动 Python/结果目录破坏 imports、相对路径和 notebook。包内代码和 CSV 有 SHA-256 清单。
 - 单元测试 41/41 通过；重新汇总现有 2024 tables 做一致性审计，不重新拟合、不触发 test 调参。测试不是“在另一台机器重新下载全数据复现”的证明。
+
+
+## 老师最新 review 安排（线上已核查）
+
+Daniel Bienstock 于12月7日发布的 [Project review format](https://courseworks2.columbia.edu/courses/252689/discussion_topics/1718475) 明确要求在 review 前：
+
+1. 将报告上传 Gradescope。
+2. 将报告邮件发给老师和TAs。
+3. 提供代码下载链接。
+
+Review 共30分钟；每位成员约5分钟解释自己的贡献并回答相关问题。按成员组织代码有帮助，但文件夹命名本身不是老师规定的格式。本次仅核查通知，没有代为上传或发送邮件。
+
+附加措辞建议：models.tex 仍留有“确认排除其他服务理由”的源码注释。若没有可靠证据支持 Green 低量/其他FHV reporting不完整的理由，直接写本研究聚焦Yellow和FHVHV更稳妥。3/24/168h窗口也可用一句话说明其分别体现近期、日周期、周周期信息；这属于解释完善，不是要求重新调参。
