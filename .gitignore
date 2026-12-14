@@ -12,7 +12,7 @@ __pycache__/
 .venv-*/
 
 # Local model outputs and test caches
-results/
+/results/
 .pytest_cache/
 output/submission/
 

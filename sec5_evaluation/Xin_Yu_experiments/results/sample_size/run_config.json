@@ -1,0 +1,39 @@
+{
+  "model": "xgboost",
+  "parameters": {
+    "n_estimators": 100,
+    "n_jobs": 4,
+    "random_state": 42,
+    "tree_method": "hist",
+    "enable_categorical": true,
+    "objective": "reg:squarederror"
+  },
+  "services": [
+    "yellow",
+    "fhvhv"
+  ],
+  "validation_folds": [
+    "val_2023_07",
+    "val_2023_08",
+    "val_2023_09",
+    "val_2023_10",
+    "val_2023_11"
+  ],
+  "feature_dir": "features_v2",
+  "experiment": "sample_size",
+  "sample_percentages": [
+    25,
+    50,
+    75,
+    100
+  ],
+  "sample_seeds": [
+    42,
+    123,
+    2026
+  ],
+  "sampling_strata": [
+    "month",
+    "hour_of_day"
+  ]
+}
