@@ -15,3 +15,8 @@ __pycache__/
 results/
 .pytest_cache/
 output/submission/
+
+_reproduction/
+shared/features_v2/
+shared/nyc_taxi_data_v2/
+shared/results/

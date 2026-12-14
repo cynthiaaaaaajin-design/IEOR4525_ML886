@@ -1,0 +1,932 @@
+{
+  "layout": "six report sections",
+  "sec2_directory": "sec2_hm_ols_lasso",
+  "source_commit_before_reorganization": "4f91748eeb6506e6057b1fb75517a19663213e43",
+  "files": [
+    {
+      "original_path": ".gitignore",
+      "submission_path": ".gitignore",
+      "sha256": "9281a93dea3b98d34a7ea138c8bc780672862687667bda87ac864bdda59e8555"
+    },
+    {
+      "original_path": "01_data_preparation.ipynb",
+      "submission_path": "sec1_data_features/notebooks/01_data_preparation.ipynb",
+      "sha256": "f3a455032cca879bcdfef4e36fa4cd813fd83cff4a4d2d8fb16919c8b95d8ab7"
+    },
+    {
+      "original_path": "02_feature_engineering.ipynb",
+      "submission_path": "sec1_data_features/notebooks/02_feature_engineering.ipynb",
+      "sha256": "466d470a3bc4ba651f53065a112a26d45d5dbaee0d744242ca93c244e65c645c"
+    },
+    {
+      "original_path": "03_baselines.ipynb",
+      "submission_path": "sec2_hm_ols_lasso/notebooks/03_baselines.ipynb",
+      "sha256": "91017d9324a6a0b4810c19491564c819176276018d5d0d1e3996bb778dd1c6f0"
+    },
+    {
+      "original_path": "04_lasso_and_section2.ipynb",
+      "submission_path": "sec2_hm_ols_lasso/notebooks/04_lasso_and_section2.ipynb",
+      "sha256": "042db27ddf66882a48a44fa79def07dbcd046945b00fd1aea91d6e0170abaa9b"
+    },
+    {
+      "original_path": "05_section2_report.ipynb",
+      "submission_path": "sec2_hm_ols_lasso/notebooks/05_section2_report.ipynb",
+      "sha256": "d922a43e3d2ea09df86ba2961a025673057b92ae2e771b724c6ceb12af44624d"
+    },
+    {
+      "original_path": "06_random_forest_and_xgboost_untuned.ipynb",
+      "submission_path": "shared/notebooks/06_random_forest_and_xgboost_untuned.ipynb",
+      "sha256": "e07616d9ba0f9182e58e5aee1198e6993d353e95d83d723f9e255d20e58289ca"
+    },
+    {
+      "original_path": "07_xgboost_tuned.ipynb",
+      "submission_path": "sec4_xgboost/notebooks/07_xgboost_tuned.ipynb",
+      "sha256": "58ab03d512e93a6bde053d58ed865642ccc6bf771d6c3e45d8cac60a0223255c"
+    },
+    {
+      "original_path": "08_section5_model_comparison.ipynb",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/notebooks/08_section5_model_comparison.ipynb",
+      "sha256": "2726cd1e53331e8b168a9de3f88e3f589f4a2cce1c6a68c5c00fbc6419c82d6d"
+    },
+    {
+      "original_path": "08_section5_training_experiments.ipynb",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/notebooks/08_section5_training_experiments.ipynb",
+      "sha256": "b2b71ae91b557f07e8f911cf5f634c084e857e34747044df8a999c8121628fcb"
+    },
+    {
+      "original_path": "09_random_forest_tuned.ipynb",
+      "submission_path": "sec3_random_forest/notebooks/09_random_forest_tuned.ipynb",
+      "sha256": "9e690035f4a91e06675c39ef66b4b898ca1ac01b1db80537fa922f2ac2d5af7f"
+    },
+    {
+      "original_path": "OR_extension/.gitignore",
+      "submission_path": "sec6_or_extension/.gitignore",
+      "sha256": "04e59f5cc75e578a7492cd2c14ddf16487d1af09e188a7cc01224a61b1b3855f"
+    },
+    {
+      "original_path": "OR_extension/README.md",
+      "submission_path": "sec6_or_extension/README.md",
+      "sha256": "a3647f460575fccf47c5b1942264a33b0a8eadb80e9723bc11333e04d2fe141b"
+    },
+    {
+      "original_path": "OR_extension/benchmark.py",
+      "submission_path": "sec6_or_extension/code/benchmark.py",
+      "sha256": "f2a2e11c765ca3011dbed723dd4b7ef763c0f372be8db6ce524160543938320a"
+    },
+    {
+      "original_path": "OR_extension/evaluate.py",
+      "submission_path": "sec6_or_extension/code/evaluate.py",
+      "sha256": "7720d5af0665f18ea45d3b4c27b5de57ffaec483d8f5b0481b31d273a12a1cd8"
+    },
+    {
+      "original_path": "OR_extension/prepare.py",
+      "submission_path": "sec6_or_extension/code/prepare.py",
+      "sha256": "592736caed88d0ffebbd799cc900c416af55a629c144319c153a0fa94621b38a"
+    },
+    {
+      "original_path": "OR_extension/protocol.json",
+      "submission_path": "sec6_or_extension/protocol.json",
+      "sha256": "d9c8d66a9ef1948c62b021f17d1265852ed5207501350c0652dae20a8c57eaa9"
+    },
+    {
+      "original_path": "OR_extension/robustness.py",
+      "submission_path": "sec6_or_extension/code/robustness.py",
+      "sha256": "3c314335b5816d01d5cba6b8020d4ea2002085a94399975b946a11182593e6f0"
+    },
+    {
+      "original_path": "OR_extension/robustness_protocol.json",
+      "submission_path": "sec6_or_extension/robustness_protocol.json",
+      "sha256": "45736682277762a45cbb789cb7d703ea0c9c9ba8818452cda8c16efa0741cee0"
+    },
+    {
+      "original_path": "OR_extension/robustness_results.md",
+      "submission_path": "sec6_or_extension/robustness_results.md",
+      "sha256": "b98483b26557376afcee30087bfd7824d5291e0727cd025295d1c5a56ad86d06"
+    },
+    {
+      "original_path": "OR_extension/solve.py",
+      "submission_path": "sec6_or_extension/code/solve.py",
+      "sha256": "5939edaaabd4c978342984e3ef9ecbdb5edc8faf28797e96014b115e0ae69776"
+    },
+    {
+      "original_path": "OR_extension/summary_tables/forecast_holdout_2024.csv",
+      "submission_path": "sec6_or_extension/results/forecast_holdout_2024.csv",
+      "sha256": "4c5b8a8bdaf7bb5f18e6918acb42088aabd4513342d746b774b8df7b63c36e5b"
+    },
+    {
+      "original_path": "OR_extension/summary_tables/primary_or_paired_summary.csv",
+      "submission_path": "sec6_or_extension/results/primary_or_paired_summary.csv",
+      "sha256": "2e86a79309073d9239366322f8d0abbbe27723248909b95ed61031aabdc4da75"
+    },
+    {
+      "original_path": "OR_extension/summary_tables/primary_or_policy_evaluation.csv",
+      "submission_path": "sec6_or_extension/results/primary_or_policy_evaluation.csv",
+      "sha256": "6259d81bb319dbcb9a3e1280a465ae0fdd4552126f4a70711dd46db943195689"
+    },
+    {
+      "original_path": "OR_extension/summary_tables/primary_or_scenarios.csv",
+      "submission_path": "sec6_or_extension/results/primary_or_scenarios.csv",
+      "sha256": "42a7afdd422e3f41141d6bda5bfaf82ffa3e054b1aaa1ee67ea6e767ab719471"
+    },
+    {
+      "original_path": "OR_extension/summary_tables/robustness_scenarios.csv",
+      "submission_path": "sec6_or_extension/results/robustness_scenarios.csv",
+      "sha256": "b59feb3fe2142aaf683c1e59c2051e42693ce2b937debc90e5a55b4a7d6aac8b"
+    },
+    {
+      "original_path": "README.md",
+      "submission_path": "shared/REPRODUCTION_ORIGINAL.md",
+      "sha256": "aa06eabe4b49431a83a4f2829d2f57b39fca72d20591aa5ee76dffe48c081615"
+    },
+    {
+      "original_path": "baseline_models.py",
+      "submission_path": "sec2_hm_ols_lasso/code/baseline_models.py",
+      "sha256": "3760b77355d8379bbdc327057d042d80d14aea9f4e4296063e778a61c8404423"
+    },
+    {
+      "original_path": "lasso_models.py",
+      "submission_path": "sec2_hm_ols_lasso/code/lasso_models.py",
+      "sha256": "24cb5403088c3f1bb1d176f2a8feb39b4861f8128c155a31df6652f7eade10ed"
+    },
+    {
+      "original_path": "model_input_policy.py",
+      "submission_path": "shared/model_input_policy.py",
+      "sha256": "6d94f1ba9b423585ad9aa3aced6548e7fd481b79e50c3dd38a53013fa3714b6b"
+    },
+    {
+      "original_path": "prepare_section5_predictions.py",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/code/prepare_section5_predictions.py",
+      "sha256": "1c0f7c279567d7ce04df9e51473d1b1405f0c869bdf0bf6f143b6fc412a5fe4f"
+    },
+    {
+      "original_path": "replay_rf_trial.py",
+      "submission_path": "sec3_random_forest/code/replay_rf_trial.py",
+      "sha256": "f48288dba18bb16f1f833cadb38ece400f3e65a593f220705aec629576e1316f"
+    },
+    {
+      "original_path": "replay_xgb_trial.py",
+      "submission_path": "sec4_xgboost/code/replay_xgb_trial.py",
+      "sha256": "b2b25f31f18fa588fb9e8fae659b20016837e719b1b360bcab4bd8bd84eb92f0"
+    },
+    {
+      "original_path": "requirements-baselines.txt",
+      "submission_path": "shared/requirements-baselines.txt",
+      "sha256": "1300e101effd3c06ea680e06363ead1ad39f4edb609c4ef1419d9fd7bd468f73"
+    },
+    {
+      "original_path": "requirements-section5.txt",
+      "submission_path": "shared/requirements-section5.txt",
+      "sha256": "453591b7d0a24578c95a04f16a3a0159b03f3e9a10c5845e3ee16e6b96483786"
+    },
+    {
+      "original_path": "requirements-trees.txt",
+      "submission_path": "shared/requirements-trees.txt",
+      "sha256": "af7df63b96410dbfc05fe4fd1b6c7fef725848de1cf4c8a565b5d886441506e1"
+    },
+    {
+      "original_path": "rf_search_fast.py",
+      "submission_path": "sec3_random_forest/code/rf_search_fast.py",
+      "sha256": "45759343a1d88bdc6ee68ec678e04267622283576fe351069ec0e66c26fa678f"
+    },
+    {
+      "original_path": "section2_results/analysis.md",
+      "submission_path": "sec2_hm_ols_lasso/results/analysis.md",
+      "sha256": "e750a49881e961891374c42fcebc6e5395351628a6cf201fc35e1f959a088233"
+    },
+    {
+      "original_path": "section2_results/figures/01_validation_coverage.png",
+      "submission_path": "sec2_hm_ols_lasso/results/figures/01_validation_coverage.png",
+      "sha256": "c1c283e3f50552e5489e014ff152f3e300ccb2dc9245d1baa1f2e89c8b274dbf"
+    },
+    {
+      "original_path": "section2_results/figures/02_model_comparison.png",
+      "submission_path": "sec2_hm_ols_lasso/results/figures/02_model_comparison.png",
+      "sha256": "8743e1a8a203b9536f47cc6631afcd7e1bd6c9c3ddfbbb1e369cfbe7d9a829ec"
+    },
+    {
+      "original_path": "section2_results/figures/03_fold_stability.png",
+      "submission_path": "sec2_hm_ols_lasso/results/figures/03_fold_stability.png",
+      "sha256": "7f663e105c043c5bd95414ef8b7ef0525585078bd5b75af5e6031df407d5cda7"
+    },
+    {
+      "original_path": "section2_results/figures/04_regularization.png",
+      "submission_path": "sec2_hm_ols_lasso/results/figures/04_regularization.png",
+      "sha256": "19c340202049eb05937519198b6157a3a2cac651533ecaf1cb4bbdcc6a810cfb"
+    },
+    {
+      "original_path": "section2_results/figures/05_error_breakdowns.png",
+      "submission_path": "sec2_hm_ols_lasso/results/figures/05_error_breakdowns.png",
+      "sha256": "ad6391e7e2d8bea9960255644ce0851fcc546d97ff798991ade3ad1f6c1e5536"
+    },
+    {
+      "original_path": "section2_results/figures/06_forecast_example.png",
+      "submission_path": "sec2_hm_ols_lasso/results/figures/06_forecast_example.png",
+      "sha256": "ce26c0ddc309f81b4aaa2bf0cb068ac7bc4ae171d4e1ab907ceaa783c008970c"
+    },
+    {
+      "original_path": "section2_results/high_volume_errors.csv",
+      "submission_path": "sec2_hm_ols_lasso/results/high_volume_errors.csv",
+      "sha256": "adec929abcfba0a7e8d42f5be0de977f8c0f3b4693bab1c20f983b04e855adc2"
+    },
+    {
+      "original_path": "section2_results/lasso_numeric_selection_stability.csv",
+      "submission_path": "sec2_hm_ols_lasso/results/lasso_numeric_selection_stability.csv",
+      "sha256": "4ce553c7f207179ed028d39f1ed34e3e9eb23c360b19a6c04b86c06e2791c72f"
+    },
+    {
+      "original_path": "section2_results/lasso_selection_by_fold.csv",
+      "submission_path": "sec2_hm_ols_lasso/results/lasso_selection_by_fold.csv",
+      "sha256": "621bbcb9f33b776731c0e49112edd76aa5492c15507ddd70faf959b574534370"
+    },
+    {
+      "original_path": "section2_results/model_comparison_equal_fold.csv",
+      "submission_path": "sec2_hm_ols_lasso/results/model_comparison_equal_fold.csv",
+      "sha256": "035fc085acd6ce07c11c85d264b6e3a819dfde1d8c49aad1561131cdc32dc07b"
+    },
+    {
+      "original_path": "section2_results/pooled_error_breakdowns.csv",
+      "submission_path": "sec2_hm_ols_lasso/results/pooled_error_breakdowns.csv",
+      "sha256": "5956d53826985c3c03fc6d3560ab1c91fedbfa85a93b5995e56ad68ace41e462"
+    },
+    {
+      "original_path": "section2_results/recorded_timing.csv",
+      "submission_path": "sec2_hm_ols_lasso/results/recorded_timing.csv",
+      "sha256": "de9c3f6597dcb49801004083143bccf9c9d5aa6681815592bf8368daf3c67a19"
+    },
+    {
+      "original_path": "section2_results/supplementary/README.md",
+      "submission_path": "sec2_hm_ols_lasso/results/supplementary/README.md",
+      "sha256": "a6b025637774f9e7db18e6e5245021811432d52f1f3bd3f119c2dd6c777faea1"
+    },
+    {
+      "original_path": "section2_results/supplementary/a6_ols_training_amount.csv",
+      "submission_path": "sec2_hm_ols_lasso/results/supplementary/a6_ols_training_amount.csv",
+      "sha256": "9145efff4889c13c02cc90f522be15ee119a7033fc230938fd73715ea7dc88e6"
+    },
+    {
+      "original_path": "section2_results/supplementary/a6_pdf_gaps.py",
+      "submission_path": "sec2_hm_ols_lasso/results/supplementary/a6_pdf_gaps.py",
+      "sha256": "530e46e4c5ec14d3b382c10db62d22aebf13f5a5f9333201394bab9c5dcc3da8"
+    },
+    {
+      "original_path": "section2_results/supplementary/a6_peak_memory.csv",
+      "submission_path": "sec2_hm_ols_lasso/results/supplementary/a6_peak_memory.csv",
+      "sha256": "9099d236091bc8d470b62fc171434977cc79378f77fea21f28ce1db9dd5436ff"
+    },
+    {
+      "original_path": "section2_results/validation/baselines/error_breakdowns.csv",
+      "submission_path": "sec2_hm_ols_lasso/results/validation/baselines/error_breakdowns.csv",
+      "sha256": "b1f69f0f068f4b99e15d6581194cacf36aef56797b231f1562fbef30300af439"
+    },
+    {
+      "original_path": "section2_results/validation/baselines/metrics.csv",
+      "submission_path": "sec2_hm_ols_lasso/results/validation/baselines/metrics.csv",
+      "sha256": "ecc2e3ae055b6b7322604a8888704444e4573ce7d70d98e6ac07ab20efd8ab91"
+    },
+    {
+      "original_path": "section2_results/validation/baselines/run_config.json",
+      "submission_path": "sec2_hm_ols_lasso/results/validation/baselines/run_config.json",
+      "sha256": "36e2c3d6cc8c0e5a8285a28c7a39a10133bb89b3a12e33843f99f81de6a89231"
+    },
+    {
+      "original_path": "section2_results/validation/lasso/alpha_validation_metrics.csv",
+      "submission_path": "sec2_hm_ols_lasso/results/validation/lasso/alpha_validation_metrics.csv",
+      "sha256": "48e372c4588407da1b5ac940db23e407a81169d4e0e0c576fce6429135b7433d"
+    },
+    {
+      "original_path": "section2_results/validation/lasso/error_breakdowns.csv",
+      "submission_path": "sec2_hm_ols_lasso/results/validation/lasso/error_breakdowns.csv",
+      "sha256": "02f0fb2e4704c0ead9755538bbc83d55a5db06b51dc259742c35283b792d8947"
+    },
+    {
+      "original_path": "section2_results/validation/lasso/run_config.json",
+      "submission_path": "sec2_hm_ols_lasso/results/validation/lasso/run_config.json",
+      "sha256": "911678b96e6951fb0994e25dc7a2ae5cfbd935feccd9c9b6247d1b678c131d8f"
+    },
+    {
+      "original_path": "section2_results/validation/lasso/section2_fold_metrics.csv",
+      "submission_path": "sec2_hm_ols_lasso/results/validation/lasso/section2_fold_metrics.csv",
+      "sha256": "53f45edcbcf0d045e7efc32c7e2c967abd470aa0bee67f7090c14df74a72c7e6"
+    },
+    {
+      "original_path": "section2_results/validation/lasso/section2_summary.csv",
+      "submission_path": "sec2_hm_ols_lasso/results/validation/lasso/section2_summary.csv",
+      "sha256": "37110358ea1ea35ee3e331340fba1ca05ee32b7a1b0628413f0e048a0773a7d7"
+    },
+    {
+      "original_path": "section2_results/validation/lasso/selected_alphas.csv",
+      "submission_path": "sec2_hm_ols_lasso/results/validation/lasso/selected_alphas.csv",
+      "sha256": "2fd27af2e97154ec8062408a57e53537c5c0119aa1bff8a7e3471d4fab2c8f79"
+    },
+    {
+      "original_path": "section2_results/validation/lasso/selected_lasso_metrics.csv",
+      "submission_path": "sec2_hm_ols_lasso/results/validation/lasso/selected_lasso_metrics.csv",
+      "sha256": "52f260a820be710026df112e0542979463ee8daa7030f602e619d71931fea43b"
+    },
+    {
+      "original_path": "section2_results/validation_coverage.csv",
+      "submission_path": "sec2_hm_ols_lasso/results/validation_coverage.csv",
+      "sha256": "f184cdb3b2e7b453e59f6c7ef21cb2183b5a284c2b91d7050d8a8419614ef918"
+    },
+    {
+      "original_path": "section5/README.md",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/documentation/README.md",
+      "sha256": "16fd2eecd4db80c68076a9e27246ac027f12690aaea7ec0c5a7446aa7dc63646"
+    },
+    {
+      "original_path": "section5/prediction_manifest.example.json",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/documentation/prediction_manifest.example.json",
+      "sha256": "102c2d7ed6ce5ed13e890aa7077c3ad131dddf44c9effc961ee8206d505d0e33"
+    },
+    {
+      "original_path": "section5_evaluation.py",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/code/section5_evaluation.py",
+      "sha256": "324c8d28bb877d8612f54c00cf66f6056e10b5e5a9d56042465110ca2d0bcfcd"
+    },
+    {
+      "original_path": "section5_final_evaluation.py",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/code/section5_final_evaluation.py",
+      "sha256": "108e951154f74d6f3de5cc360633c35ec0fc4aa122210e4cd8f44312d9c2be63"
+    },
+    {
+      "original_path": "section5_final_summary.py",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/code/section5_final_summary.py",
+      "sha256": "d46d939850671350f6bd5ea888324e0e572ce6ddfc218a2971d205987fd4ffde"
+    },
+    {
+      "original_path": "section5_memory_benchmark.py",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/code/section5_memory_benchmark.py",
+      "sha256": "76210e27b89dcf21c9dd13aa07632313dc639c4094697378f43b505cd0d874e7"
+    },
+    {
+      "original_path": "section5_results/ablation/fold_comparisons.csv",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/ablation/fold_comparisons.csv",
+      "sha256": "647317cbda2301a3575eea4c99cdc11149a99aeca2017d91acad4dc74b3e5aed"
+    },
+    {
+      "original_path": "section5_results/ablation/run_config.json",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/ablation/run_config.json",
+      "sha256": "37a45203ced3f870d471dc4254f50986094b414424bdd460bb9287f4956f9b6f"
+    },
+    {
+      "original_path": "section5_results/ablation/summary.csv",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/ablation/summary.csv",
+      "sha256": "e602040141df14e9a2834606cc7b88e593968e00201fc3fad4a9d90324f7e9f8"
+    },
+    {
+      "original_path": "section5_results/analysis.md",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/analysis.md",
+      "sha256": "23b7b56f3ab603e46806f218eef6943625a511353770623921b620041d6c01ec"
+    },
+    {
+      "original_path": "section5_results/evaluation_final_2024/annual_metrics.csv",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_final_2024/annual_metrics.csv",
+      "sha256": "5bbd469251e138f3baef1951d303cbf7227ca8572d3a84f5a8efac9065f08baa"
+    },
+    {
+      "original_path": "section5_results/evaluation_final_2024/audit.json",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_final_2024/audit.json",
+      "sha256": "45c92ee7373b31760cffeae4c15147b6e3f85b84110db44aa10a1621b92a762a"
+    },
+    {
+      "original_path": "section5_results/evaluation_final_2024/coverage.csv",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_final_2024/coverage.csv",
+      "sha256": "cea4ae58082020db043eb790e2f5289b47c92096b20b5594083beb278391324b"
+    },
+    {
+      "original_path": "section5_results/evaluation_final_2024/final_2024_group_errors.png",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_final_2024/final_2024_group_errors.png",
+      "sha256": "39a9a689c0e2b663ec999c04203aea216137ff5b563129d15d8e027980f6c8c1"
+    },
+    {
+      "original_path": "section5_results/evaluation_final_2024/group_errors.csv",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_final_2024/group_errors.csv",
+      "sha256": "dc02e89667a49fa6f6496acb4a152207cb47f212ff2ed3e6ff1aa34d2b044454"
+    },
+    {
+      "original_path": "section5_results/evaluation_final_2024/monthly_mae.png",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_final_2024/monthly_mae.png",
+      "sha256": "4c068c92dac24975447e9f5e8c8f88665dbe06fac37b510cf184cf1dec2fcbc8"
+    },
+    {
+      "original_path": "section5_results/evaluation_final_2024/monthly_winners.csv",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_final_2024/monthly_winners.csv",
+      "sha256": "a65de7467420342aa78cab298b2dd7170545e815681e5c3102074c67bf46e9bc"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/aligned_equal_fold.csv",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/aligned_equal_fold.csv",
+      "sha256": "3660872998bc4abe0669263ecd0ee84e8b35e0c338e80cbbc9ede144db0fedde"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/aligned_fold_metrics.csv",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/aligned_fold_metrics.csv",
+      "sha256": "153ffebf64e7959bef644a02d0b0379811664b0d34dd6c0ab57ab46f32e0cb2a"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/aligned_group_errors.png",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/aligned_group_errors.png",
+      "sha256": "ad62a75f389b5e461a233d08ab1550f387b9db0e94255b18eeed09c91f39d5f4"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/aligned_group_folds.csv",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/aligned_group_folds.csv",
+      "sha256": "9411a74a228a2e3c69140fe9e56e5f02a004464a9d3e34b21735a192b1a10d82"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/aligned_group_pooled.csv",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/aligned_group_pooled.csv",
+      "sha256": "a3a857a4275cf2b796e386675fdad4ab81f5ca7e91d72850fc9d1eba5f78e2d2"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/aligned_model_comparison.png",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/aligned_model_comparison.png",
+      "sha256": "38a8ff3ea47036d5cd7e36b4dcd1916eb38a007ee2f68fd8eac192454f01abab"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/aligned_monthly_mae.png",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/aligned_monthly_mae.png",
+      "sha256": "d52a79e334fe1b18fd31104fe33d23f72ad93197f2e2c121d10c9e1e4e99ceea"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/aligned_overall_pooled.csv",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/aligned_overall_pooled.csv",
+      "sha256": "d7e939c8c4c5464d45d5f5ba8b39b66fbaaf2a5bebf071240a329846ca75ed0e"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/alignment_coverage.csv",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/alignment_coverage.csv",
+      "sha256": "8573c73dabe4b24a8203fabb5e1d8748b48af1b0f466b2060d2f390f9d8e0534"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/analysis.md",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/analysis.md",
+      "sha256": "4b1d8692edb861c98fcc79c46843bddd0f911f6dc21d3096cebcc324fc525010"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/fhvhv_rf_replay_config.json",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/fhvhv_rf_replay_config.json",
+      "sha256": "dd697b2da768c7d86f4bb3c365d014c9f2f1ec558a121ba5e085b207fa12b4cb"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/fhvhv_rf_replay_metrics.csv",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/fhvhv_rf_replay_metrics.csv",
+      "sha256": "e3ab54607c632f067e859d494690047975c7cd6daa392991e73812de5644eac2"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/fixed_forecast_example.csv",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/fixed_forecast_example.csv",
+      "sha256": "3a8cc0d22a38956bfb4177c904c2950fe16b3fed4e84ba7d9a6f9c7bc6710d05"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/fixed_forecast_example.png",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/fixed_forecast_example.png",
+      "sha256": "066528189ac8268b2df36b818d5fd200419b584f67d3f1420eda6d47c0f8eef3"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/manhattan_evening.png",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/manhattan_evening.png",
+      "sha256": "58cb49bac155d6ee7c4b864b828fc507ab13b7689ea1c8e45d6596dd2722f3dc"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/manhattan_evening_pooled.csv",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/manhattan_evening_pooled.csv",
+      "sha256": "2958401d8c56428034f5b7315464681f77435fea8a53ec059755072d7e1fdd4c"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/prediction_sources.json",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/prediction_sources.json",
+      "sha256": "1cf8ae762467f7b9645ab94453780f18870b77d962f8c9dffdaf7bb6afc6f224"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/prediction_vs_published.csv",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/prediction_vs_published.csv",
+      "sha256": "55e5c28095c8b8517fca6c3d7c2ee81f6cab2989236b7da43754e3535dc87b41"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/published_equal_fold.csv",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/published_equal_fold.csv",
+      "sha256": "de11c247c5785a74595dc8622187008c9cec3d390aebc1ea222fcf9f43f6bc3d"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/published_fold_metrics.csv",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/published_fold_metrics.csv",
+      "sha256": "022f13a1b9e0d01d2d408c2723a59c4df8d09acc46af6771bd105a8bf054093d"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/published_linear_group_errors.csv",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/published_linear_group_errors.csv",
+      "sha256": "aa15199585f093467a5593e781150c9026d4e45994a9b90d5d6babead376d8ef"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/published_linear_group_errors.png",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/published_linear_group_errors.png",
+      "sha256": "e042687ff2fdd6dbc3384941782c0739585b0afb443c472f5588657289835b1a"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/published_metadata_audit.csv",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/published_metadata_audit.csv",
+      "sha256": "8af32c77bcb02b8622e68c1e3eda03d5f6056a97ab86177f9637a30cb3817eff"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/published_model_comparison.png",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/published_model_comparison.png",
+      "sha256": "9da3940de1950fad1c1a7c3c3129dd00ccab5351228325598ffe1cffe18b97aa"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/published_monthly_mae.png",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/published_monthly_mae.png",
+      "sha256": "34eb1358a28474ab76a2b7be64feb2f9906ddc1e4e3057ebda3e2de0abaf2ce5"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/run_config.json",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/run_config.json",
+      "sha256": "6feadb70eaaddaa660f8006e53f6a7f34e899bf4253f4203c97d9f14ac133108"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/xgboost_variants_equal_fold.csv",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/xgboost_variants_equal_fold.csv",
+      "sha256": "951d67bcac134759def93bfd545700d338db4363d36cb43cb01c0252d8062c8d"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/yellow_rf_replay_config.json",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/yellow_rf_replay_config.json",
+      "sha256": "89582020bf50d35d97232341f62caace836033de9f3179ac0ca5b60dea37929b"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/yellow_rf_replay_metrics.csv",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/yellow_rf_replay_metrics.csv",
+      "sha256": "31c2c6bea0e6ca9f98e4f6bf6c44d75e6781f9014bf67c2661a0614c7155adb1"
+    },
+    {
+      "original_path": "section5_results/evaluation_validation/zone_busy_thresholds.csv",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/evaluation_validation/zone_busy_thresholds.csv",
+      "sha256": "206faf8f9bfbb014db441ec06760a614987d0c36b6f90a3d64c3514f90ed4bc5"
+    },
+    {
+      "original_path": "section5_results/figures/cross_service_effect.png",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/figures/cross_service_effect.png",
+      "sha256": "32e867ad281b29d7d8b3e495ac3c3bbd4984166de181b9838d75944426db74c2"
+    },
+    {
+      "original_path": "section5_results/figures/dropoff_ablation_and_tuning.png",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/figures/dropoff_ablation_and_tuning.png",
+      "sha256": "b57e215c8e01bc909a105e5b8adea78636fee56ade16c5c6768d6c6c76de5ea8"
+    },
+    {
+      "original_path": "section5_results/figures/dropoff_removal.png",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/figures/dropoff_removal.png",
+      "sha256": "12296a2e68eb4eae25505785a6705a5ce93bbf9640a97a45f3fdf73a4ae47fc5"
+    },
+    {
+      "original_path": "section5_results/figures/matched_history.png",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/figures/matched_history.png",
+      "sha256": "0487ef9eb6a261179d57e62e1a424448beae9502f8c1bab3d561cccdbc8a53b9"
+    },
+    {
+      "original_path": "section5_results/figures/sample_size_control.png",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/figures/sample_size_control.png",
+      "sha256": "63837918e6ad6410bafe55d176f98f21d1bb90d43c6d13cc949a3b658a7dce2f"
+    },
+    {
+      "original_path": "section5_results/figures/section5_experiment_overview.png",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/figures/section5_experiment_overview.png",
+      "sha256": "e722dca26741ac88ac87f4a0918df0888f41c0fde7daed24e7002a7aee95066b"
+    },
+    {
+      "original_path": "section5_results/figures/training_history_tradeoff.png",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/figures/training_history_tradeoff.png",
+      "sha256": "8537daa1b93b607c2cf629fb0a4647aacf70f1a682cba0879ba966c687d651a7"
+    },
+    {
+      "original_path": "section5_results/final_2024/coverage_2024.csv",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/final_2024/coverage_2024.csv",
+      "sha256": "cea4ae58082020db043eb790e2f5289b47c92096b20b5594083beb278391324b"
+    },
+    {
+      "original_path": "section5_results/final_2024/error_breakdowns_2024.csv",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/final_2024/error_breakdowns_2024.csv",
+      "sha256": "03d9c071a55a980a3b6cd142496114f3c79084e77443231057f862523674e66a"
+    },
+    {
+      "original_path": "section5_results/final_2024/metrics_2024.csv",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/final_2024/metrics_2024.csv",
+      "sha256": "c7bcb29a72e84ab442cbed49b33a989e0f614e17d9fb185432a3919252c3849f"
+    },
+    {
+      "original_path": "section5_results/final_2024/model_comparison_2024.png",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/final_2024/model_comparison_2024.png",
+      "sha256": "7cd62d22d2565a3133ebca10ecc46ccf43160eefb9a3c1b0586e696970fb17a7"
+    },
+    {
+      "original_path": "section5_results/final_2024/report_draft.md",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/final_2024/report_draft.md",
+      "sha256": "e8d50170217b68e1e4e8e473b14ee9fa9ee068ff2fc81f09cc6327521b3b6a9a"
+    },
+    {
+      "original_path": "section5_results/final_2024/run_config.json",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/final_2024/run_config.json",
+      "sha256": "16fb8e03567017f72551217d180606688220f58ebc056f767671276380e1d5a3"
+    },
+    {
+      "original_path": "section5_results/final_2024/verification.json",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/final_2024/verification.json",
+      "sha256": "a5209221cb9a9b58c04dfcd651ac94569ca1cef68b5dbd596a1f61f5e5015258"
+    },
+    {
+      "original_path": "section5_results/full/fold_comparisons.csv",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/full/fold_comparisons.csv",
+      "sha256": "743b681a0f5329edcc695b28fa32429359101d5b82cf62bc68fb48e851e8d733"
+    },
+    {
+      "original_path": "section5_results/full/run_config.json",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/full/run_config.json",
+      "sha256": "8c41beae2d707ec5f683022d84e1276ce73bcf8b1ea50465f976d6905de17397"
+    },
+    {
+      "original_path": "section5_results/full/summary.csv",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/full/summary.csv",
+      "sha256": "23b5daee46de4b742d4250bf56e955c5a6a9527d1ddc6700598f2bccf2fbc3b6"
+    },
+    {
+      "original_path": "section5_results/matched_history/fold_comparisons.csv",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/matched_history/fold_comparisons.csv",
+      "sha256": "3f8d4ea0efb1bb000fc74b4c29a87290624d9210e36602b4b6241ba3e150f8cc"
+    },
+    {
+      "original_path": "section5_results/matched_history/run_config.json",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/matched_history/run_config.json",
+      "sha256": "ab03994961627470d1d30a0f70b1ac4e99570e664ae1d6379ca5071d5f4e9e20"
+    },
+    {
+      "original_path": "section5_results/matched_history/summary.csv",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/matched_history/summary.csv",
+      "sha256": "9eb360b6096340b40aaaeaa71f3e0c826d439184269a5c33aa00fbde5667b2f9"
+    },
+    {
+      "original_path": "section5_results/published_equal_fold.csv",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/published_equal_fold.csv",
+      "sha256": "de11c247c5785a74595dc8622187008c9cec3d390aebc1ea222fcf9f43f6bc3d"
+    },
+    {
+      "original_path": "section5_results/published_fold_metrics.csv",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/published_fold_metrics.csv",
+      "sha256": "022f13a1b9e0d01d2d408c2723a59c4df8d09acc46af6771bd105a8bf054093d"
+    },
+    {
+      "original_path": "section5_results/published_linear_group_errors.csv",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/published_linear_group_errors.csv",
+      "sha256": "aa15199585f093467a5593e781150c9026d4e45994a9b90d5d6babead376d8ef"
+    },
+    {
+      "original_path": "section5_results/published_linear_group_errors.png",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/published_linear_group_errors.png",
+      "sha256": "e042687ff2fdd6dbc3384941782c0739585b0afb443c472f5588657289835b1a"
+    },
+    {
+      "original_path": "section5_results/published_metadata_audit.csv",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/published_metadata_audit.csv",
+      "sha256": "8af32c77bcb02b8622e68c1e3eda03d5f6056a97ab86177f9637a30cb3817eff"
+    },
+    {
+      "original_path": "section5_results/published_model_comparison.png",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/published_model_comparison.png",
+      "sha256": "9da3940de1950fad1c1a7c3c3129dd00ccab5351228325598ffe1cffe18b97aa"
+    },
+    {
+      "original_path": "section5_results/published_monthly_mae.png",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/published_monthly_mae.png",
+      "sha256": "34eb1358a28474ab76a2b7be64feb2f9906ddc1e4e3057ebda3e2de0abaf2ce5"
+    },
+    {
+      "original_path": "section5_results/run_config.json",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/run_config.json",
+      "sha256": "ac491c215e32a79be26620812302c4f15de28c3c65a669947f140e0078f550de"
+    },
+    {
+      "original_path": "section5_results/sample_size/fold_comparisons.csv",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/sample_size/fold_comparisons.csv",
+      "sha256": "b8c19b44310e4f3e7846fad8377e3fdcbf0fb2ed5791da7b539136dc2d22bba2"
+    },
+    {
+      "original_path": "section5_results/sample_size/peak_fit_memory.csv",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/sample_size/peak_fit_memory.csv",
+      "sha256": "8d5ae76705b7a1b67bedfc15160a76e539ce950f9f71fac787cdc312b8ea4e88"
+    },
+    {
+      "original_path": "section5_results/sample_size/run_config.json",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/sample_size/run_config.json",
+      "sha256": "b0c84dd6c2db12cef076053300f35df024621f94868944a417fc83f4d802e169"
+    },
+    {
+      "original_path": "section5_results/sample_size/summary.csv",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/sample_size/summary.csv",
+      "sha256": "d55b9882e83a4a8292bfd311887c3d050154f7d41a59c7f32cff6878ffaa495c"
+    },
+    {
+      "original_path": "section5_results/tuned_dropoffs/fold_comparisons.csv",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/tuned_dropoffs/fold_comparisons.csv",
+      "sha256": "4fe3ee9ecdb5edcc1275a92522ece723891d78c053f7e467000e0278d4734dd4"
+    },
+    {
+      "original_path": "section5_results/tuned_dropoffs/run_config.json",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/tuned_dropoffs/run_config.json",
+      "sha256": "218fc9be9ff6011f6cce5178bc4dbe685601064e3baa42442ac3f60f6e525c47"
+    },
+    {
+      "original_path": "section5_results/tuned_dropoffs/summary.csv",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/results/tuned_dropoffs/summary.csv",
+      "sha256": "6ef3c9409b44a203068a82fa963b2818363406b7cdf0ec73fb59dfd3ca0b96d2"
+    },
+    {
+      "original_path": "section5_results/xgboost_variants_equal_fold.csv",
+      "submission_path": "sec5_evaluation/Yuetong_Lin_comparison/results/xgboost_variants_equal_fold.csv",
+      "sha256": "951d67bcac134759def93bfd545700d338db4363d36cb43cb01c0252d8062c8d"
+    },
+    {
+      "original_path": "section5_training_experiments.py",
+      "submission_path": "sec5_evaluation/Xin_Yu_experiments/code/section5_training_experiments.py",
+      "sha256": "fd0861cc4ec4585bbe0a485d9dc8ebb42ea54bd5585b188b866f447cfb96055d"
+    },
+    {
+      "original_path": "section5_validation_handoff/README.md",
+      "submission_path": "shared/validation_handoff/README.md",
+      "sha256": "5439c285e979bbba337d1711667475717aa574a4dc16b3209c77a9e4e72af58f"
+    },
+    {
+      "original_path": "section5_validation_handoff/features_v2.zip",
+      "submission_path": "shared/validation_handoff/features_v2.zip",
+      "sha256": "e3c3fafb75bf0e3f1f7ff48d35b2a08e3d942b91f442a75fd9745e85062f073e"
+    },
+    {
+      "original_path": "section5_validation_handoff/section2_validation_predictions.zip",
+      "submission_path": "shared/validation_handoff/section2_validation_predictions.zip",
+      "sha256": "e6faa57ef0d8b4c14aa527a631f5e5a2d8bae403951a8fd984000bd8fe1ecd89"
+    },
+    {
+      "original_path": "section5_validation_handoff/validation_predictions.zip",
+      "submission_path": "shared/validation_handoff/validation_predictions.zip",
+      "sha256": "4277e87d27b30ae6ad835c4cbb7c192ae9a6635b9d617ad31a968f85c5b13a97"
+    },
+    {
+      "original_path": "sections_3_4_results/random_forest_tuning/all_candidate_fold_metrics.csv",
+      "submission_path": "sec3_random_forest/results/random_forest_tuning/all_candidate_fold_metrics.csv",
+      "sha256": "1cde3eaaae2c34572f2bd925a833cf4f0abbcb9d440deda96484b203bcadd453"
+    },
+    {
+      "original_path": "sections_3_4_results/random_forest_tuning/feature_importance.csv",
+      "submission_path": "sec3_random_forest/results/random_forest_tuning/feature_importance.csv",
+      "sha256": "54e9d318f96bb7769893f1e80279f2f2b46b7e2221304d9de9b650c4602073a4"
+    },
+    {
+      "original_path": "sections_3_4_results/random_forest_tuning/metrics.csv",
+      "submission_path": "sec3_random_forest/results/random_forest_tuning/metrics.csv",
+      "sha256": "e945dc2a27e7eccb4d162b60aee73e8ce9ef078923bd8c5ca79b83ddb44ccd91"
+    },
+    {
+      "original_path": "sections_3_4_results/random_forest_tuning/run_config.json",
+      "submission_path": "sec3_random_forest/results/random_forest_tuning/run_config.json",
+      "sha256": "230dbfb09de88db3d1a010e1024149663fcccbb8b658f45343f60de33f70126c"
+    },
+    {
+      "original_path": "sections_3_4_results/random_forest_tuning/selected_params.csv",
+      "submission_path": "sec3_random_forest/results/random_forest_tuning/selected_params.csv",
+      "sha256": "f9cff70d1773523f2f683f57563f40856ed78b276ed4a573a40224575be85012"
+    },
+    {
+      "original_path": "sections_3_4_results/random_forest_tuning/tree_curve.csv",
+      "submission_path": "sec3_random_forest/results/random_forest_tuning/tree_curve.csv",
+      "sha256": "997a44a18660cebb2316f3f6601e2312c5eef5c4ce604df24abfe4304df50618"
+    },
+    {
+      "original_path": "sections_3_4_results/random_forest_tuning/trials.csv",
+      "submission_path": "sec3_random_forest/results/random_forest_tuning/trials.csv",
+      "sha256": "326e9f0213e3c9fb711420932afb2b94c5fd2545c8a81d5f913d15e9296ee800"
+    },
+    {
+      "original_path": "sections_3_4_results/untuned/fold_costs.csv",
+      "submission_path": "shared/untuned_tree_results/fold_costs.csv",
+      "sha256": "4acc5c40832b2ced49f726b48d8c49f5a987c29c8c4cfb718e2c01dc89c5945a"
+    },
+    {
+      "original_path": "sections_3_4_results/untuned/metrics.csv",
+      "submission_path": "shared/untuned_tree_results/metrics.csv",
+      "sha256": "9dfa787e36fbb5b321060dbaa93c839880033484c46240167ad8a3c839087869"
+    },
+    {
+      "original_path": "sections_3_4_results/untuned/run_config.json",
+      "submission_path": "shared/untuned_tree_results/run_config.json",
+      "sha256": "36689076661c371541cfec9e09fb7adf752ebc62161521be9f3c0a74bd364944"
+    },
+    {
+      "original_path": "sections_3_4_results/xgboost_tuning/all_candidate_fold_metrics.csv",
+      "submission_path": "sec4_xgboost/results/xgboost_tuning/all_candidate_fold_metrics.csv",
+      "sha256": "65648ff0963b4e97bf6046c1379551f30a72efdf9600d7803fb175ead512910c"
+    },
+    {
+      "original_path": "sections_3_4_results/xgboost_tuning/feature_importance.csv",
+      "submission_path": "sec4_xgboost/results/xgboost_tuning/feature_importance.csv",
+      "sha256": "7414ac84e69ebcc121e446ad4347fe67ed28a81df3ba35eb087f9f34501af310"
+    },
+    {
+      "original_path": "sections_3_4_results/xgboost_tuning/fold_costs.csv",
+      "submission_path": "sec4_xgboost/results/xgboost_tuning/fold_costs.csv",
+      "sha256": "2b802e62444d23c61c4bb4f0c66abd8ecc32a29f6982e4c595438103ee379a44"
+    },
+    {
+      "original_path": "sections_3_4_results/xgboost_tuning/metrics.csv",
+      "submission_path": "sec4_xgboost/results/xgboost_tuning/metrics.csv",
+      "sha256": "8538f33d10bf493e3113fd0e2f5c65f56b7402558f05643601f3d705c34fbb91"
+    },
+    {
+      "original_path": "sections_3_4_results/xgboost_tuning/run_config.json",
+      "submission_path": "sec4_xgboost/results/xgboost_tuning/run_config.json",
+      "sha256": "a5dcee0147668b5a1530394949cf1f560d96a03b8c798f76d21ce4bbc972b5fb"
+    },
+    {
+      "original_path": "sections_3_4_results/xgboost_tuning/thread_benchmarks.csv",
+      "submission_path": "sec4_xgboost/results/xgboost_tuning/thread_benchmarks.csv",
+      "sha256": "80669aa9f59507c8a597f255ac8ebc2df77a07303bbb5c86902e09ded18bcfd6"
+    },
+    {
+      "original_path": "sections_3_4_results/xgboost_tuning/trials.csv",
+      "submission_path": "sec4_xgboost/results/xgboost_tuning/trials.csv",
+      "sha256": "51c9809443c43f851816512043ecb0fbd34ba7c0113a26274a83500733353bf5"
+    },
+    {
+      "original_path": "submission_review/REVIEW.md",
+      "submission_path": "submission_review/REVIEW.md",
+      "sha256": "79e6d196edf739acfa3f6c2cb794b86d60493a86d50498aa8b88e9ea69bf3d73"
+    },
+    {
+      "original_path": "submission_review/report_patch.tex",
+      "submission_path": "submission_review/report_patch.tex",
+      "sha256": "46c92cffdd631c966120df2ddfe293d40a03dc13f0161cbc5d071d909584191f"
+    },
+    {
+      "original_path": "submission_review/tests.log",
+      "submission_path": "submission_review/tests.log",
+      "sha256": "ed6b997a3196a79b2c7256033ece99a56185ce298bb522ef804dfdd774da1f0e"
+    },
+    {
+      "original_path": "tests/test_baselines.py",
+      "submission_path": "shared/tests/test_baselines.py",
+      "sha256": "0e5a440ca7ff1e1445e5f44484d1f04e793f98ef1b897df1c36fabc1c483f513"
+    },
+    {
+      "original_path": "tests/test_input_policy.py",
+      "submission_path": "shared/tests/test_input_policy.py",
+      "sha256": "a0093fdfa0122f248cdd2d478018ebddd03cc8030d09eee903f7dc41488a78d8"
+    },
+    {
+      "original_path": "tests/test_lasso.py",
+      "submission_path": "shared/tests/test_lasso.py",
+      "sha256": "9b0f8b21d91dcb8d35b3a94cbae7ac0221f725ce5bbdfbd5aba65ad6ae471a1e"
+    },
+    {
+      "original_path": "tests/test_lasso_final.py",
+      "submission_path": "shared/tests/test_lasso_final.py",
+      "sha256": "4eae5742f6cc8c98127aa3a4b280747b7a827f82970640ff7b5c6265dabdc5ed"
+    },
+    {
+      "original_path": "tests/test_section5.py",
+      "submission_path": "shared/tests/test_section5.py",
+      "sha256": "a712e9e4e53f4a2c641b351098968fe7bce3df0ea6d2a46b0a3f0eee3065c377"
+    },
+    {
+      "original_path": "tests/test_section5_final_summary.py",
+      "submission_path": "shared/tests/test_section5_final_summary.py",
+      "sha256": "0399e6f210c43633584b9eb320f1feeaad980e82946e1eb5317dbef6b714c1ba"
+    },
+    {
+      "original_path": "tests/test_selection_integrity.py",
+      "submission_path": "shared/tests/test_selection_integrity.py",
+      "sha256": "a1e05e4cd872942761eca30784bcf56d790db1ed6da589f334b8e48a682125cd"
+    },
+    {
+      "original_path": "tools/build_submission.py",
+      "submission_path": "tools/build_submission.py",
+      "sha256": "5537203c23c69172cf2c6781b094783c18dc41d8861ad8316447f9262e12c9ca"
+    },
+    {
+      "original_path": "tree_models.py",
+      "submission_path": "shared/tree_models.py",
+      "sha256": "d8628e03d59a752e6fb718f0e2d0b4599d43d8d1fd6cb93a9d06f31309f5e70b"
+    },
+    {
+      "original_path": "xgboost_search.py",
+      "submission_path": "sec4_xgboost/code/xgboost_search.py",
+      "sha256": "c98e7dca8e9c39f0df07352d6b192fd624b6ba7a5c530c371f99a939ff95badd"
+    },
+    {
+      "original_path": "01_data_preparation.py",
+      "submission_path": "sec1_data_features/code/01_data_preparation.py",
+      "sha256": "85dc3409b7f415d9e7cb4a97c726bc7847457983dbf16ebfdf68fab8ff7b4f95"
+    },
+    {
+      "original_path": "02_feature_engineering.py",
+      "submission_path": "sec1_data_features/code/02_feature_engineering.py",
+      "sha256": "b0f569af0f436119d520868af481d25ca9be47f1a03e5604332a096f97f6ecfd"
+    }
+  ]
+}

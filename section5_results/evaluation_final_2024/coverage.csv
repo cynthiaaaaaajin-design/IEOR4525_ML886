@@ -1,3 +1,0 @@
-service,train_rows,test_rows,train_first_hour,train_last_hour,test_first_hour,test_last_hour,test_hours,test_zones
-yellow,2040091,2165542,2023-01-01 00:00:00,2023-12-31 23:00:00,2024-01-01 00:00:00,2024-12-31 23:00:00,8234,263
-fhvhv,2169224,2165542,2023-01-01 00:00:00,2023-12-31 23:00:00,2024-01-01 00:00:00,2024-12-31 23:00:00,8234,263
