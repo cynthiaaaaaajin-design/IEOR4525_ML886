@@ -1,4 +1,4 @@
-"""Build a contributor-organized hand-in without changing runnable source paths.
+"""Build a section-organized hand-in without changing runnable source paths.
 
 The archive includes a hash-checked workspace restorer. No training is performed.
 """
@@ -29,39 +29,48 @@ def destination(path):
     if s.startswith('submission_review/'):
         return Path('review') / path.relative_to('submission_review')
     if s.startswith('section2_results/'):
-        return Path('Yuxin_Jin_sec2/results') / path.relative_to('section2_results')
+        return Path('sec2_linear_models/results') / path.relative_to('section2_results')
     if name in ('baseline_models.py', 'lasso_models.py'):
-        return Path('Yuxin_Jin_sec2/code') / name
+        return Path('sec2_linear_models/code') / name
     if name.startswith(('03_', '04_', '05_')) and path.suffix == '.ipynb':
-        return Path('Yuxin_Jin_sec2/notebooks') / name
-    if name.startswith(('01_', '02_', '09_')) and path.suffix == '.ipynb':
-        return Path('Jinyun_Ye_sec1_sec3/notebooks') / name
+        return Path('sec2_linear_models/notebooks') / name
+    if name.startswith(('01_', '02_')) and path.suffix == '.ipynb':
+        return Path('sec1_data_features/notebooks') / name
+    if name.startswith('09_') and path.suffix == '.ipynb':
+        return Path('sec3_random_forest/notebooks') / name
     if name in ('rf_search_fast.py', 'replay_rf_trial.py'):
-        return Path('Jinyun_Ye_sec1_sec3/code') / name
+        return Path('sec3_random_forest/code') / name
     if s.startswith('sections_3_4_results/random_forest_tuning/'):
-        return Path('Jinyun_Ye_sec1_sec3/results/random_forest_tuning') / path.relative_to('sections_3_4_results/random_forest_tuning')
+        return Path('sec3_random_forest/results/random_forest_tuning') / path.relative_to('sections_3_4_results/random_forest_tuning')
     if s.startswith('OR_extension/'):
-        return Path('Hosung_Ahn_sec4_sec6/OR_extension') / path.relative_to('OR_extension')
+        relative = path.relative_to('OR_extension')
+        if relative.parts[0] == 'summary_tables':
+            return Path('sec6_or_extension/results') / Path(*relative.parts[1:])
+        return Path('sec6_or_extension/code' if path.suffix == '.py' else 'sec6_or_extension') / relative
+    if s.startswith('sections_3_4_results/untuned/'):
+        return Path('shared/untuned_tree_results') / path.relative_to('sections_3_4_results/untuned')
+    if name == '06_random_forest_and_xgboost_untuned.ipynb':
+        return Path('shared/notebooks') / name
     if s.startswith('sections_3_4_results/'):
-        return Path('Hosung_Ahn_sec4_sec6/results') / path.relative_to('sections_3_4_results')
+        return Path('sec4_xgboost/results') / path.relative_to('sections_3_4_results')
     if name.startswith(('06_', '07_')) and path.suffix == '.ipynb':
-        return Path('Hosung_Ahn_sec4_sec6/notebooks') / name
+        return Path('sec4_xgboost/notebooks') / name
     if name in ('xgboost_search.py', 'replay_xgb_trial.py'):
-        return Path('Hosung_Ahn_sec4_sec6/code') / name
+        return Path('sec4_xgboost/code') / name
     if name == '08_section5_model_comparison.ipynb':
-        return Path('Yuetong_Lin_sec5a/notebooks') / name
+        return Path('sec5_evaluation/Yuetong_Lin_comparison/notebooks') / name
     if name in ('section5_evaluation.py', 'section5_final_summary.py', 'prepare_section5_predictions.py'):
-        return Path('Yuetong_Lin_sec5a/code') / name
+        return Path('sec5_evaluation/Yuetong_Lin_comparison/code') / name
     if s.startswith('section5/'):
-        return Path('Yuetong_Lin_sec5a/documentation') / path.relative_to('section5')
+        return Path('sec5_evaluation/Yuetong_Lin_comparison/documentation') / path.relative_to('section5')
     if s.startswith('section5_results/'):
         relative = path.relative_to('section5_results')
         is_a = relative.parts[0].startswith(('evaluation_', 'published_', 'xgboost_variants')) or relative.as_posix() == 'run_config.json'
-        return Path('Yuetong_Lin_sec5a/results' if is_a else 'Xin_Yu_sec5b/results') / relative
+        return Path('sec5_evaluation/Yuetong_Lin_comparison/results' if is_a else 'sec5_evaluation/Xin_Yu_experiments/results') / relative
     if name == '08_section5_training_experiments.ipynb':
-        return Path('Xin_Yu_sec5b/notebooks') / name
+        return Path('sec5_evaluation/Xin_Yu_experiments/notebooks') / name
     if name in ('section5_training_experiments.py', 'section5_final_evaluation.py', 'section5_memory_benchmark.py'):
-        return Path('Xin_Yu_sec5b/code') / name
+        return Path('sec5_evaluation/Xin_Yu_experiments/code') / name
     if s.startswith('section5_validation_handoff/'):
         return Path('shared/validation_handoff') / path.relative_to('section5_validation_handoff')
     if s.startswith('tests/'):
@@ -112,19 +121,21 @@ if __name__ == '__main__':
 
 README = '''# ML886 submission candidate
 
-This is a contributor-organized review candidate, not a claim that the included PDF
+This is a section-organized review candidate, not a claim that the included PDF
 has been corrected. See review/REVIEW.md and review/report_patch.tex before handing in.
 The report snapshot is the 23-page PDF downloaded on December 13, 2026 at 17:29.
 Live source and the compiled preview were subsequently verified using the
-Columbia.edu Chrome profile; see review/REVIEW.md. The PDF snapshot is unchanged.
+Columbia.edu Chrome profile; see review/REVIEW.md. The PDF snapshot is unchanged. Only the scoring-equation line wrap was later
+changed in Overleaf; download its current PDF before handing in the report.
 
 | Folder | Scope |
 |---|---|
-| Jinyun_Ye_sec1_sec3 | Data/preparation notebooks and tuned Random Forest |
-| Yuxin_Jin_sec2 | Historical mean, OLS, Lasso; validation and supplementary evidence |
-| Hosung_Ahn_sec4_sec6 | XGBoost, untuned tree comparison, OR extension |
-| Yuetong_Lin_sec5a | Aligned comparisons, subgroup diagnostics, final-summary audit |
-| Xin_Yu_sec5b | Cross-service/history/sample-size experiments, memory and final runner |
+| sec1_data_features | Data preparation and feature engineering (shared contributions) |
+| sec2_linear_models | Historical mean, OLS, Lasso (Yuxin Jin) |
+| sec3_random_forest | RF tuning and replay (Jinyun Ye) |
+| sec4_xgboost | XGBoost tuning and replay (Hosung Ahn) |
+| sec5_evaluation | Yuetong Lin's comparisons and Xin Yu's controlled experiments/final runner |
+| sec6_or_extension | Repositioning code, protocols and saved summaries (Hosung Ahn) |
 | shared | Common input policy, tree encoder, dependencies, tests, shared 2023 archives |
 | report | Unmodified reviewed PDF and instructor's assignment |
 
@@ -138,7 +149,7 @@ unchanged, including two notebooks numbered 08.
 
 Code and notebooks retain their original relative-path contracts. First restore
 the runnable layout into a NEW directory; do not run scripts directly from the
-organized contributor folders.
+organized section folders.
 
 ```bash
 python3 prepare_workspace.py                         # verify all file hashes
@@ -194,6 +205,16 @@ def build(output, report):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, target)
         entries.append(dict(original_path='submission_review/' + name, submission_path='report/' + name, sha256=sha256(target)))
+    for notebook_name in ('01_data_preparation.ipynb', '02_feature_engineering.ipynb'):
+        notebook = json.loads((ROOT / notebook_name).read_text())
+        code = '# Exported from ' + notebook_name + '; run from the restored workspace root.\n'
+        code += '\n'.join('# %%\n' + ''.join(c['source']) + '\n' for c in notebook['cells'] if c['cell_type'] == 'code')
+        compile(code, notebook_name.replace('.ipynb', '.py'), 'exec')
+        relative = Path('sec1_data_features/code') / notebook_name.replace('.ipynb', '.py')
+        target = output / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(code)
+        entries.append(dict(original_path=notebook_name.replace('.ipynb', '.py'), submission_path=relative.as_posix(), sha256=sha256(target)))
     (output / 'prepare_workspace.py').write_text(RESTORER)
     (output / 'README.md').write_text(README)
     manifest = dict(source_commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
